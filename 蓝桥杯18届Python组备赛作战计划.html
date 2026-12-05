@@ -1,0 +1,1146 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第18届蓝桥杯 Python 组 · 备赛作战计划（零基础版）</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+  :root{
+    --ink:#1c1c1e; --ink2:#4a4a52; --ink3:#7c7c88;
+    --line:#e4e4ea; --line2:#f0f0f4;
+    --bg:#fafafa; --card:#ffffff; --soft:#f6f7fb;
+    --blue:#2f6fd0; --blue-d:#1c4f9e; --blue-l:#eaf1fc;
+    --teal:#0f7a68; --teal-l:#e6f5f1;
+    --amber:#a86a08; --amber-l:#fdf3e0;
+    --red:#c0392b; --red-l:#fdeeec;
+    --green:#3d7a1a; --green-l:#eef6e4;
+    --purple:#5b4bb0; --purple-l:#eeecfb;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    font-size:14.5px; line-height:1.75; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1080px; margin:0 auto; padding:0 22px 90px}
+  .hero{padding:46px 0 26px; border-bottom:1px solid var(--line)}
+  .kicker{font-size:12.5px; letter-spacing:.16em; color:var(--blue); font-weight:600; text-transform:uppercase}
+  h1{font-size:31px; line-height:1.3; margin:10px 0 8px; letter-spacing:-.4px; font-weight:700}
+  .sub{color:var(--ink2); font-size:14.5px; margin:0}
+  .meta{display:flex; flex-wrap:wrap; gap:8px; margin-top:18px}
+  .pill{background:var(--card); border:1px solid var(--line); border-radius:999px; padding:5px 13px; font-size:12.5px; color:var(--ink2)}
+  .pill b{color:var(--ink)}
+  .pill.hot{background:var(--red-l); border-color:#f2cfca; color:#8e2d22}
+  .pill.hot b{color:#8e2d22}
+  .pill.ok{background:var(--green-l); border-color:#cfe0bb; color:#2f5f14}
+  .pill.ok b{color:#2f5f14}
+  nav{position:sticky; top:0; z-index:20; background:rgba(250,250,250,.93); backdrop-filter:blur(10px); border-bottom:1px solid var(--line); margin-bottom:8px}
+  nav .inner{max-width:1080px; margin:0 auto; padding:10px 22px; display:flex; gap:6px; overflow-x:auto; scrollbar-width:none}
+  nav .inner::-webkit-scrollbar{display:none}
+  nav a{white-space:nowrap; font-size:12.5px; color:var(--ink2); text-decoration:none; padding:5px 11px; border-radius:999px; border:1px solid transparent; transition:.15s}
+  nav a:hover{background:var(--soft); color:var(--blue); border-color:var(--line)}
+  section{padding-top:40px}
+  h2{font-size:21px; margin:0 0 6px; font-weight:650; letter-spacing:-.2px; display:flex; align-items:center; gap:10px}
+  h2 .num{font-size:12px; font-weight:700; color:#fff; background:var(--blue); width:24px; height:24px; border-radius:7px; display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto}
+  h3{font-size:15.5px; margin:26px 0 8px; font-weight:650}
+  h4{font-size:14px; margin:18px 0 6px; font-weight:650; color:var(--ink2)}
+  .lead{color:var(--ink2); margin:0 0 14px; font-size:14px}
+  p{margin:9px 0}
+  ul,ol{margin:9px 0; padding-left:22px}
+  li{margin:5px 0}
+  code{background:var(--soft); border:1px solid var(--line2); border-radius:4px; padding:1px 5px; font-family:"SF Mono",Consolas,Menlo,monospace; font-size:12.5px; color:#b03060}
+  .card{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin:14px 0}
+  .grid2{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+  .grid3{display:grid; grid-template-columns:repeat(3,1fr); gap:14px}
+  @media(max-width:780px){.grid2,.grid3{grid-template-columns:1fr}}
+  .tw{overflow-x:auto; margin:14px 0; border:1px solid var(--line); border-radius:12px; background:var(--card)}
+  table{border-collapse:collapse; width:100%; font-size:13px; min-width:620px}
+  th{background:var(--soft); text-align:left; padding:10px 12px; font-weight:650; font-size:12.5px; color:var(--ink2); border-bottom:1px solid var(--line); white-space:nowrap}
+  td{padding:9px 12px; border-bottom:1px solid var(--line2); vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:#fcfcfe}
+  td.c,th.c{text-align:center}
+  .nowrap{white-space:nowrap}
+  .ph{font-weight:650; color:var(--blue-d)}
+  .b{display:inline-block; font-size:11.5px; padding:1.5px 8px; border-radius:5px; font-weight:600; white-space:nowrap; line-height:1.6}
+  .b-p0{background:var(--red-l); color:var(--red)}
+  .b-p1{background:var(--amber-l); color:var(--amber)}
+  .b-p2{background:var(--green-l); color:var(--green)}
+  .b-p3{background:#f0f0f4; color:var(--ink3)}
+  .b-blue{background:var(--blue-l); color:var(--blue-d)}
+  .b-teal{background:var(--teal-l); color:var(--teal)}
+  .b-purple{background:var(--purple-l); color:var(--purple)}
+  .call{border-left:3px solid var(--blue); background:var(--blue-l); padding:12px 16px; border-radius:0 10px 10px 0; margin:14px 0; font-size:13.5px}
+  .call.warn{border-color:var(--amber); background:var(--amber-l)}
+  .call.dang{border-color:var(--red); background:var(--red-l)}
+  .call.ok{border-color:var(--green); background:var(--green-l)}
+  .call b{font-weight:650}
+  .tl{display:flex; flex-direction:column; gap:10px; margin:18px 0}
+  .tl-row{display:grid; grid-template-columns:158px 1fr 100px; gap:12px; align-items:center; font-size:13px}
+  @media(max-width:700px){.tl-row{grid-template-columns:1fr; gap:4px}}
+  .tl-bar{height:26px; border-radius:7px; display:flex; align-items:center; padding:0 11px; color:#fff; font-size:12px; font-weight:600; white-space:nowrap; overflow:hidden}
+  .tl-lbl{font-weight:650; color:var(--ink2)}
+  .tl-date{color:var(--ink3); font-size:12px; text-align:right}
+  /* ---- week cards ---- */
+  .wk{border:1px solid var(--line); border-radius:12px; background:var(--card); margin:12px 0; overflow:hidden}
+  .wk-h{display:flex; flex-wrap:wrap; align-items:baseline; gap:10px; padding:11px 16px; background:var(--soft); border-bottom:1px solid var(--line)}
+  .wk-h b{font-size:14px; color:var(--blue-d); font-family:"SF Mono",Consolas,monospace}
+  .wk-h .dt{font-size:12px; color:var(--ink3); font-family:"SF Mono",Consolas,monospace}
+  .wk-h .tt{font-size:14px; font-weight:650}
+  .wk-h .hr{margin-left:auto; font-size:12px; color:var(--ink2); background:var(--card); border:1px solid var(--line); border-radius:999px; padding:2px 11px; white-space:nowrap}
+  .wk ul{margin:11px 0 0; padding:0 18px 0 34px}
+  .wk ul li{font-size:13.5px; margin:4px 0}
+  .wk-c{padding:9px 16px 11px 34px; font-size:12.5px; color:var(--green); border-top:1px dashed var(--line); margin-top:10px}
+  .wk-c b{color:#2f5f14}
+  .ph-band{margin:26px 0 10px; padding:11px 16px; border-radius:10px; color:#fff; font-weight:650; font-size:15px; display:flex; flex-wrap:wrap; gap:10px; align-items:baseline}
+  .ph-band span{font-size:12.5px; font-weight:400; opacity:.85}
+  /* ---- checklist ---- */
+  .chk{display:flex; align-items:flex-start; gap:10px; padding:8px 10px; border-radius:8px; cursor:pointer; font-size:13.5px; transition:.12s}
+  .chk:hover{background:var(--soft)}
+  .chk input{margin:5px 0 0; width:15px; height:15px; accent-color:var(--blue); flex:0 0 auto; cursor:pointer}
+  .chk span.done{text-decoration:line-through; color:var(--ink3)}
+  .kv{display:grid; grid-template-columns:118px 1fr; gap:6px 14px; font-size:13.5px}
+  .kv dt{color:var(--ink3); font-weight:600}
+  .kv dd{margin:0}
+  .axis{margin:16px 0}
+  .ax-row{display:grid; grid-template-columns:112px 1fr 66px; gap:10px; align-items:center; margin-bottom:6px; font-size:13px}
+  .ax-blk{height:24px; border-radius:6px; display:flex; align-items:center; padding-left:10px; color:#fff; font-size:12px; font-weight:600}
+  .mono{font-family:"SF Mono",Consolas,Menlo,monospace; font-size:12.5px}
+  .tag-row{display:flex; flex-wrap:wrap; gap:6px; margin:8px 0}
+  .tag{font-size:12px; background:var(--soft); border:1px solid var(--line); border-radius:6px; padding:2px 9px; color:var(--ink2)}
+  footer{margin-top:56px; padding-top:22px; border-top:1px solid var(--line); color:var(--ink3); font-size:12.5px}
+  @media print{
+    nav{display:none} body{background:#fff; font-size:12px}
+    .wrap{max-width:none; padding:0} .wk{page-break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="kicker">第十八届蓝桥杯 · 软件赛 · Python 程序设计</div>
+  <h1>备赛作战计划 · 零基础版</h1>
+  <p class="sub">起点重估：<b>仅会 Python 基础语法，无算法与数据结构基础</b>。从 2026-10-14 到省赛 2027-04-10，共 <b>178 天 / 25 周 / 约 450 小时</b>。</p>
+  <div class="meta">
+    <span class="pill ok">目标：<b>省二（100 分制 · 保底 40 分）</b></span>
+    <span class="pill">冲击：<b>省一（需额外投入）</b></span>
+    <span class="pill">每日：<b>工作日 2h · 周末 6h</b></span>
+    <span class="pill hot">省赛：<b>2027-04-10（周六）</b></span>
+  </div>
+</header>
+
+<nav>
+  <div class="inner">
+    <a href="#s0">① 赛事参数</a>
+    <a href="#s0b">题型与分值</a>
+    <a href="#s1">② 起点重估与目标</a>
+    <a href="#s2">③ 时间预算总账</a>
+    <a href="#s3">④ 六阶段节奏</a>
+    <a href="#s4">⑤ 每日每周模板</a>
+    <a href="#s5">⑥ 逐周学习任务</a>
+    <a href="#s6">⑦ 知识点优先级</a>
+    <a href="#s7">⑧ 真题与模拟</a>
+    <a href="#s8">⑨ 易错点清单</a>
+    <a href="#s9">⑩ 考场时间战术</a>
+    <a href="#s10">⑪ 阶段验收</a>
+    <a href="#s11">⑫ 资源与模板</a>
+    <a href="#s11b">⑬ 配套工具</a>
+  </div>
+</nav>
+
+<!-- ===== 0 ===== -->
+<section id="s0">
+  <h2><span class="num">0</span>赛事参数卡（已核实）</h2>
+  <div class="tw">
+  <table>
+    <tbody>
+      <tr><th style="width:130px">届次 / 科目</th><td>第十八届蓝桥杯 · 软件赛 · <b>Python 程序设计</b>（研究生组 / 大学 A / B / C 组，各组单独评奖，须走「院校报名」）</td></tr>
+      <tr><th>报名时间</th><td><b>2026-10-08 10:00 — 2026-12-18 14:00</b></td></tr>
+      <tr><th>省赛</th><td><b>2027-04-10（周六）</b>，时长 <b>4 小时</b></td></tr>
+      <tr><th>国赛</th><td>暂定 2027-06-12，<b>须省赛一等奖</b>才入围</td></tr>
+      <tr><th>题型 / 分值</th><td>「结果填空题」+「程序设计题」。第 14 届为 <b>10 题 / 150 分</b>；<b>从第 15 届起改为 8 题 / 100 分</b>，16、17 届沿用。第 18 届<b>按 8 题 100 分准备</b>（详见下一节）</td></tr>
+      <tr><th>评分</th><td>按测试点给分，部分用例通过即得部分分；可多次提交，<b>以最后一次为准</b></td></tr>
+      <tr><th>运行环境</th><td>近年为 <b>Python 3.8.x + IDLE</b>；<b>仅标准库</b>，<code>pip</code> 装的第三方库用不了；所有源码须在<b>同一文件</b>内</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ===== 0b ===== -->
+<section id="s0b">
+  <h2><span class="num">0b</span>近 4 届题型与分值实测（这一节决定你怎么分配时间）</h2>
+  <p class="lead">网上流传的「填空 5 题共 50 分」「总分 150 分」大部分是<b>第 14 届及以前</b>的旧信息。从 2024 年第 15 届起，蓝桥杯省赛<b>题型结构已经改革</b>。这一节把近 4 届的真实题数与分值摊开，后面所有目标分数都以此为准。</p>
+
+  <h3>一句话结论</h3>
+  <div class="call dang"><b>第 14 届（2023）：10 道题 / 150 分。</b><br><b>第 15 届（2024）起：8 道题 / 100 分</b>，第 16、17 届连续沿用。第 18 届（2027）应<b>按 8 题 100 分准备</b>。</div>
+
+  <div class="tw">
+  <table>
+    <thead><tr><th class="nowrap">届次</th><th class="c nowrap">年份</th><th class="c nowrap">总题数</th><th class="c nowrap">结构</th><th>逐题分值</th><th class="c nowrap">总分</th></tr></thead>
+    <tbody>
+      <tr style="background:var(--red-l)"><td><b>第 14 届</b></td><td class="c">2023</td><td class="c"><b>10 道</b></td><td class="c">填空 2 + 编程 8</td><td class="mono">5 / 5 / 10 / 10 / 15 / 15 / 20 / 20 / <b>25 / 25</b></td><td class="c"><b>150 分</b></td></tr>
+      <tr style="background:var(--green-l)"><td><b>第 15 届</b></td><td class="c">2024</td><td class="c"><b>8 道</b></td><td class="c">填空 2 + 编程 6</td><td class="mono">5 / 5 / 10 / 10 / 15 / 15 / 20 / 20</td><td class="c"><b>100 分</b></td></tr>
+      <tr style="background:var(--green-l)"><td><b>第 16 届</b></td><td class="c">2025</td><td class="c"><b>8 道</b></td><td class="c">填空 2 + 编程 6</td><td class="mono">5 / 5 / 10 / 10 / 15 / 15 / 20 / 20</td><td class="c"><b>100 分</b></td></tr>
+      <tr style="background:var(--green-l)"><td><b>第 17 届</b></td><td class="c">2026</td><td class="c"><b>8 道</b></td><td class="c">填空 2 + 编程 6</td><td class="mono">5 / 5 / 10 / 10 / 15 / 15 / 20 / 20</td><td class="c"><b>100 分</b></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <p style="font-size:13px;color:var(--ink3)"><b>分值依据：</b>《蓝桥杯算法入门》官方教材的分值说明原文——「2023 年前程序设计题共 8 题，分值 10、10、15、15、20、20、25、25，总分 140」「2024 年程序设计题共 6 题，分值 10、10、15、15、20、20，总分 90」「填空题 2023 年前占 10/150，2024 年占 10/100」。并与第 14 届原始试卷（GitHub 完整试卷，逐题标注「本题总分 X 分」）、Dotcpp 各届真题页交叉核对一致。</p>
+
+  <h3>改革到底改了什么</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th>维度</th><th class="nowrap">14 届（旧）</th><th class="nowrap">15 届起（新）</th><th>对你的影响</th></tr></thead>
+    <tbody>
+      <tr><td><b>编程题数量</b></td><td>8 道</td><td><b>6 道</b></td><td>被砍掉的正是两道 <b>25 分压轴题</b>（14 届的 I 异或和、J 混乱的数组）。这意味着<b>你不需要学树状数组、杜教筛这类超纲内容</b></td></tr>
+      <tr><td><b>填空占比</b></td><td>10 / 150 = <b>6.7%</b></td><td>10 / 100 = <b>10%</b></td><td>权重<b>上升</b>了。但注意：填空<b>只有 2 题共 10 分</b>，不是"5 题 50 分"——网上大量旧攻略在这点上是错的</td></tr>
+      <tr><td><b>单题平均分值</b></td><td>15 分</td><td><b>12.5 分</b></td><td>放弃一题的代价变小，<b>容错率提高</b>。8 题制下"稳拿前 4 题、后 2 题骗分"是可行策略</td></tr>
+      <tr><td><b>压轴难度</b></td><td>25 分题（树状数组 / 构造）</td><td>20 分题（DP 优化 / 单调栈计数）</td><td>最高难度<b>下降</b>，但仍然不是零基础 25 周能稳拿的，定位为骗分区</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>四届逐题清单（按考点归类，供真题期按图索骥）</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th class="c nowrap">届</th><th class="c">题号</th><th>题目</th><th class="c">题型</th><th class="c">分值</th><th>考点</th><th class="c">难度</th></tr></thead>
+    <tbody>
+      <tr style="background:var(--amber-l)"><td class="c"><b>14</b></td><td class="c">A</td><td>2023</td><td class="c">填空</td><td class="c">5</td><td>字符串 / 枚举</td><td class="c">易</td></tr>
+      <tr style="background:var(--amber-l)"><td class="c"><b>14</b></td><td class="c">B</td><td>硬币兑换</td><td class="c">填空</td><td class="c">5</td><td>贪心 / 数学</td><td class="c">中</td></tr>
+      <tr><td class="c">14</td><td class="c">C</td><td>松散子序列</td><td class="c">编程</td><td class="c">10</td><td>线性 DP</td><td class="c">中</td></tr>
+      <tr><td class="c">14</td><td class="c">D</td><td>管道</td><td class="c">编程</td><td class="c">10</td><td>二分答案 / 区间合并</td><td class="c">中</td></tr>
+      <tr><td class="c">14</td><td class="c">E</td><td>保险箱</td><td class="c">编程</td><td class="c">15</td><td>BFS / 模拟</td><td class="c">中</td></tr>
+      <tr><td class="c">14</td><td class="c">F</td><td>树上选点</td><td class="c">编程</td><td class="c">15</td><td>树形 DP</td><td class="c">难</td></tr>
+      <tr><td class="c">14</td><td class="c">G</td><td>T 字消除</td><td class="c">编程</td><td class="c">20</td><td>模拟 / 贪心</td><td class="c">难</td></tr>
+      <tr><td class="c">14</td><td class="c">H</td><td>独一无二</td><td class="c">编程</td><td class="c">20</td><td>最短路 Dijkstra</td><td class="c">难</td></tr>
+      <tr><td class="c">14</td><td class="c">I</td><td>异或和</td><td class="c">编程</td><td class="c">25</td><td>DFS 序 / 树状数组</td><td class="c">很难</td></tr>
+      <tr><td class="c">14</td><td class="c">J</td><td>混乱的数组</td><td class="c">编程</td><td class="c">25</td><td>数学 / 构造</td><td class="c">很难</td></tr>
+
+      <tr style="background:var(--amber-l)"><td class="c"><b>15</b></td><td class="c">A</td><td>穿越时空之门</td><td class="c">填空</td><td class="c">5</td><td>进制转换 / 枚举</td><td class="c">易</td></tr>
+      <tr style="background:var(--amber-l)"><td class="c"><b>15</b></td><td class="c">B</td><td>数字串个数</td><td class="c">填空</td><td class="c">5</td><td>容斥 / 快速幂</td><td class="c">中</td></tr>
+      <tr><td class="c">15</td><td class="c">C</td><td>连连看</td><td class="c">编程</td><td class="c">10</td><td>枚举 / 模拟</td><td class="c">易</td></tr>
+      <tr><td class="c">15</td><td class="c">D</td><td>神奇闹钟</td><td class="c">编程</td><td class="c">10</td><td>日期时间处理</td><td class="c">易</td></tr>
+      <tr><td class="c">15</td><td class="c">E</td><td>蓝桥村的真相</td><td class="c">编程</td><td class="c">15</td><td>并查集 / 逻辑</td><td class="c">中</td></tr>
+      <tr><td class="c">15</td><td class="c">F</td><td>魔法巡游</td><td class="c">编程</td><td class="c">15</td><td>最短路 / 图论</td><td class="c">中</td></tr>
+      <tr><td class="c">15</td><td class="c">G</td><td>缴纳过路费</td><td class="c">编程</td><td class="c">20</td><td>图论 / 枚举</td><td class="c">难</td></tr>
+      <tr><td class="c">15</td><td class="c">H</td><td>纯职业小组</td><td class="c">编程</td><td class="c">20</td><td>贪心 / 堆</td><td class="c">难</td></tr>
+
+      <tr style="background:var(--amber-l)"><td class="c"><b>16</b></td><td class="c">A</td><td>攻击次数</td><td class="c">填空</td><td class="c">5</td><td>模拟 / 枚举</td><td class="c">易</td></tr>
+      <tr style="background:var(--amber-l)"><td class="c"><b>16</b></td><td class="c">B</td><td>最长字符串</td><td class="c">填空</td><td class="c">5</td><td>排序 / 字符串</td><td class="c">中</td></tr>
+      <tr><td class="c">16</td><td class="c">C</td><td>LQ图形</td><td class="c">编程</td><td class="c">10</td><td>模拟输出</td><td class="c">易</td></tr>
+      <tr><td class="c">16</td><td class="c">D</td><td>最多次数</td><td class="c">编程</td><td class="c">10</td><td>贪心 / 字符串</td><td class="c">易</td></tr>
+      <tr><td class="c">16</td><td class="c">E</td><td>A·B Problem</td><td class="c">编程</td><td class="c">15</td><td>约数个数 / 前缀和</td><td class="c">中</td></tr>
+      <tr><td class="c">16</td><td class="c">F</td><td>园艺</td><td class="c">编程</td><td class="c">15</td><td>线性 DP</td><td class="c">中</td></tr>
+      <tr><td class="c">16</td><td class="c">G</td><td>书架还原</td><td class="c">编程</td><td class="c">20</td><td>置换环 / 贪心</td><td class="c">难</td></tr>
+      <tr><td class="c">16</td><td class="c">H</td><td>异或和</td><td class="c">编程</td><td class="c">20</td><td>位运算 / 贡献统计</td><td class="c">难</td></tr>
+
+      <tr style="background:var(--amber-l)"><td class="c"><b>17</b></td><td class="c">A</td><td>和平干饭日</td><td class="c">填空</td><td class="c">5</td><td>枚举 / 取模</td><td class="c">易</td></tr>
+      <tr style="background:var(--amber-l)"><td class="c"><b>17</b></td><td class="c">B</td><td>干涉条纹</td><td class="c">填空</td><td class="c">5</td><td>数学 / 计数</td><td class="c">中</td></tr>
+      <tr><td class="c">17</td><td class="c">C</td><td>定制展示盘</td><td class="c">编程</td><td class="c">10</td><td>质数判定</td><td class="c">易</td></tr>
+      <tr><td class="c">17</td><td class="c">D</td><td>密室逃脱开关谜题</td><td class="c">编程</td><td class="c">10</td><td>异或 / 建模</td><td class="c">中</td></tr>
+      <tr><td class="c">17</td><td class="c">E</td><td>奇偶博弈</td><td class="c">编程</td><td class="c">15</td><td>博弈论 / 找规律</td><td class="c">中</td></tr>
+      <tr><td class="c">17</td><td class="c">F</td><td>蓝小圈</td><td class="c">编程</td><td class="c">15</td><td>带权并查集</td><td class="c">难</td></tr>
+      <tr><td class="c">17</td><td class="c">G</td><td>星光共鸣</td><td class="c">编程</td><td class="c">20</td><td>DP / 前缀和优化</td><td class="c">难</td></tr>
+      <tr><td class="c">17</td><td class="c">H</td><td>位数求和</td><td class="c">编程</td><td class="c">20</td><td>单调栈 / 二维计数</td><td class="c">很难</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="call warn"><b>从这张表能读出三个规律，直接决定你练什么：</b>
+    <ol style="margin:8px 0 0;padding-left:20px;font-size:13.5px">
+      <li><b>填空 A 题连续 4 届都是「枚举 + 一点点数学」</b>（14 的 2023、15 的时空之门、16 的攻击次数、17 的和平干饭日）——这 5 分是<b>必须拿满</b>的，练法就是「把题意翻译成一个 for 循环」。</li>
+      <li><b>C、D 两题（各 10 分）连续 4 届都是模拟 / 字符串 / 日期类</b>，不考高级算法。这 20 分是<b>零基础的主战场</b>，务必稳 AC。</li>
+      <li><b>E、F 两题（各 15 分）稳定考一个中等算法</b>——并查集、图论最短路、线性 DP、约数计数、博弈找规律。<b>这 30 分决定了省二和省三的分界</b>。</li>
+    </ol>
+  </div>
+
+  <h3>本计划所有验收线已按 8 题 100 分制重新校准</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th class="nowrap">验收点</th><th class="c nowrap">原写法<br><span style="font-weight:400;font-size:11.5px;color:var(--ink3)">150 分制</span></th><th class="c nowrap">新写法<br><span style="font-weight:400;font-size:11.5px;color:var(--ink3)">100 分制</span></th><th class="c nowrap">百分比</th></tr></thead>
+    <tbody>
+      <tr><td>阶段②末 专题测（自编卷 75 分制，不涉及真题分制）</td><td class="c">40 / 75</td><td class="c">40 / 75</td><td class="c">53%</td></tr>
+      <tr><td>阶段③末 完整模拟赛</td><td class="c">55 / 150</td><td class="c"><b>32 / 100</b></td><td class="c">32%</td></tr>
+      <tr><td>阶段④ 真题套卷（W18 / W19）</td><td class="c">65 / 150 · 70 / 150</td><td class="c"><b>38 / 100 · 40 / 100</b></td><td class="c">38% · 40%</td></tr>
+      <tr><td>阶段④末 近 3 届真题平均</td><td class="c">65 / 150</td><td class="c"><b>38 / 100</b></td><td class="c">38%</td></tr>
+      <tr><td>阶段⑤ 四次模拟（W21 → W24）</td><td class="c">70 → 75 → 78 → 80</td><td class="c"><b>40 → 43 → 45 → 48</b></td><td class="c">40% → 48%</td></tr>
+      <tr style="background:var(--green-l)"><td><b>最终目标：省二</b></td><td class="c">≥ 70 / 150</td><td class="c"><b>≥ 40 / 100</b></td><td class="c">40%</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="call ok"><b>换算口径：</b>如果你做的是<b>第 14 届那样的 150 分制旧卷</b>，把上面的 100 分制数字<b>乘 1.5</b> 即可对标：32% ≈ 48 分、38% ≈ 57 分、40% ≈ 60 分、43% ≈ 65 分、48% ≈ 72 分。反过来，看到任何 150 分制的旧攻略，<b>先除以 1.5 再理解</b>，否则会被虚高的数字误导。</div>
+
+  <div class="call"><b>关于分数线的诚实说明：</b>蓝桥杯<b>不公布全国统一分数线</b>，获奖比例按各省赛区划线，省份之间差异很大。公开复盘可参考的两条数据：第 15 届北京赛区 C/C++ A 组省一线<b>约 50 分</b>；第 15 届广东 Python B 组<b>40 多分排在全省 30–40 名</b>。因此下面给出的分数线是<b>基于公开复盘的估算区间，不是官方数据</b>，请按自己所在省份往年情况再校准。</div>
+</section>
+
+<!-- ===== 1 ===== -->
+<section id="s1">
+  <h2><span class="num">1</span>起点重估：你的真实位置</h2>
+  <p class="lead">零基础不是一个"稍弱"的起点，它和"会基础算法"之间隔着一整层东西。先把差距说清楚，计划才有意义。</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h4 style="margin-top:0">你现在的状态</h4>
+      <ul style="font-size:13.5px; margin-bottom:0">
+        <li>会写变量、循环、条件、函数、列表</li>
+        <li><b>没有</b>复杂度直觉——不知道什么写法会超时</li>
+        <li><b>没有</b>数据结构概念——不知道什么时候该用字典、集合、堆</li>
+        <li><b>没有</b>递归与抽象思维——这是算法最大的门槛，不是语法</li>
+        <li><b>没做过</b>竞赛题——不熟悉"读题 → 建模 → 写码 → 调试"的流程</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4 style="margin-top:0">零基础真正的三个坎</h4>
+      <ol style="font-size:13.5px; margin-bottom:0">
+        <li><b>复杂度直觉</b>——比任何具体算法都重要。没它，你会写出"逻辑正确但 0 分"的代码。</li>
+        <li><b>递归与分治思维</b>——DP、搜索、树、图论全部建立在它之上。</li>
+        <li><b>把自然语言题目翻译成数据结构</b>——竞赛的核心能力，只能靠做题量堆出来。</li>
+      </ol>
+    </div>
+  </div>
+
+  <h3>能否达成？诚实的判断</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th class="nowrap">目标</th><th class="c nowrap">分数线<br><span style="font-weight:400;font-size:11.5px;color:var(--ink3)">100 分制</span></th><th class="c nowrap">可行性</th><th>前提条件</th></tr></thead>
+    <tbody>
+      <tr><td><b>省三</b></td><td class="c"><b>20–30 分</b></td><td class="c"><span class="b b-p2">可达</span></td><td>执行率 60% 以上，把 2 道填空 + C、D 两道简单编程题吃下来</td></tr>
+      <tr style="background:var(--green-l)"><td><b>省二 · 本计划主目标</b></td><td class="c"><b>35–45 分</b></td><td class="c"><span class="b b-p2">努力可达</span></td><td><b>执行率 ≥ 85%</b>，阶段一、二不欠账，E、F 两道中档题能拿到一半分</td></tr>
+      <tr><td><b>省一</b></td><td class="c"><b>55–70 分</b></td><td class="c"><span class="b b-p1">较难</span></td><td>需把每日投入提到 3h+ 或周末全天，且 DP 与图论必须打透，G 题要能做对</td></tr>
+      <tr><td><b>国赛名额</b></td><td class="c">省一</td><td class="c"><span class="b b-p0">小概率</span></td><td>零基础 25 周内达成不现实，作为远期目标即可</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="call warn"><b>说句实话：</b>零基础冲省二，靠的不是"学完多少算法"，而是<b>把有限的几个模块练到不会失手</b>。所以本计划<b>大幅砍掉了 P3 内容</b>（后缀数组、AC 自动机、二分图匹配、割点与桥、斜率优化等一律不学），把省下来的时间全部投给填空能力、DP 和基础图论——这三块决定你能不能过线。</div>
+
+  <h3>得分结构：把 100 分拆成能抓到手的四块</h3>
+  <p style="font-size:13.5px;color:var(--ink2);margin-top:0">按第 15–17 届稳定的 8 题制：<b>填空 A、B 各 5 分；编程 C、D 各 10 分，E、F 各 15 分，G、H 各 20 分。</b></p>
+  <div class="tw">
+  <table>
+    <thead><tr><th>得分块</th><th class="c nowrap">满分</th><th class="c nowrap">你的目标</th><th>达成条件</th><th class="c nowrap">难度</th></tr></thead>
+    <tbody>
+      <tr style="background:var(--amber-l)"><td><b>A. 结果填空 A、B</b></td><td class="c">10</td><td class="c"><b>10 / 10</b></td><td>把题意翻译成一个 for 循环即可，<b>不依赖任何高级算法</b>。这 10 分是全场性价比最高的分，<b>丢了等于白考</b></td><td class="c"><span class="b b-p2">较易</span></td></tr>
+      <tr><td><b>B. 简单编程 C、D</b></td><td class="c">20</td><td class="c"><b>15–20</b></td><td>模拟、字符串、日期、枚举、排序——<b>必须稳 AC</b>，这是零基础的主战场</td><td class="c"><span class="b b-p2">较易</span></td></tr>
+      <tr><td><b>C. 中档编程 E、F</b></td><td class="c">30</td><td class="c"><b>10–20</b></td><td>并查集、最短路、线性 DP、约数计数、博弈找规律——<b>这 30 分决定省二与省三的分界</b></td><td class="c"><span class="b b-p1">中等</span></td></tr>
+      <tr><td><b>D. 难题 G、H 骗分</b></td><td class="c">40</td><td class="c"><b>0–10</b></td><td>暴力枚举 + 特殊性质特判（n=1、有序输入），只抢小数据测试点</td><td class="c"><span class="b b-p0">较难</span></td></tr>
+      <tr style="background:var(--blue-l)"><td><b>合计</b></td><td class="c"><b>100</b></td><td class="c"><b>35–60</b></td><td>A 拿满 + B 稳住 = 25–30 分已经够省三；再啃下 C 的一半 = <b>省二基本到手</b></td><td class="c"></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="call ok"><b>把这个表记下来，它就是你的考场作战图：</b>进场先把 A、B 两道填空做掉（不超过 40 分钟，值 10 分），接着啃 C、D（值 20 分），这两块拿下就有 30 分。剩下的 110 分钟全部投给 E、F 和 G、H 的骗分。<b>永远不要在没有 A、B、C、D 保底的情况下先去碰 G、H。</b></div>
+</section>
+
+<!-- ===== 2 ===== -->
+<section id="s2">
+  <h2><span class="num">2</span>时间预算总账：450 小时怎么花</h2>
+  <p class="lead">先说清楚你的时间从哪来、花到哪去。这张表是整份计划的财务底稿。</p>
+
+  <h3>投入侧</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th class="nowrap">时段</th><th class="c nowrap">每日</th><th class="c nowrap">每周</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>工作日（周一–周五）</td><td class="c">2 小时</td><td class="c">10 h</td><td>热身 15min + 学习 40min + 刷题 60min + 复盘 15min（时间紧可压缩，复盘不可砍）</td></tr>
+      <tr><td>周六</td><td class="c">3 小时</td><td class="c">3 h</td><td>专题综合练或真题套卷</td></tr>
+      <tr><td>周日</td><td class="c">4.5 小时</td><td class="c">4.5 h</td><td>模拟赛（2h 或 4h）+ 补题复盘</td></tr>
+      <tr style="background:var(--soft)"><td><b>合计</b></td><td class="c"></td><td class="c"><b>约 17.5 h/周</b></td><td>25 周 ≈ <b>440–460 小时</b></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="call dang"><b>每日最低红线：60 分钟。</b>低于 60 分钟算"断档"，当周必须在周末补齐，否则第二周会因为欠账而崩盘。零基础计划最怕的不是学得慢，而是<b>断档后接不上</b>。</div>
+
+  <h3>支出侧</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th class="nowrap">阶段</th><th class="c nowrap">周数</th><th class="c nowrap">学习（看+推+记）</th><th class="c nowrap">练习（刷题+调错）</th><th class="c nowrap">复盘</th><th class="c nowrap">小计</th></tr></thead>
+    <tbody>
+      <tr><td>① 语法与工具期</td><td class="c">2</td><td class="c">18 h</td><td class="c">12 h</td><td class="c">5 h</td><td class="c"><b>35 h</b></td></tr>
+      <tr><td>② 基础算法与数据结构</td><td class="c">7</td><td class="c">38 h</td><td class="c">73 h</td><td class="c">11 h</td><td class="c"><b>122 h</b></td></tr>
+      <tr><td>③ 核心算法攻坚</td><td class="c">8</td><td class="c">55 h</td><td class="c">70 h</td><td class="c">15 h</td><td class="c"><b>140 h</b></td></tr>
+      <tr><td>④ 真题专题</td><td class="c">4</td><td class="c">8 h</td><td class="c">44 h</td><td class="c">18 h</td><td class="c"><b>70 h</b></td></tr>
+      <tr><td>⑤ 全真模拟</td><td class="c">4</td><td class="c">4 h</td><td class="c">34 h</td><td class="c">32 h</td><td class="c"><b>70 h</b></td></tr>
+      <tr><td>⑥ 临考周</td><td class="c">1</td><td class="c">2 h</td><td class="c">0 h</td><td class="c">12 h</td><td class="c"><b>14 h</b></td></tr>
+      <tr style="background:var(--soft)"><td><b>合计</b></td><td class="c"><b>26</b></td><td class="c"><b>125 h</b></td><td class="c"><b>233 h</b></td><td class="c"><b>93 h</b></td><td class="c"><b>≈ 451 h</b></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="call"><b>注意这个比例：练习 : 学习 ≈ 1.9 : 1，而复盘占了 20%。</b>零基础最容易犯的错是"看视频/看题解 = 学习"，结果看得懂、写不出。这份计划里<b>动键盘的时间必须是看资料的两倍</b>，做不到这一点，省二就是空话。</div>
+</section>
+
+<!-- ===== 3 ===== -->
+<section id="s3">
+  <h2><span class="num">3</span>六阶段节奏</h2>
+  <p class="lead">零基础版把"基础"拉长到 9 周（原版 7 周），把"核心攻坚"稳定在 8 周，并<b>整体砍掉 P3 内容</b>。</p>
+
+  <div class="tl">
+    <div class="tl-row"><div class="tl-lbl">① 语法与工具期</div><div class="tl-bar" style="background:#8b93a8; width:9%">W0–W1</div><div class="tl-date">10.14–10.25</div></div>
+    <div class="tl-row"><div class="tl-lbl">② 基础算法与数据结构</div><div class="tl-bar" style="background:#3f7fd4; width:27%">W2–W8 · 7 周</div><div class="tl-date">10.26–12.13</div></div>
+    <div class="tl-row"><div class="tl-lbl">③ 核心算法攻坚</div><div class="tl-bar" style="background:#5b4bb0; width:31%">W9–W16 · 8 周</div><div class="tl-date">12.14–02.07</div></div>
+    <div class="tl-row"><div class="tl-lbl">④ 真题专题</div><div class="tl-bar" style="background:#0f7a68; width:16%">W17–W20 · 4 周</div><div class="tl-date">02.08–03.07</div></div>
+    <div class="tl-row"><div class="tl-lbl">⑤ 全真模拟</div><div class="tl-bar" style="background:#a86a08; width:16%">W21–W24 · 4 周</div><div class="tl-date">03.08–04.04</div></div>
+    <div class="tl-row"><div class="tl-lbl">⑥ 临考周</div><div class="tl-bar" style="background:#c0392b; width:5%">W25</div><div class="tl-date">04.05–04.10</div></div>
+  </div>
+
+  <div class="tw">
+  <table>
+    <thead><tr><th class="nowrap">阶段</th><th class="nowrap">周次 / 日期</th><th>主题</th><th>阶段验收线</th></tr></thead>
+    <tbody>
+      <tr><td class="ph">① 语法与工具</td><td class="nowrap">W0–W1<br>10.14–10.25</td><td>语法查漏、竞赛化 IO、内置容器、标准库、复杂度直觉</td><td>摸底出分；能默写快读模板</td></tr>
+      <tr><td class="ph">② 基础算法与数据结构</td><td class="nowrap">W2–W8<br>10.26–12.13</td><td>枚举排序 → 二分 → 前缀和差分滑窗 → 哈希栈队列 → 堆递归树 → 并查集搜索 → 回溯剪枝</td><td><b>专题测 ≥ 40/75</b>；累计 155 题</td></tr>
+      <tr><td class="ph">③ 核心算法攻坚</td><td class="nowrap">W9–W16<br>12.14–02.07</td><td>DP 五周 → 贪心与数学一周 → 图论三周</td><td><b>模拟赛 ≥ 32/100</b>；累计 315 题</td></tr>
+      <tr><td class="ph">④ 真题专题</td><td class="nowrap">W17–W20<br>02.08–03.07</td><td>填空专项 → DP 贪心真题 → 搜索图论字符串真题 → 近 3 届套卷自测</td><td><b>真题均分 ≥ 38/100</b>；填空正确率 ≥ 80%</td></tr>
+      <tr><td class="ph">⑤ 全真模拟</td><td class="nowrap">W21–W24<br>03.08–04.04</td><td>4 次完整模拟 + 骗分体系 + 弱项爆破 + 模板默写大考</td><td><b>模拟稳定 ≥ 48/100</b></td></tr>
+      <tr><td class="ph">⑥ 临考周</td><td class="nowrap">W25<br>04.05–04.10</td><td>只复盘、只默写模板、调状态</td><td>4.10 正常发挥</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ===== 4 ===== -->
+<section id="s4">
+  <h2><span class="num">4</span>每日 / 每周执行模板</h2>
+
+  <h3>工作日模板（2 小时）</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th class="c nowrap">时段</th><th class="c nowrap">时长</th><th>动作</th><th>零基础特别注意</th></tr></thead>
+    <tbody>
+      <tr><td class="c nowrap">热身</td><td class="c nowrap">15 min</td><td>合上答案，默写昨天学的 1 个模板</td><td>默写不出来 = 昨天没学会，今天必须先补上</td></tr>
+      <tr><td class="c nowrap">学新</td><td class="c nowrap">40 min</td><td>看知识点 → <b>在纸上手推一遍</b> → 用自己的话写进笔记</td><td>拒绝"看懂了就跳过"。必须自己推一遍，尤其是 DP 的状态定义</td></tr>
+      <tr><td class="c nowrap">刷题</td><td class="c nowrap">50 min</td><td>2–3 题阶梯训练（1 易 + 1 中 + 1 挑战）</td><td><b>先写暴力跑通样例，再想优化</b>。不要一上来就追求最优解</td></tr>
+      <tr><td class="c nowrap">复盘</td><td class="c nowrap">15 min</td><td>错题归档 + 一句话题解 + 标记复习日期</td><td>反思重点是"我卡在哪一步"，不是"这道题答案是啥"</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>周末模板（7.5 小时）</h3>
+  <div class="grid3">
+    <div class="card" style="margin:0">
+      <h4 style="margin-top:0">周六上午 · 3h</h4>
+      <p style="font-size:13px; margin-bottom:0">专题综合练（3–4 题，混合当周与往周考点）→ 当场补题。</p>
+    </div>
+    <div class="card" style="margin:0">
+      <h4 style="margin-top:0">周日上午 · 4h</h4>
+      <p style="font-size:13px; margin-bottom:0">阶段②：半套模拟（2h）<br>阶段③④⑤：完整套卷（4h，09:00–13:00 同时段）</p>
+    </div>
+    <div class="card" style="margin:0">
+      <h4 style="margin-top:0">周日下午 · 0.5h</h4>
+      <p style="font-size:13px; margin-bottom:0">写周复盘（150 字以内）：本周学会了什么 / 卡在哪 / 下周补什么。</p>
+    </div>
+  </div>
+
+  <h3>每周的"欠账检查"（周日复盘时必答）</h3>
+  <ol>
+    <li>本周的模板默写有没有失败？失败的是哪一个？</li>
+    <li>本周有没有出现"看题解懂了但自己写不出来"的题？有几道？</li>
+    <li>本周实际投入小时数是多少？是否 ≥ 14 小时？</li>
+    <li>如果有欠账，是<b>难度问题</b>（知识点太难）还是<b>纪律问题</b>（没坐下来）？这两个的解法完全不同。</li>
+  </ol>
+</section>
+
+<!-- ===== 5 ===== -->
+<section id="s5">
+  <h2><span class="num">5</span>逐周学习任务与时间要求</h2>
+  <p class="lead">这是本计划的核心。每周给出：<b>具体学习任务清单 + 学习/练习时长分配 + 目标题量 + 完成判据</b>。完成判据是"做到了才能进入下一周"的硬门槛。</p>
+
+  <!-- 阶段 1 -->
+  <div class="ph-band" style="background:#8b93a8">阶段 ① 语法与工具期 <span>W0–W1 · 10.14–10.25 · 约 35 小时</span></div>
+
+  <div class="wk">
+    <div class="wk-h"><b>W0</b><span class="dt">10.14–10.18</span><span class="tt">环境、语法查漏与摸底</span><span class="hr">学习 7h · 练习 5h · 10 题</span></div>
+    <ul>
+      <li><b>环境与账号（1h）</b>：<span style="color:var(--green);font-weight:650">已就绪 ✓</span> Python 3.8.20 + IDLE 已装在 <code>D:\Python38\</code>，双击本目录的 <b>「启动IDLE-Python38.bat」</b> 即可开编辑器；先跑一次 <b>「运行环境自检.bat」</b> 确认环境对齐。然后在 <code>dasai.lanqiao.cn</code> 确认报名状态为「院校报名」（站点直达见 <code>蓝桥杯备赛导航.html</code>）</li>
+      <li><b>语法查漏（4h）</b>：list/dict/set/tuple 的常用操作；字符串方法 <code>split/join/find/replace/count/strip</code>；切片 <code>a[i:j:k]</code>；列表/字典推导式；常用内置 <code>len/sum/min/max/sorted/enumerate/zip/map/abs/divmod</code></li>
+      <li><b>摸底测试（2h）</b>：<b>不计时</b>做 1 套往年省赛真题（推荐第 16 届 Python B 组），逐题标注「完全不会 / 看题解能懂 / 能独立做」</li>
+      <li><b>基础设施（1h）</b>：建错题本（字段：题号｜考点｜我的错法｜正解思路｜复习日期）；建 <code>template.py</code> 空白骨架</li>
+      <li><b>手感题（3h）</b>：每天 30 分钟，洛谷 P1000–P1100 入门题 10 道</li>
+    </ul>
+    <div class="wk-c"><b>完成判据：</b>环境自检全部通过；摸底卷出分（记录到错题本首页）；能独立写出「统计一段文本的词频并按次数降序输出」</div>
+  </div>
+
+  <div class="wk">
+    <div class="wk-h"><b>W1</b><span class="dt">10.19–10.25</span><span class="tt">竞赛化 IO 与标准库</span><span class="hr">学习 11h · 练习 6.5h · 15 题</span></div>
+    <ul>
+      <li><b>快读快写（3h）</b>：<code>sys.stdin.read().split()</code>；单行多值 / 多行 / 不定长三种输入模板；<code>print(*a, sep='\n')</code>、f-string；理解为什么循环 <code>input()</code> 会慢</li>
+      <li><b>内置容器选型（4h）</b>：list/dict/set/deque 的增删查复杂度表；<code>Counter / defaultdict / deque</code> 的用法；何时用 set 去重、何时用 dict 计数</li>
+      <li><b>标准库工具箱（3h）</b>：<code>heapq</code>、<code>bisect</code>、<code>itertools</code>（permutations/combinations/product）、<code>functools.lru_cache</code>、<code>math</code>（gcd/comb/isqrt/factorial）</li>
+      <li><b>排序全家桶（3h）</b>：<code>sorted(key=, reverse=)</code>、多关键字元组排序、<code>cmp_to_key</code>、稳定性</li>
+      <li><b>复杂度入门（2h）</b>：O(1) → O(n²) 的直观理解；Python 经验线——<b>10⁷ 稳、10⁸ 悬、10⁹ 必挂</b></li>
+    </ul>
+    <div class="wk-c"><b>完成判据：</b>三种输入格式都能用模板直接处理；看到 <code>n = 10⁵</code> 能判断 O(n²) 必超时；模板库 v1 完成（快读 + 排序 + 二分骨架）</div>
+  </div>
+
+  <!-- 阶段 2 -->
+  <div class="ph-band" style="background:#3f7fd4">阶段 ② 基础算法与数据结构 <span>W2–W8 · 10.26–12.13 · 7 周 · 约 122 小时 · 累计 155 题</span></div>
+
+  <div class="wk">
+    <div class="wk-h"><b>W2</b><span class="dt">10.26–11.01</span><span class="tt">枚举暴力 + 排序算法</span><span class="hr">学习 5h · 练习 11h · 18 题</span></div>
+    <ul>
+      <li>系统枚举的写法，以及"这样枚举会不会超时"的估算方法</li>
+      <li>冒泡 / 选择 / 插入排序（目的：理解 O(n²) 从哪来，会写即可）</li>
+      <li><b>归并排序</b>（分治骨架，顺带求逆序对）</li>
+      <li><b>快速排序</b>（partition 写法，顺带求第 k 大）</li>
+      <li>计数排序（值域小时使用）；了解内置 sorted 用的是 Timsort（稳定）</li>
+    </ul>
+    <div class="wk-c"><b>完成判据：</b>闭卷 5 分钟内默写归并排序；独立做出 3 道逆序对类题目</div>
+  </div>
+
+  <div class="wk">
+    <div class="wk-h"><b>W3</b><span class="dt">11.02–11.08</span><span class="tt">二分</span><span class="hr">学习 5h · 练习 11h · 18 题</span></div>
+    <ul>
+      <li>整数二分三模板：第一个 ≥ x / 最后一个 ≤ x / 判定式二分</li>
+      <li>二分边界与死循环的成因（<code>mid</code> 什么时候要 +1，什么时候不要）</li>
+      <li>实数二分（固定迭代 100 次，不用管 eps）</li>
+      <li><code>bisect</code> 库与手写二分的对应关系</li>
+      <li><b>二分答案</b>：识别信号——"最大值最小化 / 最小值最大化"</li>
+    </ul>
+    <div class="wk-c"><b>完成判据：</b>能写出不会死循环的二分；看到"最大化最小值"能立刻反应出用二分答案</div>
+  </div>
+
+  <div class="wk">
+    <div class="wk-h"><b>W4</b><span class="dt">11.09–11.15</span><span class="tt">前缀和差分 + 双指针滑窗</span><span class="hr">学习 5h · 练习 11h · 18 题</span></div>
+    <ul>
+      <li>一维前缀和、二维前缀和（容斥写法）</li>
+      <li>差分数组做区间加；差分还原成原数组</li>
+      <li>同向双指针、相向双指针</li>
+      <li>定长滑动窗口、变长滑动窗口（最长 / 最短的满足条件子数组）</li>
+    </ul>
+    <div class="wk-c"><b>完成判据：</b>看到"多次区间求和"或"多次区间加"能条件反射选对工具</div>
+  </div>
+
+  <div class="wk">
+    <div class="wk-h"><b>W5</b><span class="dt">11.16–11.22</span><span class="tt">哈希 + 栈队列 + 单调结构</span><span class="hr">学习 6h · 练习 10h · 18 题</span></div>
+    <ul>
+      <li>哈希三用法：计数、去重、映射（从"两数之和"切入）</li>
+      <li>栈：括号匹配、表达式求值</li>
+      <li><b>单调栈</b>：下一个更大元素、直方图最大矩形</li>
+      <li><b>单调队列</b>：滑动窗口最大值；<code>deque</code> 用法</li>
+    </ul>
+    <div class="wk-c"><b>完成判据：</b>能用哈希把一道 O(n²) 暴力降成 O(n)；能默写单调栈求下一个更大元素</div>
+  </div>
+
+  <div class="wk">
+    <div class="wk-h"><b>W6</b><span class="dt">11.23–11.29</span><span class="tt">堆 + 递归分治 + 树基础</span><span class="hr">学习 6h · 练习 10h · 18 题</span></div>
+    <ul>
+      <li>堆与优先队列：TopK、多路归并；<code>heapq</code> 只能小根堆，大根堆存负值或用元组</li>
+      <li><b>递归三要素</b>（终止条件、递推关系、返回值）；递归树；<code>sys.setrecursionlimit</code></li>
+      <li>分治思想：归并 / 快排 / 快速幂</li>
+      <li>树：二叉树前中后序遍历、层序遍历、BST 性质</li>
+    </ul>
+    <div class="wk-c"><b>完成判据：</b>会用堆维护动态最值；能写出非递归版的二叉树前序遍历</div>
+  </div>
+
+  <div class="wk">
+    <div class="wk-h"><b>W7</b><span class="dt">11.30–12.06</span><span class="tt">并查集 + DFS / BFS</span><span class="hr">学习 6h · 练习 10h · 18 题</span></div>
+    <ul>
+      <li><b>并查集</b>：find 路径压缩 + union 按秩合并；维护集合大小</li>
+      <li>网格 DFS：连通块计数</li>
+      <li>网格 BFS：最短步数（用 <code>deque</code> 做队列）</li>
+      <li>图与树的 DFS/BFS 区别，以及各自的适用场景</li>
+    </ul>
+    <div class="wk-c"><b>完成判据：</b>闭卷默写 15 行并查集；能独立写出网格 BFS 求最短路径</div>
+  </div>
+
+  <div class="wk">
+    <div class="wk-h"><b>W8</b><span class="dt">12.07–12.13</span><span class="tt">回溯与剪枝 + 阶段验收</span><span class="hr">学习 5h · 练习 10h · 20 题</span></div>
+    <ul>
+      <li>回溯统一框架：<b>做选择 → 递归 → 撤销选择</b></li>
+      <li>全排列、组合、子集（三类最基础的回溯）</li>
+      <li>N 皇后、数独（带状态约束的回溯）</li>
+      <li><b>剪枝三件套</b>：可行性剪枝、最优性剪枝、记忆化去重</li>
+      <li><b>周日：阶段一验收测</b>（2 小时，5 题混合卷）</li>
+    </ul>
+    <div class="wk-c"><b>完成判据（阶段验收）：</b>专题测 <b>≥ 40/75</b>；基础题通过率 ≥ 75%；累计题量 ≥ 155 题</div>
+  </div>
+
+  <!-- 阶段 3 -->
+  <div class="ph-band" style="background:#5b4bb0">阶段 ③ 核心算法攻坚 <span>W9–W16 · 12.14–02.07 · 8 周 · 约 140 小时 · 累计 315 题</span></div>
+
+  <div class="wk">
+    <div class="wk-h"><b>W9</b><span class="dt">12.14–12.20</span><span class="tt">DP 方法论 + 线性 DP 入门</span><span class="hr">学习 7h · 练习 9h · 20 题</span></div>
+    <ul>
+      <li><b>DP 四步法</b>：定义状态 → 写转移方程 → 确定初始化 → 确定遍历顺序</li>
+      <li><b>核心一招：用「最后一步」倒推状态</b>（这是 DP 入门的钥匙，务必练熟）</li>
+      <li>最大子段和、数字三角形、爬楼梯类基础题</li>
+      <li>LIS：O(n²) 版本与 O(n log n) 版本</li>
+      <li>做题纪律：每道 DP 题<b>先自己想 15 分钟</b>再看答案</li>
+    </ul>
+    <div class="wk-c"><b>完成判据：</b>给一道陌生的 DP 题，能自己写出状态定义（哪怕方程还写不对）</div>
+  </div>
+
+  <div class="wk">
+    <div class="wk-h"><b>W10</b><span class="dt">12.21–12.27</span><span class="tt">线性 DP 进阶 + 区间 DP</span><span class="hr">学习 7h · 练习 9h · 20 题</span></div>
+    <ul>
+      <li>LCS（最长公共子序列）、编辑距离、最长回文子序列</li>
+      <li>二维 DP 的表格化理解（画表格推转移）</li>
+      <li><b>区间 DP</b>：石子合并；按区间长度递增的三层循环</li>
+    </ul>
+    <div class="wk-c"><b>完成判据：</b>闭卷写出 LCS 与编辑距离；能讲清区间 DP 为什么按长度枚举</div>
+  </div>
+
+  <div class="wk">
+    <div class="wk-h"><b>W11</b><span class="dt">12.28–01.03</span><span class="tt">背包全家桶</span><span class="hr">学习 7h · 练习 9h · 20 题</span></div>
+    <ul>
+      <li>01 背包、完全背包、多重背包（二进制拆分）、分组背包</li>
+      <li><b>一维滚动数组与遍历方向</b>——为什么 01 背包逆序、完全背包正序（这是每年都有人栽的坑）</li>
+      <li>元旦假期：加做 1 次完整模拟（4h）</li>
+    </ul>
+    <div class="wk-c"><b>完成判据：</b>能口头解释 01 背包为什么必须逆序；闭卷写出三种背包</div>
+  </div>
+
+  <div class="wk">
+    <div class="wk-h"><b>W12</b><span class="dt">01.04–01.10</span><span class="tt">树形 DP + 状压 DP + 记忆化搜索</span><span class="hr">学习 7h · 练习 9h · 20 题</span></div>
+    <ul>
+      <li>树形 DP：树的最大独立集、树的直径（DFS 后序传递状态）</li>
+      <li>状压 DP：TSP、棋盘覆盖；<code>dp[mask]</code> 与枚举子集</li>
+      <li>记忆化搜索 = DP 的递归写法，<code>functools.lru_cache</code> 的使用与陷阱</li>
+    </ul>
+    <div class="wk-c"><b>完成判据：</b>看到 <code>n ≤ 20</code> 能想到状压；能把一道递归暴力改造成记忆化并显著提速</div>
+  </div>
+
+  <div class="wk">
+    <div class="wk-h"><b>W13</b><span class="dt">01.11–01.17</span><span class="tt">贪心 + 数学基础</span><span class="hr">学习 7h · 练习 9h · 20 题</span></div>
+    <ul>
+      <li><b>贪心</b>：区间调度 / 区间覆盖 / 区间选点（关键是按什么排序）；排序贪心、堆贪心、邻项交换论证</li>
+      <li><b>数学</b>：埃氏筛与线性筛、质因数分解、gcd/lcm、快速幂、组合数（杨辉三角 / <code>math.comb</code>）、闰年与日期处理、负数取模</li>
+      <li>数学基础是<b>填空题的命脉</b>，这一周的内容必须当天消化</li>
+    </ul>
+    <div class="wk-c"><b>完成判据：</b>默写线性筛与快速幂；能独立算出 C(n,k)；能正确处理日期差与闰年</div>
+  </div>
+
+  <div class="wk">
+    <div class="wk-h"><b>W14</b><span class="dt">01.18–01.24</span><span class="tt">图论 1：存储 / 遍历 / 连通 / 拓扑</span><span class="hr">学习 7h · 练习 9h · 20 题</span></div>
+    <ul>
+      <li>图的存储：邻接矩阵、邻接表（Python 用 <code>list of lists</code>）</li>
+      <li>DFS / BFS 遍历图与树；连通分量计数</li>
+      <li>二分图染色判定</li>
+      <li><b>拓扑排序</b>（Kahn 入度法），以及判环</li>
+    </ul>
+    <div class="wk-c"><b>完成判据：</b>闭卷默写 Kahn 拓扑排序；能判断一张图是否二分图</div>
+  </div>
+
+  <div class="wk">
+    <div class="wk-h"><b>W15</b><span class="dt">01.25–01.31</span><span class="tt">图论 2：最短路</span><span class="hr">学习 7h · 练习 9h · 20 题</span></div>
+    <ul>
+      <li><b>Dijkstra</b>（朴素 + 堆优化）——最高频的最短路算法</li>
+      <li>Bellman-Ford、SPFA、Floyd</li>
+      <li>0-1 BFS（双端队列处理边权只有 0/1 的情况）</li>
+      <li>选型判断：边权正负、节点与边数规模决定用哪个</li>
+    </ul>
+    <div class="wk-c"><b>完成判据：</b>闭卷默写堆优化 Dijkstra；能根据边权正负与数据范围选对算法</div>
+  </div>
+
+  <div class="wk">
+    <div class="wk-h"><b>W16</b><span class="dt">02.01–02.07</span><span class="tt">图论 3：MST + 树上问题 + 阶段验收</span><span class="hr">学习 6h · 练习 8h · 18 题</span></div>
+    <ul>
+      <li><b>最小生成树</b>：Kruskal（排序 + 并查集）、Prim</li>
+      <li>树的直径（两遍 DFS 或树形 DP）</li>
+      <li>倍增 LCA（能套模板求出即可，不要求推导）</li>
+      <li><b>周日：阶段二验收</b>——完整模拟赛（4 小时，09:00–13:00）</li>
+      <li><b>春节弹性</b>：除夕 2/5、初一 2/6 各安排 1 个"半量日"（30 分钟，只默写模板），保持手感但不硬撑</li>
+    </ul>
+    <div class="wk-c"><b>完成判据（阶段验收）：</b>模拟赛 <b>≥ 32/100</b>；默写 Kruskal 与 Dijkstra 一次通过；累计题量 ≥ 315 题</div>
+  </div>
+
+  <!-- 阶段 4 -->
+  <div class="ph-band" style="background:#0f7a68">阶段 ④ 真题专题 <span>W17–W20 · 02.08–03.07 · 4 周 · 约 70 小时 · 累计 380 题</span></div>
+
+  <div class="wk">
+    <div class="wk-h"><b>W17</b><span class="dt">02.08–02.14</span><span class="tt">填空专项 + 基础编程真题</span><span class="hr">15 题 + 1 套真题</span></div>
+    <ul>
+      <li><b>结果填空题三大招</b>：打表法、暴力枚举、数学推导。填空题不要求最优解，只要求算对——这是零基础选手的最佳得分点</li>
+      <li>把 13–17 届的填空题<b>全部重做一遍</b>，每题都必须写代码验证（禁止手算）</li>
+      <li>同时刷基础编程真题（模拟题、简单枚举题）</li>
+    </ul>
+    <div class="wk-c"><b>完成判据：</b>限时 60 分钟做 5 道填空题，正确率 ≥ 80%</div>
+  </div>
+
+  <div class="wk">
+    <div class="wk-h"><b>W18</b><span class="dt">02.15–02.21</span><span class="tt">DP + 贪心真题</span><span class="hr">15 题 + 1 套真题</span></div>
+    <ul>
+      <li>集中攻克历年 DP 与贪心类真题</li>
+      <li>建立并不断补充<b>"题目特征 → 该用哪种 DP"的映射表</b>（例如：看到"最多/最少选几个"→ 背包；看到"区间合并"→ 区间 DP；看到"n ≤ 20"→ 状压）</li>
+    </ul>
+    <div class="wk-c"><b>完成判据：</b>完整真题套卷（4h 掐表）<b>≥ 38/100</b></div>
+  </div>
+
+  <div class="wk">
+    <div class="wk-h"><b>W19</b><span class="dt">02.22–02.28</span><span class="tt">搜索 + 图论 + 字符串真题</span><span class="hr">15 题 + 1 套真题</span></div>
+    <ul>
+      <li>搜索与图论类真题（注意读题：有向/无向、重边/自环、是否连通）</li>
+      <li>字符串基础处理专题：切片、<code>join</code>、字符统计、<code>ord/chr</code>、回文判定</li>
+      <li>KMP 与字符串哈希作为<b>加分项</b>（有余力再学，不投入过多时间）</li>
+    </ul>
+    <div class="wk-c"><b>完成判据：</b>完整真题套卷 <b>≥ 40/100</b></div>
+  </div>
+
+  <div class="wk">
+    <div class="wk-h"><b>W20</b><span class="dt">03.01–03.07</span><span class="tt">近 3 届套卷自测 + 弱项定位</span><span class="hr">3 套真题</span></div>
+    <ul>
+      <li>连续 3 套完整真题，全部掐表 4 小时、固定 09:00–13:00</li>
+      <li>统计各模块得分率，产出<b>"弱项 Top3"清单</b>——这是下一阶段唯一的行动依据</li>
+      <li>把一刷二刷中的错题整理成"错题重做清单"</li>
+    </ul>
+    <div class="wk-c"><b>完成判据（阶段验收）：</b>近 3 届真题平均 <b>≥ 38/100</b>；累计题量 ≥ 380 题</div>
+  </div>
+
+  <!-- 阶段 5 -->
+  <div class="ph-band" style="background:#a86a08">阶段 ⑤ 全真模拟 <span>W21–W24 · 03.08–04.04 · 4 周 · 约 70 小时 · 累计 420 题</span></div>
+
+  <div class="wk">
+    <div class="wk-h"><b>W21</b><span class="dt">03.08–03.14</span><span class="tt">全真模拟 I + 骗分体系</span><span class="hr">10 题 + 1 套模拟</span></div>
+    <ul>
+      <li>建立<b>骗分清单</b>：暴力枚举拿小数据点、特殊性质特判（如 n=1、有序输入）、随机化取近似</li>
+      <li>明确每类题的"最小可拿分动作"：写不出正解时，先写一份能过样例的暴力交上去</li>
+    </ul>
+    <div class="wk-c"><b>完成判据：</b>模拟赛 <b>≥ 40/100</b>；骗分清单成型（至少 8 条）</div>
+  </div>
+
+  <div class="wk">
+    <div class="wk-h"><b>W22</b><span class="dt">03.15–03.21</span><span class="tt">全真模拟 II + 中档题攻坚</span><span class="hr">10 题 + 1 套模拟</span></div>
+    <ul>
+      <li>针对"能 AC 但不稳 AC"的题型集中练（各 10 题），把不稳定变成稳定</li>
+      <li>复查错题本中标记为"看题解懂了"的题目，重新独立做一遍</li>
+    </ul>
+    <div class="wk-c"><b>完成判据：</b>模拟赛 <b>≥ 43/100</b></div>
+  </div>
+
+  <div class="wk">
+    <div class="wk-h"><b>W23</b><span class="dt">03.22–03.28</span><span class="tt">全真模拟 III + 弱项爆破</span><span class="hr">10 题 + 1 套模拟</span></div>
+    <ul>
+      <li>按 W20 产出的"弱项 Top3"，每个弱项定向刷 20 题，直到能独立 AC</li>
+      <li>本周末模拟主动<b>提前 30 分钟交卷</b>，逼自己提速，检验时间管理</li>
+    </ul>
+    <div class="wk-c"><b>完成判据：</b>模拟赛 <b>≥ 45/100</b>；弱项 Top3 中有至少 2 项已清零</div>
+  </div>
+
+  <div class="wk">
+    <div class="wk-h"><b>W24</b><span class="dt">03.29–04.04</span><span class="tt">全真模拟 IV + 模板默写大考</span><span class="hr">10 题 + 1 套模拟</span></div>
+    <ul>
+      <li>最后一次完整校准模拟（决定考试当天的题目顺序策略）</li>
+      <li><b>模板默写大考</b>：20 个必背模板，每个限时 5 分钟闭卷默写并跑通样例</li>
+      <li>整理"考场检查清单"（见第 ⑨ ⑩ 节），打印出来</li>
+    </ul>
+    <div class="wk-c"><b>完成判据（阶段验收）：</b>模拟赛稳定 <b>≥ 48/100</b>；模板默写 20/20 通过；累计题量 ≥ 420 题</div>
+  </div>
+
+  <!-- 阶段 6 -->
+  <div class="ph-band" style="background:#c0392b">阶段 ⑥ 临考周 <span>W25 · 04.05–04.11 · 约 14 小时 · 不碰新题</span></div>
+
+  <div class="wk">
+    <div class="wk-h"><b>W25</b><span class="dt">04.05–04.10</span><span class="tt">只复盘、只默写、调状态</span><span class="hr">0 新题</span></div>
+    <ul>
+      <li><b>4.5–4.7</b>：只复盘旧错题 + 每天默写 5 个模板。<b>绝对不碰新题</b>——新题会打击信心且来不及消化</li>
+      <li><b>4.8（周三）</b>：轻量做 1 道熟悉的题保持手感，晚上早睡，开始把作息调到"上午 9 点最清醒"</li>
+      <li><b>4.9（周四）</b>：确认考场位置、设备、账号能登录、考试时间段；准备草稿纸和笔；把"考场检查清单"再看一遍</li>
+      <li><b>4.10（周六）</b>：<b>考试日</b>。按第 ⑨ 节的时间轴执行</li>
+    </ul>
+    <div class="wk-c"><b>完成判据：</b>20 个模板全部默写通过；睡眠充足；考场信息确认无误</div>
+  </div>
+</section>
+
+<!-- ===== 6 ===== -->
+<section id="s6">
+  <h2><span class="num">6</span>知识点优先级（零基础裁剪版）</h2>
+  <p class="lead"><span class="b b-p0">P0 必考</span> 不做等于白来 · <span class="b b-p1">P1 高频</span> 省市二的分水岭 · <span class="b b-p2">P2 加分</span> 有余力再学 · <span class="b b-p3">P3 已砍</span> <b>本计划不安排学习时间</b>。</p>
+
+  <div class="tw">
+  <table>
+    <thead><tr><th style="width:128px">模块</th><th>知识点</th><th class="c nowrap" style="width:56px">优先级</th><th class="c nowrap" style="width:86px">学习周次</th></tr></thead>
+    <tbody>
+      <tr><td rowspan="4"><b>A 语言与工具</b></td><td>快读快写 / 输入输出格式</td><td class="c"><span class="b b-p0">P0</span></td><td class="c nowrap">W1</td></tr>
+      <tr><td>内置容器选型（list/dict/set/deque/Counter/defaultdict）</td><td class="c"><span class="b b-p0">P0</span></td><td class="c nowrap">W1</td></tr>
+      <tr><td>标准库（heapq/bisect/itertools/lru_cache/math）</td><td class="c"><span class="b b-p0">P0</span></td><td class="c nowrap">W1</td></tr>
+      <tr><td>复杂度分析（Python 10⁷/10⁸ 经验线）</td><td class="c"><span class="b b-p0">P0</span></td><td class="c nowrap">W1</td></tr>
+
+      <tr><td rowspan="8"><b>B 基础算法</b></td><td>枚举与暴力 + 排序算法（含归并逆序对、快排第 k 大）</td><td class="c"><span class="b b-p0">P0</span></td><td class="c nowrap">W2</td></tr>
+      <tr><td>二分（三模板 + 二分答案）</td><td class="c"><span class="b b-p0">P0</span></td><td class="c nowrap">W3</td></tr>
+      <tr><td>前缀和 / 差分（一维 + 二维）</td><td class="c"><span class="b b-p0">P0</span></td><td class="c nowrap">W4</td></tr>
+      <tr><td>双指针 / 滑动窗口</td><td class="c"><span class="b b-p0">P0</span></td><td class="c nowrap">W4</td></tr>
+      <tr><td>哈希（计数 / 去重 / 映射）</td><td class="c"><span class="b b-p0">P0</span></td><td class="c nowrap">W5</td></tr>
+      <tr><td>栈 / 队列 / 单调栈 / 单调队列</td><td class="c"><span class="b b-p1">P1</span></td><td class="c nowrap">W5</td></tr>
+      <tr><td>堆与优先队列 / 递归 / 分治 / 树基础</td><td class="c"><span class="b b-p1">P1</span></td><td class="c nowrap">W6</td></tr>
+      <tr><td>并查集 / DFS / BFS / 回溯剪枝</td><td class="c"><span class="b b-p0">P0</span></td><td class="c nowrap">W7–W8</td></tr>
+
+      <tr><td rowspan="8"><b>C 动态规划</b></td><td>DP 四步法 + 「最后一步」倒推状态</td><td class="c"><span class="b b-p0">P0</span></td><td class="c nowrap">W9</td></tr>
+      <tr><td>线性 DP（最大子段和 / LIS / LCS / 编辑距离）</td><td class="c"><span class="b b-p0">P0</span></td><td class="c nowrap">W9–W10</td></tr>
+      <tr><td>背包（01 / 完全 / 多重 / 分组）</td><td class="c"><span class="b b-p0">P0</span></td><td class="c nowrap">W11</td></tr>
+      <tr><td>区间 DP</td><td class="c"><span class="b b-p1">P1</span></td><td class="c nowrap">W10</td></tr>
+      <tr><td>树形 DP / 树的直径</td><td class="c"><span class="b b-p1">P1</span></td><td class="c nowrap">W12</td></tr>
+      <tr><td>记忆化搜索</td><td class="c"><span class="b b-p0">P0</span></td><td class="c nowrap">W12</td></tr>
+      <tr><td>状压 DP</td><td class="c"><span class="b b-p2">P2</span></td><td class="c nowrap">W12</td></tr>
+      <tr><td>数位 DP / 概率期望 DP / 斜率优化</td><td class="c"><span class="b b-p3">P3 已砍</span></td><td class="c nowrap">—</td></tr>
+
+      <tr><td rowspan="6"><b>D 贪心 / 图论</b></td><td>区间调度 / 覆盖 / 选点、交换论证、堆贪心</td><td class="c"><span class="b b-p0">P0</span></td><td class="c nowrap">W13</td></tr>
+      <tr><td>图的存储与遍历 / 连通分量 / 二分图染色</td><td class="c"><span class="b b-p0">P0</span></td><td class="c nowrap">W14</td></tr>
+      <tr><td>拓扑排序（Kahn）</td><td class="c"><span class="b b-p0">P0</span></td><td class="c nowrap">W14</td></tr>
+      <tr><td>最短路（Dijkstra / BF / SPFA / Floyd / 0-1 BFS）</td><td class="c"><span class="b b-p0">P0</span></td><td class="c nowrap">W15</td></tr>
+      <tr><td>最小生成树（Kruskal / Prim）+ 树的直径 + 倍增 LCA</td><td class="c"><span class="b b-p1">P1</span></td><td class="c nowrap">W16</td></tr>
+      <tr><td>Tarjan 强连通 / 割点与桥 / 二分图匹配 / 差分约束</td><td class="c"><span class="b b-p3">P3 已砍</span></td><td class="c nowrap">—</td></tr>
+
+      <tr><td rowspan="4"><b>E 字符串</b></td><td>切片 / join / 字符统计 / ord-chr / 回文判定</td><td class="c"><span class="b b-p0">P0</span></td><td class="c nowrap">贯穿 W19</td></tr>
+      <tr><td>字符串哈希</td><td class="c"><span class="b b-p2">P2</span></td><td class="c nowrap">W19</td></tr>
+      <tr><td>KMP / Trie</td><td class="c"><span class="b b-p2">P2</span></td><td class="c nowrap">W19</td></tr>
+      <tr><td>Manacher / 后缀数组 / AC 自动机</td><td class="c"><span class="b b-p3">P3 已砍</span></td><td class="c nowrap">—</td></tr>
+
+      <tr><td rowspan="5"><b>F 数学基础</b></td><td>质数与筛法（埃氏 / 线性筛）/ 质因数分解</td><td class="c"><span class="b b-p1">P1</span></td><td class="c nowrap">W13</td></tr>
+      <tr><td>gcd / lcm / 快速幂</td><td class="c"><span class="b b-p0">P0</span></td><td class="c nowrap">W13</td></tr>
+      <tr><td>组合数（杨辉三角 / math.comb）</td><td class="c"><span class="b b-p1">P1</span></td><td class="c nowrap">W13</td></tr>
+      <tr><td>闰年与日期处理 / 负数取模 / 进制转换</td><td class="c"><span class="b b-p0">P0</span></td><td class="c nowrap">W13</td></tr>
+      <tr><td>逆元 / 扩展欧几里得 / 矩阵快速幂 / 中国剩余定理</td><td class="c"><span class="b b-p3">P3 已砍</span></td><td class="c nowrap">—</td></tr>
+
+      <tr><td rowspan="3"><b>G 应试专项</b></td><td>打表法 / 暴力枚举解填空题</td><td class="c"><span class="b b-p0">P0</span></td><td class="c nowrap">W17</td></tr>
+      <tr><td>骗分策略（暴力 / 特判 / 小数据抢分）</td><td class="c"><span class="b b-p0">P0</span></td><td class="c nowrap">W21</td></tr>
+      <tr><td>大模拟题读题与拆解</td><td class="c"><span class="b b-p1">P1</span></td><td class="c nowrap">W19</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="call ok"><b>砍掉 P3 是这份零基础计划最重要的决定。</b>后缀数组、AC 自动机、二分图匹配这些内容，在省赛中出现频率极低，但每个都要吃掉你 10–15 小时。把 60 小时省下来投给 DP、图论和填空专项，对"过省二线"的贡献大得多。</div>
+</section>
+
+<!-- ===== 7 ===== -->
+<section id="s7">
+  <h2><span class="num">7</span>真题与模拟赛训练节奏</h2>
+  <div class="call"><b>真题范围与分值：</b>以<b>第 14–17 届</b>为主（这四届的<b>逐题题号、题型、分值、考点</b>已完整收录在 <a href="#s0b">第 0b 节</a>，同时内嵌在打卡站的「近 4 届真题库」面板里）。<br>注意分制差异：做 14 届卷是 <b>10 题 150 分</b>，做 15–17 届卷是 <b>8 题 100 分</b>——<b>两者不能直接比分数，要按百分比比</b>（对照表见第 0b 节）。建议二刷、三刷<b>优先用 15–17 届卷</b>，因为它们更接近第 18 届的实际结构。</div>
+
+  <h3>真题三刷法</h3>
+  <div class="grid3">
+    <div class="card" style="margin:0">
+      <span class="b b-blue">一刷 · 拆解</span>
+      <h4 style="margin-top:8px">W17–W20</h4>
+      <p style="font-size:13px; margin-bottom:0">按<b>模块</b>拆解 13–17 届真题，<b>不限时</b>，做不出就看题解也要弄懂。每道题必须写出"关键一步是什么"。</p>
+    </div>
+    <div class="card" style="margin:0">
+      <span class="b b-purple">二刷 · 套卷</span>
+      <h4 style="margin-top:8px">W20–W21</h4>
+      <p style="font-size:13px; margin-bottom:0">整理成完整套卷，掐表 4 小时、09:00–13:00 同时段。此时检验的是<b>时间分配</b>，不是会不会。</p>
+    </div>
+    <div class="card" style="margin:0">
+      <span class="b b-teal">三刷 · 错题</span>
+      <h4 style="margin-top:8px">W22–W24</h4>
+      <p style="font-size:13px; margin-bottom:0">只做一刷二刷中做错和半对的题，限时快刷，直到"看见题就想起坑在哪"。</p>
+    </div>
+  </div>
+
+  <h3>模拟赛节奏表</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th class="nowrap">阶段</th><th class="c nowrap">频率</th><th class="c nowrap">形式 / 时长</th><th>时间</th><th class="c nowrap">得分线<br>（百分比口径）</th></tr></thead>
+    <tbody>
+      <tr><td>② 基础算法</td><td class="c">每 2 周 1 次</td><td class="c">专题测 2h</td><td>周日下午</td><td class="c">—</td></tr>
+      <tr><td>③ 核心攻坚</td><td class="c">每周 1 次</td><td class="c">半套模拟 2h</td><td>周日上午</td><td class="c">32%</td></tr>
+      <tr><td>④ 真题专题</td><td class="c">每周 1 次</td><td class="c">完整真题 4h</td><td>周六或周日 09:00–13:00</td><td class="c">38% → 40%</td></tr>
+      <tr><td>⑤ 全真模拟</td><td class="c">每周 1 次 + 补题</td><td class="c">完整模拟 4h</td><td><b>周六 09:00–13:00</b></td><td class="c">40% → 48%</td></tr>
+      <tr><td>⑥ 临考周</td><td class="c">0 次</td><td class="c">只复盘</td><td>—</td><td class="c">—</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="call warn"><b>为什么必须 09:00–13:00？</b>省赛上午开考、连打 4 小时。让身体在固定时段进入高强度思考状态，比赛当天会明显省力。这是零基础选手最容易忽略、但性价比最高的一项准备。</div>
+
+  <h3>模拟赛后的固定复盘四问（必须写下来）</h3>
+  <ol>
+    <li><b>时间去哪了？</b>逐题记录耗时，找出"吃掉时间的黑洞题"。</li>
+    <li><b>丢分是因为不会，还是因为失误？</b>两类分开统计——失误可以消灭，不会需要补课。</li>
+    <li><b>这题的最小可拿分是多少？我拿到没有？</b></li>
+    <li><b>下次遇到同类题，我的第一个动作应该是什么？</b>写成一个可执行的判断规则。</li>
+  </ol>
+</section>
+
+<!-- ===== 8 ===== -->
+<section id="s8">
+  <h2><span class="num">8</span>常见易错点清单</h2>
+  <p class="lead">这些坑吞掉的分数比"不会做"更多。建议打印，每次模拟赛前扫一遍。</p>
+
+  <h3>Ⅰ · 语言与实现层（零基础最容易踩）</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th style="width:158px">易错点</th><th>具体表现</th><th>对策</th></tr></thead>
+    <tbody>
+      <tr><td>忘记 import</td><td>用了 <code>math.sqrt</code> 却没 import，直接 0 分</td><td>参赛模板第一行把常用库全 import</td></tr>
+      <tr><td>输入格式读错</td><td>多行输入只读了一行；不定长输入不会处理</td><td>统一用 <code>sys.stdin.read().split()</code> + 指针推进</td></tr>
+      <tr><td>递归深度超限</td><td>DFS 深度上万时 <code>RecursionError</code></td><td><code>sys.setrecursionlimit(10**6)</code>，深场景改迭代</td></tr>
+      <tr><td>浅拷贝陷阱</td><td><code>[[0]*n]*m</code> 造成 m 行共用同一列表</td><td>写 <code>[[0]*n for _ in range(m)]</code></td></tr>
+      <tr><td>可变默认参数</td><td><code>def f(a=[])</code> 跨调用共享列表</td><td>默认参数写 <code>None</code>，函数体内初始化</td></tr>
+      <tr><td>迭代器耗尽</td><td><code>map/zip</code> 返回迭代器，第二次遍历为空</td><td>需要复用就 <code>list()</code> 包一层</td></tr>
+      <tr><td>字符串拼接</td><td>循环里 <code>s += c</code> 导致 O(n²)</td><td>收集到 list，最后 <code>''.join(lst)</code></td></tr>
+      <tr><td>整数除法方向</td><td>负数 <code>//</code> 向下取整（<code>-7//2 = -4</code>）</td><td>负数场景显式用 <code>int(a/b)</code></td></tr>
+      <tr><td>负数取模</td><td><code>-1 % 5</code> 得到 4，与预期不符</td><td>统一写 <code>(a % m + m) % m</code></td></tr>
+      <tr><td>浮点精度</td><td>大数相减 / 累加产生误差导致答案不符</td><td>优先整数运算；必须浮点时用 <code>decimal</code></td></tr>
+      <tr><td>可变对象作 key</td><td>list 作为 dict key 报 <code>TypeError</code></td><td>转成 <code>tuple</code></td></tr>
+      <tr><td>全局变量作用域</td><td>函数内改全局变量忘了 <code>global</code> / 闭包忘了 <code>nonlocal</code></td><td>用列表封装状态或显式声明关键字</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Ⅱ · 算法逻辑层</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th style="width:158px">易错点</th><th>具体表现</th><th>对策</th></tr></thead>
+    <tbody>
+      <tr><td>复杂度估算错</td><td>O(n²) 在 n=10⁵ 直接 TLE，Python 常数还更大</td><td>看数据范围反推：10⁵ → O(n log n)；10³ → O(n²) 可接受</td></tr>
+      <tr><td>二分边界</td><td>区间开闭搞混导致死循环 / 漏解</td><td>固定一套模板（闭区间 + <code>while l &lt;= r</code>），永不换风格</td></tr>
+      <tr><td>二分前提</td><td>对无单调性的序列用二分</td><td>用前先确认"答案有单调性 / 可判定性"</td></tr>
+      <tr><td>DP 初始化</td><td>求 max 时未初始化成 <code>-inf</code>，非法状态被算进去</td><td>先明确"哪些状态非法"，初始化与转移保持一致</td></tr>
+      <tr><td>DP 遍历顺序</td><td>01 背包一维写成正序（变成完全背包）</td><td>记住：<b>01 逆序、完全正序</b></td></tr>
+      <tr><td>区间 DP 循环序</td><td>按左端点枚举导致状态未就绪</td><td>按<b>区间长度递增</b>枚举</td></tr>
+      <tr><td>状压范围错</td><td>mask 范围写成 <code>1&lt;&lt;(n-1)</code></td><td>写下 n 的具体值再推范围</td></tr>
+      <tr><td>并查集退化</td><td>忘写路径压缩导致链式结构 TLE</td><td>find 里每步都挂到根上</td></tr>
+      <tr><td>图不连通</td><td>只从节点 1 出发，遗漏连通分量</td><td>对所有未访问节点都发起一次 DFS/BFS</td></tr>
+      <tr><td>图重边 / 自环</td><td>没处理导致计数多算或死循环</td><td>读图时去重、跳过自环</td></tr>
+      <tr><td>节点编号起点</td><td>题目 1-indexed、代码 0-indexed 混用</td><td>读入时统一偏移，全篇一致</td></tr>
+      <tr><td>Dijkstra 用错</td><td>有负权边还跑 Dijkstra</td><td>负权改 Bellman-Ford / SPFA</td></tr>
+      <tr><td>无穷大溢出</td><td><code>inf</code> 参与运算后比较出错</td><td>用 <code>float('inf')</code> 或足够大的整数常量</td></tr>
+      <tr><td>贪心排序依据错</td><td>区间调度按左端点排（应按右端点）</td><td>每类贪心记住"按什么排序"，并知道为什么</td></tr>
+      <tr><td>回溯忘记撤销</td><td>递归返回后没恢复状态，后续分支被污染</td><td>把"做选择 / 撤销"写成严格配对的代码块</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h3>Ⅲ · 应试与提交层</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th style="width:158px">易错点</th><th>具体表现</th><th>对策</th></tr></thead>
+    <tbody>
+      <tr><td>题意理解偏差</td><td>漏看"子串 vs 子序列"、"连续 vs 不连续"、"是否去重"</td><td>读两遍题，用样例反推题意；样例过 ≠ 题意对</td></tr>
+      <tr><td>只过样例</td><td>针对样例打表，评测数据一换就 0 分</td><td>评测数据与样例不同，必须写通解</td></tr>
+      <tr><td>边界未测</td><td>n=1、空输入、全相同元素、最大规模没考虑</td><td>写完先跑 n=1 和 n=max 两个极端用例</td></tr>
+      <tr><td>输出格式</td><td>行尾多余空格、该换行没换行、多写说明文字</td><td>只用 <code>print(result)</code>；填空题不写多余内容</td></tr>
+      <tr><td>提交不完整</td><td>以为保存了但没提交；多次提交后忘了哪次是最终版</td><td>每题至少提交一次；交卷前逐个确认最后一次提交</td></tr>
+      <tr><td>文件不统一</td><td>代码分散在多文件，提交时只拷了一部分</td><td>所有源码写在同一文件内</td></tr>
+      <tr><td>用了第三方库</td><td>习惯 <code>numpy/pandas</code>，赛场无法运行</td><td>从第一天就只用标准库练题</td></tr>
+      <tr><td>死磕难题</td><td>一道题耗掉 1 小时，挤掉简单题时间</td><td>单题 20 分钟无进展立即跳过</td></tr>
+      <tr><td>零基础特有：追求完美</td><td>非要想出最优解才提交，结果一道都没交</td><td><b>先交暴力拿部分分</b>，再迭代优化</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ===== 9 ===== -->
+<section id="s9">
+  <h2><span class="num">9</span>考场 4 小时时间战术</h2>
+  <div class="axis">
+    <div class="ax-row"><div class="mono">00:00–00:10</div><div class="ax-blk" style="background:#8b93a8; width:10%">通读全卷，标 ★/★★/★★★</div><div class="mono" style="text-align:right">10 min</div></div>
+    <div class="ax-row"><div class="mono">00:10–00:50</div><div class="ax-blk" style="background:#3f7fd4; width:40%">填空题：会做立刻做，卡住标记跳过</div><div class="mono" style="text-align:right">40 min</div></div>
+    <div class="ax-row"><div class="mono">00:50–01:55</div><div class="ax-blk" style="background:#0f7a68; width:65%">★ 易档编程题：先写暴力跑通，再优化</div><div class="mono" style="text-align:right">65 min</div></div>
+    <div class="ax-row"><div class="mono">01:55–03:05</div><div class="ax-blk" style="background:#5b4bb0; width:70%">★★ 中档编程题：选最有思路的先做</div><div class="mono" style="text-align:right">70 min</div></div>
+    <div class="ax-row"><div class="mono">03:05–03:35</div><div class="ax-blk" style="background:#a86a08; width:30%">★★★ 难题骗分 + 回填空档</div><div class="mono" style="text-align:right">30 min</div></div>
+    <div class="ax-row"><div class="mono">03:35–04:00</div><div class="ax-blk" style="background:#c0392b; width:25%">自检 + 确认所有提交</div><div class="mono" style="text-align:right">25 min</div></div>
+  </div>
+
+  <h3>三条铁律</h3>
+  <div class="grid3">
+    <div class="card" style="margin:0"><span class="b b-p0">铁律 1</span><p style="font-size:13.5px; margin:8px 0 0"><b>单题思考超 20 分钟无实质进展 → 立即跳。</b>写下当前思路和卡点再走。沉没成本是赛场上最贵的税。</p></div>
+    <div class="card" style="margin:0"><span class="b b-p0">铁律 2</span><p style="font-size:13.5px; margin:8px 0 0"><b>每题都要有一次"已提交"的保底版本。</b>先交暴力拿部分分，再替换成优化解。永远不要留一道"还在改所以没交"的题。</p></div>
+    <div class="card" style="margin:0"><span class="b b-p0">铁律 3</span><p style="font-size:13.5px; margin:8px 0 0"><b>最后 10 分钟只做一件事：确认所有答案都是"最后一次提交"。</b>多次提交以最后一次为准，改坏了没回滚是最冤的丢分。</p></div>
+  </div>
+
+  <h3>零基础选手的额外建议</h3>
+  <ul>
+    <li><b>填空题是你的主战场。</b>它不依赖高级算法，只需要暴力枚举或打表。零基础选手应该把填空题当成"必得分"来经营，而不是编程题的配菜。</li>
+    <li><b>第一题永远先写输入输出框架，跑通样例再填逻辑。</b>这能避免"写完才发现输入格式理解错了"这种低级的全盘重来。</li>
+    <li><b>草稿纸按题号分区。</b>每题的状态、样例、卡点各占一块，避免思路互相污染。</li>
+    <li><b>设两个闹钟：剩 60 分钟、剩 25 分钟。</b>第一个提醒收尾，第二个提醒确认提交。</li>
+    <li><b>不追求满分。</b>做出 3 道满分的题，好过 1 道满分 + 4 道 0 分。目标永远是总分最大化。</li>
+  </ul>
+</section>
+
+<!-- ===== 10 ===== -->
+<section id="s10">
+  <h2><span class="num">10</span>阶段性验收机制</h2>
+  <div class="tw">
+  <table>
+    <thead><tr><th class="nowrap">阶段</th><th class="nowrap">时间</th><th>硬性指标</th><th>检验方式</th><th>未达标怎么办</th></tr></thead>
+    <tbody>
+      <tr><td class="ph">① 语法与工具</td><td class="nowrap">10.25 前</td><td>摸底卷出分；快读模板能默写；模板库 v1 完成</td><td>不计时做 1 套往年真题并逐题打分</td><td>语法都还不熟 → W1 延长 3 天专补语法与容器，从阶段②里挤</td></tr>
+      <tr><td class="ph">② 基础算法</td><td class="nowrap">12.13 前</td><td>累计 <b>155 题</b>；专题测 <b>≥ 40/75</b>；基础题通过率 ≥ 75%</td><td>W8 末 2 小时专题测（排序/二分/前缀和/栈堆/搜索 各 1 题）</td><td>某模块 &lt; 60% → 阶段③的周六上午抽 2h 回炉，只补该模块</td></tr>
+      <tr><td class="ph">③ 核心攻坚</td><td class="nowrap">02.07 前</td><td>累计 <b>315 题</b>；20 个模板入库；<b>模拟 ≥ 32/100</b></td><td>W16 末完整模拟赛（4h）+ 随机抽 10 个模板默写</td><td>DP 通过率低 → 阶段④把 DP 真题期从 1 周扩到 1.5 周，压缩字符串期</td></tr>
+      <tr><td class="ph">④ 真题专题</td><td class="nowrap">03.07 前</td><td>累计 <b>380 题</b>；近 3 届真题平均 <b>≥ 38/100</b>；填空正确率 ≥ 80%</td><td>W20 连续 3 套完整真题掐表自测，取平均</td><td>均分 &lt; 38% → 阶段⑤模拟频率提到每周 2 次；填空有错 → 专练 30 道填空</td></tr>
+      <tr><td class="ph">⑤ 全真模拟</td><td class="nowrap">04.04 前</td><td>累计 <b>420 题</b>；模拟稳定 <b>≥ 48/100</b>；模板默写 20/20</td><td>W21–W24 四次模拟的成绩曲线（要求<b>方差小、趋势向上</b>）</td><td>波动大 → 问题在时间管理而非能力，W24 加练 2 次提前 30 分钟收卷</td></tr>
+      <tr style="background:var(--green-l)"><td class="ph">最终目标</td><td class="nowrap">04.10</td><td><b>省二（≥ 40 分 / 100 分制）</b></td><td>省赛正式成绩</td><td>错题本 + 模板库是留在身上的资产，明年可复用</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="call ok"><b>成绩曲线的正确样子：</b>起点低 → 快速上升到及格线 → 长时间小幅波动上行 → 最后收敛稳定。如果第 4 次模拟还在大起大落，说明问题不是"不会"而是"不稳"——那就把精力从"学新算法"转到"时间管理 + 复现稳定性"。</div>
+  <div class="call dang"><b>一个残酷但重要的提醒：</b>零基础计划最大的风险不是难度，而是<b>断档</b>。只要连续两周执行率低于 60%，阶段③的 DP 就会彻底跟不上。遇到这种情况，<b>正确的做法是主动延后 DP 开始时间、砍掉状压 DP 和倍增 LCA</b>，而不是硬赶进度——保住省二底线比追求省一更重要。</div>
+</section>
+
+<!-- ===== 11 ===== -->
+<section id="s11">
+  <h2><span class="num">11</span>资源清单与必背模板</h2>
+  <div class="grid2">
+    <div class="card">
+      <h4 style="margin-top:0">官方与真题</h4>
+      <ul style="font-size:13.5px; margin-bottom:0">
+        <li><b>大赛官网</b> dasai.lanqiao.cn — 报名、通知、竞赛规则</li>
+        <li><b>蓝桥云课</b> lanqiao.cn — 历年真题、蓝桥杯专属题库（首选）</li>
+        <li><b>Dotcpp</b> dotcpp.com/oj — 蓝桥杯真题合集</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4 style="margin-top:0">刷题与知识</h4>
+      <ul style="font-size:13.5px; margin-bottom:0">
+        <li><b>洛谷</b> luogu.com.cn — 有蓝桥杯题单，按难度分级（零基础首选，从"入门"标签开始）</li>
+        <li><b>OI Wiki</b> oi-wiki.org — 算法知识体系（当字典查，别通读）</li>
+        <li>《算法竞赛入门经典》紫书 — 入门章节按顺序刷</li>
+      </ul>
+    </div>
+  </div>
+  <div class="call warn"><b>铁律：日常就只用标准库。</b>赛场禁止 pip 第三方库。零基础选手尤其容易依赖 <code>numpy</code> 处理数组，赛场上会瞬间失去战斗力。从第一天开始，只用 <code>math / itertools / collections / heapq / bisect / functools / sys / re / datetime / decimal</code>。</div>
+
+  <h3>必背模板清单（20 个 · W24 逐个默写）</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th class="c" style="width:44px">#</th><th>模板</th><th class="c nowrap" style="width:70px">入库周</th><th class="c" style="width:44px">#</th><th>模板</th><th class="c nowrap" style="width:70px">入库周</th></tr></thead>
+    <tbody>
+      <tr><td class="c">1</td><td>快读快写骨架</td><td class="c nowrap">W1</td><td class="c">11</td><td>回溯 + 剪枝框架</td><td class="c nowrap">W8</td></tr>
+      <tr><td class="c">2</td><td>归并排序 / 逆序对</td><td class="c nowrap">W2</td><td class="c">12</td><td>线性 DP（最大子段和 / LIS / LCS）</td><td class="c nowrap">W9–W10</td></tr>
+      <tr><td class="c">3</td><td>快速排序 / 第 k 大</td><td class="c nowrap">W2</td><td class="c">13</td><td>背包（01 / 完全 / 多重 / 分组）</td><td class="c nowrap">W11</td></tr>
+      <tr><td class="c">4</td><td>二分三模板 + 二分答案</td><td class="c nowrap">W3</td><td class="c">14</td><td>区间 DP</td><td class="c nowrap">W10</td></tr>
+      <tr><td class="c">5</td><td>前缀和 / 差分（一维 + 二维）</td><td class="c nowrap">W4</td><td class="c">15</td><td>树形 DP / 树的直径</td><td class="c nowrap">W12</td></tr>
+      <tr><td class="c">6</td><td>双指针 / 滑动窗口</td><td class="c nowrap">W4</td><td class="c">16</td><td>状压 DP</td><td class="c nowrap">W12</td></tr>
+      <tr><td class="c">7</td><td>单调栈 / 单调队列</td><td class="c nowrap">W5</td><td class="c">17</td><td>拓扑排序（Kahn）</td><td class="c nowrap">W14</td></tr>
+      <tr><td class="c">8</td><td>堆操作（TopK / 多路归并）</td><td class="c nowrap">W6</td><td class="c">18</td><td>堆优化 Dijkstra</td><td class="c nowrap">W15</td></tr>
+      <tr><td class="c">9</td><td>并查集</td><td class="c nowrap">W7</td><td class="c">19</td><td>Kruskal / Prim</td><td class="c nowrap">W16</td></tr>
+      <tr><td class="c">10</td><td>DFS / BFS 网格搜索</td><td class="c nowrap">W7</td><td class="c">20</td><td>线性筛 / 快速幂 / 组合数</td><td class="c nowrap">W13</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p style="font-size:13px; color:var(--ink3)">在 <code>template.py</code> 里为每个模板写一个"可调用函数 + 一行注释说明适用场景"。"入库周"是它必须完成的周次——<b>每周日默写当周新入库的模板，是这份计划的日常底线动作</b>。</p>
+</section>
+
+<!-- ===== 12 ===== -->
+<section id="s11b">
+  <h2><span class="num">12</span>配套工具与自动化（这份计划怎么真的跑起来）</h2>
+  <p class="lead">上面 0–11 节是「内容」，这一节是「执行系统」。全部在 <code>D:\Work buddy\蓝桥杯18届Python备赛计划\</code> 里，双击即用，不需要安装任何东西。</p>
+
+  <div class="tw">
+  <table>
+    <thead><tr><th style="width:190px">工具</th><th>干什么的</th><th style="width:140px">什么时候用</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><b>备赛打卡站</b><br><code>备赛打卡站\<br>启动打卡站.bat</code></td>
+        <td>每日主界面。按日期列出<b>当天该学的知识点、该做的题、该背的模板、该刷的真题</b>；勾选即打卡，进度自动写进 <code>progress.json</code>，还会记录每条的完成时间，支持补记和查看历史。<br><span style="color:var(--ink3)">（这就是这一整份计划的<b>可执行版本</b>——第 5 节的逐周任务和它是一套数据，改一处两边同步。）</span></td>
+        <td><b>每天都开</b></td>
+      </tr>
+      <tr>
+        <td><b>做题页</b><br>打卡站里点<br>「打开做题页」</td>
+        <td>左右分栏：<b>左边题面、右边代码编辑器</b>。写完按 <b>Ctrl+Enter</b> 直接在页面里跑，判分结果就在下方 output 里，不用切窗口。<br>工具栏还有「在 IDLE 里打开」，想练考场手感随时切过去，两边读写的是同一个文件。</td>
+        <td>做题时</td>
+      </tr>
+      <tr>
+        <td><b>练习册</b><br><code>练习册\<br>IDLE-*.bat</code></td>
+        <td>W0 的两本查漏练习册：<b>语法查漏（39 个判分点）+ 内置函数补漏（9 个判分点）</b>，自带判分代码，写完按 F5 直接看结果。<br>用 Python 3.8 的 IDLE 打开 —— 和考场环境一致。</td>
+        <td><b>W0–W2 打基础</b></td>
+      </tr>
+      <tr>
+        <td><b>定时推送</b><br>（自动，无需操作）</td>
+        <td>每天 <b>早 9:00</b> 推当天任务清单，<b>晚 10:00</b> 推当天完成核对。晚间那份读的就是 <code>progress.json</code> 里的真实进度，文案同时留档在 <code>备赛打卡站\outbox\</code>。</td>
+        <td>自动</td>
+      </tr>
+      <tr>
+        <td><b>技术方案说明</b><br><code>备赛打卡站\<br>技术方案说明.html</code></td>
+        <td>整套工具的接口、数据存储、安全边界、排错对照表。工具出问题时先翻它，比瞎试快。</td>
+        <td>出问题时</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="call ok"><b>每天的最小动作（2 分钟）：</b>开打卡站 → 看当天任务 → 做题 → 回打卡站<b>勾选并填上「题数 / 用时」</b> → 关掉。<br>
+  <b>「题数 / 用时」这两栏别空着</b> —— 晚上 10 点那份核对推送就是拿它们算的。空着的话，推送会显示「实际题数 0 / 10 题、用时 0 分钟」，看着像没干活，<b>实际上会让这个反馈机制失效</b>。</div>
+
+  <div class="call"><b>怎么判断自己没掉队：</b>盯三个数字就够了 ——<br>
+  ① <b>连续打卡天数</b>（掉到 0 就是断档了，比什么都严重）；<br>
+  ② <b>本周任务完成数 / 总数</b>（第 5 节每周都有明确条数）；<br>
+  ③ <b>距省赛剩余天数</b>（每天在减少，这是唯一不可逆的资源）。<br>
+  这三个数每晚 10 点会自动送到你手机上，不用自己去翻。</div>
+
+  <div class="call warn"><b>还有一个和计划直接相关的提醒：</b>第 0b 节说过，第 15 届起是 <b>8 题 100 分</b>，两道 25 分的压轴题被砍掉了 —— <b>这意味着基础题的性价比变高了</b>。零基础选手的分数几乎全部来自前 6 道（填空题 + 入门编程题），所以计划里 W0–W8 那八周的基础训练<b>不是「准备阶段」，它本身就是主要得分来源</b>，别急着往难题上跳。</div>
+</section>
+
+<!-- ===== tracker ===== -->
+<section id="s12">
+  <h2><span class="num">✓</span>进度打卡表（勾选后自动保存）</h2>
+  <p class="lead">勾选状态保存在本机浏览器里，关掉页面也不会丢。每周日花 1 分钟更新。</p>
+  <div class="card" id="tracker">
+    <div id="chkList"></div>
+    <p style="margin:14px 0 0; font-size:12.5px; color:var(--ink3)">已完成 <b id="doneN">0</b> / <b id="allN">0</b> 周　<span id="pct" style="color:var(--blue); font-weight:650"></span></p>
+  </div>
+</section>
+
+<footer>
+  <p>生成于 2026-10-14 · <b>2026-10-16 增补第 12 节「配套工具与自动化」</b> · 版本：零基础版（起点 = 仅会 Python 基础语法）· 目标赛事：第十八届蓝桥杯软件赛 Python 程序设计组（省赛 2027-04-10）</p>
+  <p>赛事时间与规则已依据官方通知及竞赛规则说明核实，请以 <code>dasai.lanqiao.cn</code> 最终发布为准。</p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var weeks = [
+    ["W0","10.14–10.18","语法查漏 + 摸底 + 错题本","#8b93a8"],
+    ["W1","10.19–10.25","竞赛化 IO + 容器 + 排序 + 复杂度","#8b93a8"],
+    ["W2","10.26–11.01","枚举暴力 + 排序算法","#3f7fd4"],
+    ["W3","11.02–11.08","二分 + 二分答案","#3f7fd4"],
+    ["W4","11.09–11.15","前缀和差分 + 双指针滑窗","#3f7fd4"],
+    ["W5","11.16–11.22","哈希 + 栈队列单调结构","#3f7fd4"],
+    ["W6","11.23–11.29","堆 + 递归分治 + 树基础","#3f7fd4"],
+    ["W7","11.30–12.06","并查集 + DFS / BFS","#3f7fd4"],
+    ["W8","12.07–12.13","回溯剪枝 ★阶段二验收","#3f7fd4"],
+    ["W9","12.14–12.20","DP 四步法 + 线性 DP 入门","#5b4bb0"],
+    ["W10","12.21–12.27","线性 DP 进阶 + 区间 DP","#5b4bb0"],
+    ["W11","12.28–01.03","背包全家桶","#5b4bb0"],
+    ["W12","01.04–01.10","树形 / 状压 DP + 记忆化搜索","#5b4bb0"],
+    ["W13","01.11–01.17","贪心 + 数学基础","#5b4bb0"],
+    ["W14","01.18–01.24","图论 1：存储遍历拓扑","#5b4bb0"],
+    ["W15","01.25–01.31","图论 2：最短路","#5b4bb0"],
+    ["W16","02.01–02.07","图论 3：MST + 树上 ★阶段三验收","#5b4bb0"],
+    ["W17","02.08–02.14","真题：填空专项","#0f7a68"],
+    ["W18","02.15–02.21","真题：DP + 贪心","#0f7a68"],
+    ["W19","02.22–02.28","真题：搜索图论字符串","#0f7a68"],
+    ["W20","03.01–03.07","近 3 届套卷自测 ★阶段四验收","#0f7a68"],
+    ["W21","03.08–03.14","全真模拟 I + 骗分体系","#a86a08"],
+    ["W22","03.15–03.21","全真模拟 II + 中档题攻坚","#a86a08"],
+    ["W23","03.22–03.28","全真模拟 III + 弱项爆破","#a86a08"],
+    ["W24","03.29–04.04","全真模拟 IV + 模板默写大考 ★阶段五验收","#a86a08"],
+    ["W25","04.05–04.11","临考周 → 4.10 省赛","#c0392b"]
+  ];
+  var KEY = "lqb18_tracker_v2";
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e) { saved = {}; }
+  var host = document.getElementById("chkList");
+  document.getElementById("allN").textContent = weeks.length;
+
+  function render(){
+    var n = 0;
+    weeks.forEach(function(w){
+      var id = w[0];
+      var done = !!saved[id];
+      if (done) n++;
+      var row = document.createElement("label");
+      row.className = "chk";
+      var cb = document.createElement("input");
+      cb.type = "checkbox"; cb.checked = done;
+      cb.addEventListener("change", function(){
+        saved[id] = cb.checked;
+        try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch(e) {}
+        render();
+      });
+      var txt = document.createElement("span");
+      txt.className = done ? "done" : "";
+      txt.innerHTML = "<b style='color:" + w[3] + "'>" + id + "</b>　<span style='color:#8b93a8'>" + w[1] + "</span>　" + w[2];
+      row.appendChild(cb); row.appendChild(txt);
+      host.appendChild(row);
+    });
+    document.getElementById("doneN").textContent = n;
+    var p = Math.round(n / weeks.length * 100);
+    document.getElementById("pct").textContent = p + "%" + (p === 100 ? "　全部完成，祝考试顺利！" : "");
+  }
+  render();
+})();
+</script>
+</body>
+</html>

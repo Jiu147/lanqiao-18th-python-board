@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>蓝桥杯备赛导航 · 第十八届 Python 组</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+  :root{
+    --ink:#1c1c1e; --ink2:#4a4a52; --ink3:#7c7c88;
+    --line:#e4e4ea; --bg:#fafafa; --card:#fff; --soft:#f6f7fb;
+    --blue:#2f6fd0; --blue-d:#1c4f9e; --blue-l:#eaf1fc;
+    --teal:#0f7a68; --teal-l:#e6f5f1;
+    --amber:#a86a08; --amber-l:#fdf3e0;
+    --red:#c0392b; --red-l:#fdeeec;
+    --green:#3d7a1a; --green-l:#eef6e4;
+    --purple:#5b4bb0; --purple-l:#eeecfb;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+    font-size:14.5px;line-height:1.7;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:960px;margin:0 auto;padding:0 22px 70px}
+  header{padding:40px 0 22px;border-bottom:1px solid var(--line)}
+  .kicker{font-size:12px;letter-spacing:.16em;color:var(--blue);font-weight:600;text-transform:uppercase}
+  h1{font-size:26px;margin:9px 0 6px;font-weight:700;letter-spacing:-.3px}
+  .sub{color:var(--ink2);font-size:14px;margin:0}
+  h2{font-size:17px;margin:32px 0 4px;font-weight:650;display:flex;align-items:center;gap:9px}
+  h2 .n{font-size:11.5px;font-weight:700;color:#fff;background:var(--blue);width:22px;height:22px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center}
+  .lead{color:var(--ink2);font-size:13.5px;margin:4px 0 12px}
+  a{color:var(--blue-d);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .g{display:grid;grid-template-columns:repeat(2,1fr);gap:13px;margin:14px 0}
+  @media(max-width:720px){.g{grid-template-columns:1fr}}
+  .site{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:15px 17px;transition:.15s;text-decoration:none;color:inherit}
+  .site:hover{border-color:#c9d6ec;box-shadow:0 2px 10px rgba(47,111,208,.08);text-decoration:none}
+  .site .hd{display:flex;align-items:center;gap:11px;margin-bottom:7px}
+  .ico{width:36px;height:36px;border-radius:9px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:14px;flex:0 0 auto}
+  .site .nm{font-size:14.5px;font-weight:650}
+  .site .url{font-size:11.5px;color:var(--ink3);font-family:Consolas,Menlo,monospace}
+  .site .ds{font-size:13px;color:var(--ink2);margin:0}
+  .tw{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+  table{border-collapse:collapse;width:100%;font-size:13px;min-width:520px}
+  th{background:var(--soft);text-align:left;padding:9px 12px;font-weight:650;font-size:12.5px;color:var(--ink2);border-bottom:1px solid var(--line)}
+  td{padding:8px 12px;border-bottom:1px solid #f0f0f4;vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  .b{display:inline-block;font-size:11.5px;padding:1.5px 8px;border-radius:5px;font-weight:600}
+  .b-red{background:var(--red-l);color:var(--red)}
+  .b-amber{background:var(--amber-l);color:var(--amber)}
+  .b-green{background:var(--green-l);color:var(--green)}
+  .b-blue{background:var(--blue-l);color:var(--blue-d)}
+  .b-purple{background:var(--purple-l);color:var(--purple)}
+  .call{border-left:3px solid var(--blue);background:var(--blue-l);padding:12px 16px;border-radius:0 10px 10px 0;margin:14px 0;font-size:13.5px}
+  .call.warn{border-color:var(--amber);background:var(--amber-l)}
+  .call.dang{border-color:var(--red);background:var(--red-l)}
+  .call.ok{border-color:var(--green);background:var(--green-l)}
+  code{background:var(--soft);border:1px solid #f0f0f4;border-radius:4px;padding:1px 5px;font-family:Consolas,Menlo,monospace;font-size:12.5px;color:#b03060}
+  footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line);color:var(--ink3);font-size:12.5px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">第十八届蓝桥杯 · 软件赛 · Python 程序设计</div>
+  <h1>备赛导航</h1>
+  <p class="sub">把下面这几个站收进浏览器书签，就不要再东找西找了。备赛期间你只需要这四个站。</p>
+</header>
+
+<h2><span class="n">1</span>核心四站</h2>
+<p class="lead">从左到右分别是：官方信息 → 真题训练 → 日常刷题 → 真题题解。</p>
+<div class="g">
+  <a class="site" href="https://dasai.lanqiao.cn" target="_blank" rel="noopener">
+    <div class="hd"><span class="ico" style="background:#2f6fd0">官</span>
+      <div><div class="nm">蓝桥杯大赛官网</div><div class="url">dasai.lanqiao.cn</div></div></div>
+    <p class="ds"><b>必须第一个收藏。</b>报名入口、赛程通知、竞赛规则、准考证、成绩查询——所有官方信息只认这里。</p>
+  </a>
+  <a class="site" href="https://www.lanqiao.cn" target="_blank" rel="noopener">
+    <div class="hd"><span class="ico" style="background:#0f7a68">云</span>
+      <div><div class="nm">蓝桥云课</div><div class="url">lanqiao.cn</div></div></div>
+    <p class="ds"><b>历年真题的主来源。</b>往届省赛/国赛题目在这都有，还带在线评测，是阶段④的主战场。</p>
+  </a>
+  <a class="site" href="https://www.luogu.com.cn" target="_blank" rel="noopener">
+    <div class="hd"><span class="ico" style="background:#a86a08">洛</span>
+      <div><div class="nm">洛谷</div><div class="url">luogu.com.cn</div></div></div>
+    <p class="ds"><b>日常刷题主力。</b>有专门的蓝桥杯题单，难度分级清晰。零基础从「入门」难度标签开始按顺序刷。</p>
+  </a>
+  <a class="site" href="https://www.dotcpp.com/oj/" target="_blank" rel="noopener">
+    <div class="hd"><span class="ico" style="background:#5b4bb0">D</span>
+      <div><div class="nm">Dotcpp 编程</div><div class="url">dotcpp.com/oj</div></div></div>
+    <p class="ds"><b>真题题解来源。</b>蓝桥杯历年真题合集，题目基本都带解析，卡住时来这看思路。</p>
+  </a>
+</div>
+
+<h2><span class="n">2</span>备用与工具</h2>
+<div class="g">
+  <a class="site" href="https://oi-wiki.org" target="_blank" rel="noopener">
+    <div class="hd"><span class="ico" style="background:#5f5e5a">OI</span>
+      <div><div class="nm">OI Wiki</div><div class="url">oi-wiki.org</div></div></div>
+    <p class="ds">算法知识体系最全的站点。<b>当字典查，不要通读</b>——某个算法没懂时搜它，看「思路」那一节就够。</p>
+  </a>
+  <a class="site" href="https://www.nowcoder.com" target="_blank" rel="noopener">
+    <div class="hd"><span class="ico" style="background:#c0392b">牛</span>
+      <div><div class="nm">牛客竞赛</div><div class="url">nowcoder.com</div></div></div>
+    <p class="ds">阶段⑤找模拟赛用。平台定期有各类赛事，可以当"掐表实战"的场合。</p>
+  </a>
+</div>
+
+<h2><span class="n">3</span>卡住时去哪找题解</h2>
+<p class="lead">洛谷题解"看不到 / 全是 C++ 看不懂"，是最常见的卡点。先判断属于哪一种，再对症下药。</p>
+<div class="tw">
+<table>
+  <thead><tr><th style="width:158px">症状</th><th>原因</th><th style="width:190px">对策</th></tr></thead>
+  <tbody>
+    <tr><td><b>题解区是灰的 / 无权限</b></td><td>洛谷规则：题目讨论版「只需<b>提交过该题</b>的实名用户即可查看」。没提交过就看不了</td><td>先随便提交一次（哪怕不通过），立刻解锁</td></tr>
+    <tr><td><b>题解全是 C / C++</b></td><td>洛谷题解绝大多数是 C++，对 Python 新手等于没有</td><td>题解页左侧有<b>语言筛选</b>，直接筛 Python；筛不到就换站</td></tr>
+    <tr><td><b>这题压根没有题解</b></td><td>蓝桥杯真题不是经典 OI 题，洛谷上题解少</td><td>换 <b>Dotcpp</b> 或 <b>蓝桥云课</b> 官方题库</td></tr>
+    <tr><td><b>有题解但看不懂</b></td><td>题解默认你有基础，跳步严重</td><td>换更基础的来源，或把题面贴给 AI 要逐步讲解</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h4 style="margin-top:22px">题解来源优先级（卡住时按这个顺序找）</h4>
+<div class="g">
+  <a class="site" href="https://dotcpp.com/oj/lanqiao" target="_blank" rel="noopener">
+    <div class="hd"><span class="ico" style="background:#5b4bb0;font-size:12px">1</span>
+      <div><div class="nm">Dotcpp · 蓝桥杯真题区</div><div class="url">dotcpp.com/oj/lanqiao</div></div></div>
+    <p class="ds"><b>蓝桥杯真题的首选。</b>按年份 + 组别 + 语言分类收录，<b>几乎每题都有题解和讨论</b>。蓝桥杯真题在这里的题解数量远超洛谷。</p>
+  </a>
+  <a class="site" href="https://www.lanqiao.cn/problems/" target="_blank" rel="noopener">
+    <div class="hd"><span class="ico" style="background:#0f7a68;font-size:12px">2</span>
+      <div><div class="nm">蓝桥云课 · 官方题库</div><div class="url">lanqiao.cn/problems</div></div></div>
+    <p class="ds"><b>质量最高。</b>收录近年真题 600+ 道，有官方名师<b>视频讲解</b>；题解可<b>按语言筛选</b>，标程含 Python；评测点与真实比赛一致。</p>
+  </a>
+  <a class="site" href="https://www.luogu.com.cn/problem/list" target="_blank" rel="noopener">
+    <div class="hd"><span class="ico" style="background:#a86a08;font-size:12px">3</span>
+      <div><div class="nm">洛谷 · 题解 + 语言筛选</div><div class="url">luogu.com.cn</div></div></div>
+    <p class="ds">日常刷题用。看题解时<b>务必先在左侧筛 Python</b>，否则你会淹没在 C++ 里。题目太经典时管理员会关闭题解提交入口（说明题解已足够多）。</p>
+  </a>
+  <div class="site" style="cursor:default">
+    <div class="hd"><span class="ico" style="background:#c0392b;font-size:12px">4</span>
+      <div><div class="nm">直接问 AI（最快）</div><div class="url">把题面贴过来</div></div></div>
+    <p class="ds">把<b>题目原文 + 你的思路 + 卡在哪一步</b>贴给我，我给你零基础能懂的逐步推导 + Python 代码，并指出你思路错在哪。</p>
+  </div>
+</div>
+
+<div class="call"><b>洛谷的"半扶半放"机制——代码公开计划：</b>某道题<b>拿到 60 分</b>并加入计划后，就能查看其他参与者的代码。60 分意味着你已经写出了能过部分测试点的版本——<b>这时候看别人的代码，收获最大</b>。比一开始就抄题解强得多。</div>
+
+<div class="call warn"><b>零基础阶段"找不到题解"，多半不是资源问题，而是选题问题。</b>洛谷「入门」难度的经典题，题解多到管理员都关了提交入口。真正缺题解的是蓝桥杯真题——而真题按计划要到 <b>阶段④（W17）</b>才碰。W0–W1 你刷入门题，不会遇到题解荒。</div>
+
+<h2><span class="n">4</span>报名确认（W0 必须完成）</h2>
+<div class="call dang">
+  <b>报名窗口：2026-10-08 10:00 — 2026-12-18 14:00。</b>别拖到最后一天。官网上以你学校为赛点的报名，往往还有校内截止时间（更早），务必问一下指导老师或辅导员。
+</div>
+<div class="tw">
+<table>
+  <thead><tr><th style="width:118px">要确认的事</th><th>怎么确认</th><th style="width:88px">状态</th></tr></thead>
+  <tbody>
+    <tr><td>报名渠道正确</td><td>登录 <a href="https://dasai.lanqiao.cn" target="_blank" rel="noopener">dasai.lanqiao.cn</a>，确认走的是 <b>「院校报名」</b>而不是个人报名（个人报名本校赛点不接收）</td><td><span class="b b-red">必查</span></td></tr>
+    <tr><td>科目选对</td><td>确认为 <b>Python 程序设计</b>，组别填对（重点本科限报研究生组或 A 组；其他本科建议 B 组，以学校通知为准）</td><td><span class="b b-red">必查</span></td></tr>
+    <tr><td>个人信息无误</td><td>姓名、身份证号、学校、学号、手机号、邮箱——错一个字都可能影响发证</td><td><span class="b b-red">必查</span></td></tr>
+    <tr><td>指导教师已绑定</td><td>每位选手需配 1 名指导教师（省赛后原则上不能改），确认已填</td><td><span class="b b-amber">建议</span></td></tr>
+    <tr><td>校内截止时间</td><td>问辅导员/指导老师：学校有没有自己的汇总截止日期（通常早于 12-18）</td><td><span class="b b-amber">建议</span></td></tr>
+    <tr><td>缴费完成</td><td>如所在赛点需缴费，确认已缴且状态为「已缴费」</td><td><span class="b b-amber">建议</span></td></tr>
+  </tbody>
+</table>
+</div>
+<div class="call warn"><b>留个凭据：</b>把报名成功的页面截图，连同准考证/考场信息存到一个固定文件夹里。比赛前一周再核对一次。</div>
+
+<h2><span class="n">5</span>按阶段用哪个站</h2>
+<div class="tw">
+<table>
+  <thead><tr><th style="width:150px">阶段</th><th>主用</th><th>备用</th></tr></thead>
+  <tbody>
+    <tr><td><span class="b b-purple">① 语法与工具</span><br><span style="color:var(--ink3);font-size:12px">W0–W1</span></td><td>洛谷「入门」难度，P1000–P1300 区间</td><td>OI Wiki 查语法细节</td></tr>
+    <tr><td><span class="b b-purple">② 基础算法</span><br><span style="color:var(--ink3);font-size:12px">W2–W8</span></td><td>洛谷「入门 / 普及−」难度，按知识点搜题单</td><td>蓝桥云课「基础练习」题库</td></tr>
+    <tr><td><span class="b b-purple">③ 核心攻坚</span><br><span style="color:var(--ink3);font-size:12px">W9–W16</span></td><td>洛谷「普及/提高−」+ OI Wiki 查 DP/图论套路</td><td>蓝桥云课专项练习</td></tr>
+    <tr><td><span class="b b-red">④ 真题专题</span><br><span style="color:var(--ink3);font-size:12px">W17–W20</span></td><td><b>蓝桥云课历年真题</b>（13–17 届，全刷）</td><td>Dotcpp 看题解</td></tr>
+    <tr><td><span class="b b-red">⑤ 全真模拟</span><br><span style="color:var(--ink3);font-size:12px">W21–W24</span></td><td><b>蓝桥云课真题套卷</b>，掐表 4 小时</td><td>牛客竞赛找模拟赛</td></tr>
+  </tbody>
+</table>
+</div>
+
+<footer>
+  <p>生成于 2026-10-14 · 配套文档：<code>蓝桥杯18届Python组备赛作战计划.html</code></p>
+  <p>赛程与规则以 <a href="https://dasai.lanqiao.cn" target="_blank" rel="noopener">dasai.lanqiao.cn</a> 最终发布为准。</p>
+</footer>
+
+</div>
+</body>
+</html>

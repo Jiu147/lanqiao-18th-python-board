@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="备赛成长看板">
+  <rect width="32" height="32" rx="8" fill="#2f6fd0"/>
+  <path d="M8.5 10.5h6.4v11H8.5z" fill="#fff"/>
+  <path d="M17.6 10.5h5.9v6.2h-5.9zM17.6 19.2h5.9v2.3h-5.9z" fill="#fff"/>
+</svg>
