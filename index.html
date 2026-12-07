@@ -7523,8 +7523,9 @@ function createSupabaseCloud(baseUrl, apiKey){
   return {
     auth: {
       signUp: async function(opts){
-        var redirectTo = location.origin && location.origin !== "null" ? (location.origin + location.pathname) : undefined;
-        var r = await authReq("/auth/v1/signup", "POST", { email: opts.email, password: opts.password, options: redirectTo ? { emailRedirectTo: redirectTo } : undefined });
+        var redirectTo = location.origin && location.origin !== "null" ? (location.origin + location.pathname) : "";
+        var path = "/auth/v1/signup" + (redirectTo ? ("?redirect_to=" + encodeURIComponent(redirectTo)) : "");
+        var r = await authReq(path, "POST", { email: opts.email, password: opts.password });
         if(r.error) return r;
         var d = r.data || {};
         var u = d.user || (d.id ? d : null);
@@ -7536,7 +7537,9 @@ function createSupabaseCloud(baseUrl, apiKey){
         return { data: { user: u, session: sess }, error: null };
       },
       resendSignup: async function(email){
-        return await authReq("/auth/v1/resend", "POST", { type: "signup", email: email });
+        var redirectTo = location.origin && location.origin !== "null" ? (location.origin + location.pathname) : "";
+        var path = "/auth/v1/resend" + (redirectTo ? ("?redirect_to=" + encodeURIComponent(redirectTo)) : "");
+        return await authReq(path, "POST", { type: "signup", email: email });
       },
       sendOtp: async function(opts){
         return await authReq("/auth/v1/otp", "POST", { email: opts.email, create_user: true });
@@ -7556,8 +7559,9 @@ function createSupabaseCloud(baseUrl, apiKey){
         return { data: { user: sess ? sess.user : null, session: sess }, error: null };
       },
       resetPasswordForEmail: async function(email){
-        var redirectTo = location.origin && location.origin !== "null" ? (location.origin + location.pathname) : undefined;
-        var r = await authReq("/auth/v1/recover", "POST", redirectTo ? { email: email, redirect_to: redirectTo } : { email: email });
+        var redirectTo = location.origin && location.origin !== "null" ? (location.origin + location.pathname) : "";
+        var path = "/auth/v1/recover" + (redirectTo ? ("?redirect_to=" + encodeURIComponent(redirectTo)) : "");
+        var r = await authReq(path, "POST", { email: email });
         if(r.error) return r;
         return { data: { ok: true }, error: null };
       },
