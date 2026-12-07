@@ -1325,16 +1325,13 @@
   <div class="pagehead">
     <div>
       <h1>仪表盘</h1>
-      <p id="d-headsub">第十八届蓝桥杯 · Python 程序设计组 · 距省赛 174 天</p>
     </div>
-    <div class="right right--sync"><span class="sync" id="d-sync">刚刚同步</span></div>
   </div>
 
   <section class="card today" aria-labelledby="todayTitle">
     <div class="today-main">
       <div class="eyebrow"><span class="live" aria-hidden="true"></span><span id="d-date">今天 · W0</span></div>
       <h2 id="todayTitle">今天先把当前周计划推进一步</h2>
-      <p class="sub" id="todaySub">今日红线 60 分钟 · 3 个任务</p>
       <ul class="tasks" id="taskList"></ul>
       <button class="more" id="toWeekPlan" type="button">查看完整 26 周计划
         <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M2.5 6h7M6.6 3l3 3-3 3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1354,7 +1351,6 @@
         连续 <b id="streakDays">0</b> 天
       </div>
       <button class="btn primary" id="btnCheckin" type="button">今日打卡</button>
-      <div class="hint" id="todayHint">再完成 3 个任务即可打卡</div>
     </aside>
   </section>
 
@@ -1444,7 +1440,7 @@
     <div id="kcList"></div>
   </section>
 
-  <h2 style="margin-top:30px"><span class="n">记</span>本地手动记录 <span class="chip">未登录也可用</span></h2>
+  <h2 style="margin-top:24px"><span class="n">记</span>刷题记录</h2>
   <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px">
     <button class="btn" id="btnAddRec">＋ 记录一道题</button>
     <select id="fltDiff" style="width:110px" aria-label="按难度筛选"><option value="">全部难度</option><option>入门</option><option>普及−</option><option>普及/提高−</option><option>真题</option></select>
@@ -1454,28 +1450,19 @@
   <div class="g3" style="margin-bottom:10px">
     <div class="stat"><div class="v" id="r-total">0</div><div class="k">总题数</div></div>
     <div class="stat"><div class="v" id="r-ac">0</div><div class="k">独立 AC</div></div>
-    <div class="stat"><div class="v" id="r-redo">0</div><div class="k">需重做（复习重点）</div></div>
+    <div class="stat"><div class="v" id="r-redo">0</div><div class="k">需重做</div></div>
   </div>
   <div id="recList"></div>
 </section>
 
 <!-- ============ 题库 ============ -->
 <section class="tabpane" id="p-prob" role="tabpanel" aria-labelledby="tab-prob" tabindex="0">
-  <div class="call" style="margin:0 0 12px;font-size:12.5px;line-height:1.75">
-    <b>题目来源与计数口径</b><br>
-    · 站内 110 题全部为<b>洛谷经典题 / 算法模板题</b>，按 W0–W25 分周编排用于训练，<b>暂未收录历年省赛、国赛真题</b>；
-    真题请到 <a href="https://www.lanqiao.cn" target="_blank" rel="noopener">蓝桥云课官方题库 ↗</a> 按届次练习，
-    并用「＋ 记录一道题」把站外练习计入累计题数。<br>
-    · <b>「累计刷题 X / 110」</b>只统计站内题单；阶段验收里的「累计 155 / 315 / 380 题」与总目标 420 题
-    = 站内完成 + 手动记录的站外题。<b>全部按题号去重</b>，同一题不会被重复计数。
-  </div>
   <div class="pq-head">
     <div class="pq-head-main">
       <div class="pq-title-row">
         <h2 class="pq-title">题库</h2>
-        <button type="button" class="pq-qual-badge" id="btnOpenMeasure" title="还原夜曲编程能力摸底测试（选择题 + 代码挖空题）"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8.8 2 3.6 9h4l-.8 5 5.6-7h-4L8.8 2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>编程能力测评：未定级</button>
+        <button type="button" class="pq-qual-badge" id="btnOpenMeasure" title="编程能力摸底测试（选择题 + 代码挖空题）"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8.8 2 3.6 9h4l-.8 5 5.6-7h-4L8.8 2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>能力测评：未定级</button>
       </div>
-      <p class="pq-desc">按作战计划逐周组织的题单，<b>110 道题全部站内可做</b>：支持<b>「① 思路代码排序 + ② 独立编码对拍」双阶段训练</b>，左侧题面、右侧写代码跑多组测试点并查看逐行 Diff 诊断。数据源以洛谷经典题为主，<b>输出统一用空格分隔</b>。</p>
     </div>
     <div class="pq-head-actions">
       <button type="button" class="pq-btn-act" id="pbRandom" title="从当前筛选范围随机抽取一道未完成题"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.2 5h2.2c1.4 0 2.1.8 3 2.1l1.2 1.8c.9 1.3 1.6 2.1 3 2.1h2.2M11.6 3.2 13.8 5l-2.2 1.8M2.2 11h2.2c1.4 0 2.1-.8 3-2.1M11.6 9.2 13.8 11l-2.2 1.8M9.3 6.2c.6-.7 1.3-1.2 2.3-1.2h2.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>随机一题</button>
@@ -1544,10 +1531,10 @@
         <div class="pd-step-bar">
           <div class="pd-steps" role="tablist" aria-label="做题阶段模式">
             <button type="button" class="pd-step-btn" id="pdStepSort" data-step="sort" role="tab" aria-selected="false">
-              <span class="st-dot" id="pdSortDot">1</span><span>思路排序（代码拼图热身）</span>
+              <span class="st-dot" id="pdSortDot">1</span><span>思路排序</span>
             </button>
             <button type="button" class="pd-step-btn on" id="pdStepCode" data-step="code" role="tab" aria-selected="true">
-              <span class="st-dot">2</span><span>独立编码（Python 3 沙箱）</span>
+              <span class="st-dot">2</span><span>独立编码</span>
             </button>
           </div>
           <div class="pd-timer-box">
@@ -1561,26 +1548,25 @@
         <div class="sort-card" id="pdSortPane" style="display:none">
           <div class="sort-head">
             <div>
-              <h4 id="pdSortTitle">把核心代码行按正确执行顺序排列</h4>
-              <p class="sort-sub">先理顺算法步骤骨架再动手写代码：点击左侧乱序步骤块填入右侧槽位，全部正确即可一键合成完整代码带入编辑器。</p>
+              <h4 id="pdSortTitle">按正确执行顺序排列代码</h4>
             </div>
             <div style="display:flex;gap:6px">
-              <button type="button" class="btn ghost sm" id="pdSortHint">💡 填入下一行</button>
-              <button type="button" class="btn ghost sm" id="pdSortReset">↻ 重新打乱</button>
+              <button type="button" class="btn ghost sm" id="pdSortHint">填入下一行</button>
+              <button type="button" class="btn ghost sm" id="pdSortReset">重新打乱</button>
             </div>
           </div>
           <div class="sort-grid">
             <div>
-              <div class="sort-col-hd"><span>待选代码行（点击移入右侧）</span><span id="pdSortLeftCnt"></span></div>
+              <div class="sort-col-hd"><span>待选代码行</span><span id="pdSortLeftCnt"></span></div>
               <div class="sort-pool" id="pdSortPool"></div>
             </div>
             <div>
-              <div class="sort-col-hd"><span>目标执行顺序（点击槽位可移回）</span><span id="pdSortRightCnt"></span></div>
+              <div class="sort-col-hd"><span>目标执行顺序</span><span id="pdSortRightCnt"></span></div>
               <div class="sort-slots" id="pdSortSlots"></div>
             </div>
           </div>
           <div class="sort-banner" id="pdSortBanner" style="display:none">
-            <span>🎉 逻辑顺序完全正确！已解锁编码阶段</span>
+            <span>逻辑顺序正确</span>
             <button type="button" class="btn sm" id="pdSortToCode">带入代码并进入编码 ›</button>
           </div>
         </div>
@@ -1589,7 +1575,7 @@
         <div id="pdCodePane">
           <div class="pd-editor">
             <div class="barline">
-              <span>code editor · Python 3（支持 Tab 缩进 / Ctrl+Enter 运行）</span>
+              <span>Python 3</span>
               <div class="pd-ed-tools">
                 <select id="pdTplSel" aria-label="插入常用算法模板"><option value="">+ 插入算法模板…</option></select>
                 <button type="button" id="pdCopyCode" title="复制编辑器代码">复制</button>
@@ -1599,7 +1585,7 @@
             <textarea id="pdCode" spellcheck="false" aria-label="代码编辑区"></textarea>
           </div>
           <div class="pd-case-bar">
-            <span class="pd-inlbl" style="margin:0">测试点输入（可切换样例或修改自测数据）：</span>
+            <span class="pd-inlbl" style="margin:0">测试点输入</span>
             <div class="pd-case-tabs" id="pdCaseTabs">
               <button type="button" class="pd-case-tab on" data-case="0">样例测试点 1</button>
               <button type="button" class="pd-case-tab" data-case="1">边界测试点 2</button>
@@ -1632,7 +1618,7 @@
         <h3 id="msModalTitle" style="margin:0">⚡ 蓝桥杯 Python 编程能力摸底测评</h3>
         <button type="button" class="iconbtn" id="msCloseBtn">关闭</button>
       </div>
-      <p style="font-size:12.5px;color:var(--pq-sub);margin:0 0 12px">共 <b>5 道题</b>（3 道选择题 + 2 道代码挖空填空题），每题 20 分、满分 100 分；≥ 80 分达标并为你推荐最匹配的起步周次。未作答一律按 0 分计。</p>
+      <p style="font-size:12.5px;color:var(--pq-sub);margin:0 0 12px">5 题 · 满分 100 分 · ≥ 80 分达标</p>
       <div id="msBody"></div>
     </div>
   </div>
@@ -1657,12 +1643,11 @@
 <section class="tabpane" id="p-week" role="tabpanel" aria-labelledby="tab-week" tabindex="0">
   <div class="auto-check-bar">
     <div class="ac-left">
-      <span class="auto-check-pill"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8.8 2 3.6 9h4l-.8 5 5.6-7h-4L8.8 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>自动勾选已开启</span>
-      <span>与《作战计划》第 5 节逐周任务同源，只按<b>真实做题进度</b>自动勾选（不再因日期流逝或打卡打勾）；点击任一周次可直达对应题单。</span>
+      <span class="auto-check-pill"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8.8 2 3.6 9h4l-.8 5 5.6-7h-4L8.8 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>自动勾选</span>
     </div>
     <div class="auto-mode-grp" role="group" aria-label="自动勾选判据模式">
-      <button type="button" class="auto-mode-btn" id="btnAutoSmart" data-amode="smart" title="该周题单 100% 完成才自动勾选；智能档允许手动独立AC / 自评 / 云端 / 站外记录补足题单（不按日期打勾）">智能自动勾选（题单全通关）</button>
-      <button type="button" class="auto-mode-btn" id="btnAutoStrict" data-amode="strict" title="仅当该周所有站内题目 100% 完成时自动勾选">严格自动勾选（仅题单100%通关）</button>
+      <button type="button" class="auto-mode-btn" id="btnAutoSmart" data-amode="smart" title="该周题单 100% 完成才自动勾选；智能档允许手动独立AC / 自评 / 云端 / 站外记录补足题单">智能模式</button>
+      <button type="button" class="auto-mode-btn" id="btnAutoStrict" data-amode="strict" title="仅当该周所有站内题目 100% 完成时自动勾选">严格模式</button>
     </div>
   </div>
   <div id="weekList"></div>
@@ -1670,63 +1655,43 @@
 
 <!-- ============ 模板库 ============ -->
 <section class="tabpane" id="p-tpl" role="tabpanel" aria-labelledby="tab-tpl" tabindex="0">
-  <div class="auto-check-bar">
-    <div class="ac-left">
-      <span class="auto-check-pill"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8.8 2 3.6 9h4l-.8 5 5.6-7h-4L8.8 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>自动勾选已开启</span>
-      <span>20 个必背模板：当入库周达标或在做题编辑器中调用演练该模板后，<b>系统将自动勾选入库状态</b>（点击任意模板卡片可展开代码、复制并前往对应周题单）。</span>
-    </div>
-  </div>
   <div class="g2" id="tplList"></div>
 </section>
 
 <!-- ============ 目标验收 ============ -->
 <section class="tabpane" id="p-goal" role="tabpanel" aria-labelledby="tab-goal" tabindex="0">
-  <p class="lead" style="margin-top:0">按 8 题 100 分制校准（第 15 届起新制）。每到节点填一次实测分数，看板会告诉你过没过线。</p>
   <div id="goalList"></div>
-  <div class="call">换算口径：做第 14 届那样的 150 分制旧卷，把 100 分制数字 <b>×1.5</b> 对标；看到旧攻略先 <b>÷1.5</b> 再理解。</div>
 </section>
 
 <!-- ============ 资源导航 ============ -->
 <section class="tabpane" id="p-res" role="tabpanel" aria-labelledby="tab-res" tabindex="0">
-  <p class="lead" style="margin-top:0">核心四站收进书签就够，别东找西找。卡住时按「Dotcpp 真题区 → 蓝桥云课官方题库 → 洛谷筛 Python → 问 AI」的顺序找题解。</p>
   <div class="g2">
     <a class="site" href="https://dasai.lanqiao.cn" target="_blank" rel="noopener" aria-label="蓝桥杯大赛官网（新窗口打开）">
       <div class="hd"><span class="ico" style="background:#2f6fd0">官</span><div><div class="nm">蓝桥杯大赛官网</div><div class="url">dasai.lanqiao.cn</div></div></div>
-      <p class="ds"><b>必须第一个收藏。</b>报名、赛程、准考证、成绩——官方信息只认这里。报名窗口 2026-10-08 — 12-18 14:00，走「院校报名」。</p></a>
+      <p class="ds">报名、赛程、准考证与官方成绩发布入口。</p></a>
     <a class="site" href="https://www.lanqiao.cn" target="_blank" rel="noopener" aria-label="蓝桥云课（新窗口打开）">
       <div class="hd"><span class="ico" style="background:#0f7a68">云</span><div><div class="nm">蓝桥云课</div><div class="url">lanqiao.cn</div></div></div>
-      <p class="ds"><b>历年真题主来源</b>，带在线评测与视频讲解，题解可按语言筛选。阶段④⑤的主战场。</p></a>
+      <p class="ds">历年官方真题题库，支持在线评测与视频讲解。</p></a>
     <a class="site" href="https://www.luogu.com.cn" target="_blank" rel="noopener" aria-label="洛谷（新窗口打开）">
       <div class="hd"><span class="ico" style="background:#a86a08">洛</span><div><div class="nm">洛谷</div><div class="url">luogu.com.cn</div></div></div>
-      <p class="ds"><b>日常刷题主力。</b>从「入门」难度按顺序刷；看题解先筛 Python。拿 60 分加入代码公开计划后看别人代码收获最大。</p></a>
+      <p class="ds">日常算法刷题主力平台，可按难度与 Python 筛选题解。</p></a>
     <a class="site" href="https://www.dotcpp.com/oj/" target="_blank" rel="noopener" aria-label="Dotcpp 编程（新窗口打开）">
       <div class="hd"><span class="ico" style="background:#5b4bb0">D</span><div><div class="nm">Dotcpp 编程</div><div class="url">dotcpp.com/oj</div></div></div>
-      <p class="ds"><b>蓝桥杯真题题解首选。</b>按年份+组别+语言分类，几乎每题有题解，数量远超洛谷。</p></a>
+      <p class="ds">蓝桥杯历年真题题解区，按年份、组别与语言分类。</p></a>
     <a class="site" href="https://oi-wiki.org" target="_blank" rel="noopener" aria-label="OI Wiki（新窗口打开）">
       <div class="hd"><span class="ico" style="background:#5f5e5a">OI</span><div><div class="nm">OI Wiki</div><div class="url">oi-wiki.org</div></div></div>
-      <p class="ds">算法知识字典。<b>某算法没懂时搜它看「思路」一节就够，不要通读。</b></p></a>
+      <p class="ds">算法知识速查字典，适合按专题查阅思路与复杂度。</p></a>
     <a class="site" href="https://www.nowcoder.com" target="_blank" rel="noopener" aria-label="牛客竞赛（新窗口打开）">
       <div class="hd"><span class="ico" style="background:#c0392b">牛</span><div><div class="nm">牛客竞赛</div><div class="url">nowcoder.com</div></div></div>
-      <p class="ds">阶段⑤找模拟赛用，定期有赛事，当「掐表实战」的场合。</p></a>
+      <p class="ds">在线模拟赛与限时实战平台。</p></a>
     <a class="site" href="https://np.baicizhan.com" target="_blank" rel="noopener" aria-label="夜曲编程题库（新窗口打开）">
-      <div class="hd"><span class="ico" style="background:#3a8ee6">夜</span><div><div class="nm">夜曲题库（百词斩旗下）</div><div class="url">np.baicizhan.com</div></div></div>
-      <p class="ds"><b>W0–W2 语法期辅助。</b>65 道 Python 小题（简单 28 / 中等 23 / 困难 14），网页里直接写代码运行，适合零基础热身找手感。<b>注意它不是 OJ 竞赛模式，W3 起回归洛谷。</b></p></a>
-    <div class="call" style="grid-column:1/-1;margin-top:4px;font-size:12.5px;line-height:1.85">
-      <b>报名与赛制（第十八届 · Python 程序设计组）</b><br>
-      · <b>报名</b>：2026-10-08 — 12-18 14:00，走「院校报名」，入口
-        <a href="https://dasai.lanqiao.cn" target="_blank" rel="noopener">dasai.lanqiao.cn ↗</a>；
-        准考证、成绩、赛程一律以大赛官网通知为准。<br>
-      · <b>省赛</b>：2027-04-10，8 题 100 分制（第 15 届起新制）；用 150 分制旧卷估分时把成绩 ×1.5 对标。<br>
-      · <b>国赛</b>：省赛获奖后按官方通知参加，名单与时间以大赛官网为准。<br>
-      · <b>历年真题</b>：在<a href="https://www.lanqiao.cn" target="_blank" rel="noopener">蓝桥云课 ↗</a>
-        按届次检索；本站 110 题为洛谷训练题，不代表真题范围。
-    </div>
+      <div class="hd"><span class="ico" style="background:#3a8ee6">夜</span><div><div class="nm">夜曲题库</div><div class="url">np.baicizhan.com</div></div></div>
+      <p class="ds">65 道 Python 语法热身小题，网页直接编码运行。</p></a>
   </div>
 </section>
 
 <!-- ============ 时间轴 ============ -->
 <section class="tabpane" id="p-tl" role="tabpanel" aria-labelledby="tab-tl" tabindex="0">
-  <p class="lead" style="margin-top:0">所有动作的统一流水：刷题、周计划完成、模板默写、验收分数，按时间倒序。</p>
   <div class="card" id="tlList"></div>
 </section>
 
@@ -1734,8 +1699,8 @@
 
 <footer class="foot">
   <div class="wrap">
-    <span id="footData">数据保存在本机浏览器</span>
-    <span>第十八届蓝桥杯 · Python 程序设计组 · 省赛 2027-04-10</span>
+    <span id="footData"></span>
+    <span>第十八届蓝桥杯 · Python 组 · 省赛 2027-04-10</span>
   </div>
 </footer>
 
@@ -2411,7 +2376,8 @@ function todayTasks(cw){
 function renderDash(){
   var cw = currentWeek();
   var left = Math.ceil((new Date(EXAM+"T00:00:00") - new Date(today()+"T00:00:00"))/864e5);
-  document.getElementById("d-headsub").textContent = "第十八届蓝桥杯 · Python 程序设计组 · 距省赛 " + (left > 0 ? left : 0) + " 天";
+  var hsEl = document.getElementById("d-headsub");
+  if(hsEl) hsEl.textContent = "第十八届蓝桥杯 · Python 程序设计组 · 距省赛 " + (left > 0 ? left : 0) + " 天";
   document.getElementById("d-left").textContent = left > 0 ? left : 0;
   document.getElementById("d-week").textContent = cw < 0 ? "未开始" : "W" + cw;
   document.getElementById("d-week-range").textContent = cw < 0 ? "10.14 开赛备战" : weekRangeText(cw);
@@ -2455,10 +2421,12 @@ function renderDash(){
   document.getElementById("ringTxt").textContent = doneN + "/" + tasks.length;
   document.getElementById("ringArc").style.strokeDashoffset = C * (1 - doneN / tasks.length);
   var checkedIn = !!(S.checkins && S.checkins[today()]);
-  document.getElementById("todayHint").textContent = doneN === tasks.length
+  var hintEl = document.getElementById("todayHint");
+  if(hintEl) hintEl.textContent = doneN === tasks.length
     ? (checkedIn ? "今日已打卡，保持节奏" : "今天已完成，记得打卡")
     : "再完成 " + (tasks.length - doneN) + " 个任务即可打卡";
-  document.getElementById("todaySub").textContent = "今日红线 60 分钟 · " + tasks.length + " 个任务，预计 75 分钟";
+  var subEl = document.getElementById("todaySub");
+  if(subEl) subEl.textContent = "今日红线 60 分钟 · " + tasks.length + " 个任务，预计 75 分钟";
   var cbState = document.getElementById("btnCheckin");
   if(cbState){
     cbState.textContent = checkedIn ? "✓ 今日已打卡" : "今日打卡";
@@ -2505,7 +2473,8 @@ function renderDash(){
     return '<li><i>'+String(i+1).padStart(2,"0")+'</i><span>'+esc(t)+'</span></li>';
   }).join("");
 
-  document.getElementById("d-sync").textContent = CLOUD_USER ? "云端已同步" : "本地模式";
+  var syncEl = document.getElementById("d-sync");
+  if(syncEl) syncEl.textContent = CLOUD_USER ? "云端已同步" : "本地模式";
 }
 /* 今日任务点击 → 跳转到对应模块完成任务并触发自动勾选 */
 document.getElementById("taskList").addEventListener("click", function(e){
@@ -2840,11 +2809,11 @@ function renderMeasureBadge(){
     var pass = S.measure.score >= 80;
     btn.className = "pq-qual-badge" + (pass ? " pass" : "");
     btn.innerHTML = pass
-      ? (icoOk + "能力测评 " + esc(S.measure.score) + "分 · 已解锁自由刷题")
-      : (icoZap + "能力测评 " + esc(S.measure.score) + "分 · 点击重测");
+      ? (icoOk + "能力测评 " + esc(S.measure.score) + "分")
+      : (icoZap + "能力测评 " + esc(S.measure.score) + "分 · 重测");
   }else{
     btn.className = "pq-qual-badge";
-    btn.innerHTML = icoZap + "编程能力测评：未定级（点击测试）";
+    btn.innerHTML = icoZap + "能力测评：未定级";
   }
 }
 
@@ -2863,9 +2832,9 @@ function renderProbs(){
   // 进度卡（左）+ 难度分布卡（右，支持点击难度快速筛选）
   document.getElementById("pqProgress").innerHTML =
     '<div class="pq-p-main">'+
-      '<div class="pq-p-k">当前总进度（本地 + 云端并集）</div>'+
+      '<div class="pq-p-k">总进度</div>'+
       '<div class="pq-p-v">'+done+'<em>/ '+total+'</em></div>'+
-      '<div class="pq-p-s">已完成 '+pct+'% · 待攻克 '+(total-done)+' 题 · 收藏 '+Object.keys(S.stars||{}).filter(function(k){return S.stars[k];}).length+' 题</div>'+
+      '<div class="pq-p-s">已完成 '+pct+'% · 剩余 '+(total-done)+' 题 · 收藏 '+Object.keys(S.stars||{}).filter(function(k){return S.stars[k];}).length+' 题</div>'+
     '</div>'+
     '<div class="pq-donut" style="--p:'+pct+'"><div class="pq-donut-in">'+pct+'%</div></div>';
 
@@ -7759,10 +7728,9 @@ function renderAuthBar(){
     avatar.textContent = "登";
     nameEl.textContent = "登录 / 注册";
     mailEl.textContent = "未登录";
-    bar.innerHTML = '<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">'+
-      '<div style="flex:1;min-width:220px"><b>登录后自动记录刷题数据</b>'+
-      '<p style="font-size:12.5px;color:var(--ink2);margin:4px 0 0">做题通过时自动保存题目、完成时间、正确率与分类；换设备登录同一账号即可看到全部历史与统计。</p></div>'+
-      '<button class="btn" id="btnDoLogin">登录 / 注册</button></div>';
+    bar.innerHTML = '<div style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap">'+
+      '<b>登录后同步云端刷题记录</b>'+
+      '<button class="btn sm" id="btnDoLogin">登录 / 注册</button></div>';
     return;
   }
   var mail = CLOUD_USER.email || "";
@@ -7772,10 +7740,9 @@ function renderAuthBar(){
   nameEl.textContent = shortName;
   mailEl.textContent = mail || "已登录账号";
   bar.innerHTML = '<div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">'+
-    '<div style="flex:1;min-width:220px"><b>已登录：'+esc(mail || shortName)+'</b>'+
-    '<p style="font-size:12.5px;color:var(--ink2);margin:4px 0 0">做题结果自动保存到该账号，共 '+CLOUD_RECS.length+' 条云端记录。</p></div>'+
-    '<button class="btn ghost sm" id="btnDoSync">立即同步</button>'+
-    '<button class="btn ghost sm" id="btnDoLogout">退出登录</button></div>';
+    '<div style="flex:1;min-width:220px"><b>'+esc(mail || shortName)+'</b> <span class="chip">云端 '+CLOUD_RECS.length+' 条</span></div>'+
+    '<button class="btn ghost sm" id="btnDoSync">同步</button>'+
+    '<button class="btn ghost sm" id="btnDoLogout">退出</button></div>';
 }
 async function loadRecords(){
   if(!CLOUD_USER) { renderRecPage(); return; }
@@ -8481,13 +8448,14 @@ function memNextDueText(){
   return days <= 0 ? "有题已到期（" + md + "）" : "下次到期 " + md + "（" + days + " 天后）";
 }
 function renderMemoryCard(){
+  var card = document.getElementById("memoryCard");
   var body = document.getElementById("memBody"), sync = document.getElementById("memSync");
   if(!body) return;
   if(!CLOUD_USER){
-    sync.textContent = "未启用";
-    body.innerHTML = '<div class="mem-empty">登录后启用 FSRS-6 间隔复习：到期题优先、薄弱知识点补强、新题受每日配额限制。</div>';
+    if(card) card.style.display = "none";
     return;
   }
+  if(card) card.style.display = "";
   if(!MEM.enabled){
     sync.textContent = MEM.loading ? "同步中…" : "未就绪";
     body.innerHTML = '<div class="mem-empty">' + (MEM.loading ? "正在同步记忆状态…" : "记忆状态暂不可用，检查网络后刷新。") + '</div>';
@@ -8569,8 +8537,7 @@ if(document.fonts && document.fonts.ready){ document.fonts.ready.then(function()
 window.addEventListener("load", function(){ updateTabSlider(); });
 function updateFoot(){
   var el = document.getElementById("footData"); if(!el) return;
-  var t = S.lastExport ? "上次导出 " + S.lastExport.replace(/-/g,".") : "尚未导出";
-  el.textContent = (CLOUD_USER ? "账号已连接 · " : "数据保存在本机浏览器 · ") + t;
+  el.textContent = S.lastExport ? ("上次导出 " + S.lastExport.replace(/-/g,".")) : (CLOUD_USER ? "已连接云端" : "本地保存");
 }
 applyTheme(); renderAll();
 restoreCloudAuth();
