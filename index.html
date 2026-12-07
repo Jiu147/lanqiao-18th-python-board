@@ -1754,27 +1754,27 @@
     <form class="auth-form" id="aform-signup" role="tabpanel" aria-labelledby="atab-signup" novalidate>
       <label for="signupEmail">邮箱</label>
       <input id="signupEmail" type="email" placeholder="you@example.com" autocomplete="email">
-      <label for="signupCode">邮箱验证码</label>
-      <div style="display:flex;gap:8px">
-        <input id="signupCode" inputmode="numeric" placeholder="6 位验证码" autocomplete="one-time-code">
-        <button class="btn ghost" id="btnSendSignupCode" type="button" style="white-space:nowrap;flex:0 0 auto">获取验证码</button>
-      </div>
       <label for="signupPwd">设置密码（6–128 个字符）</label>
       <input id="signupPwd" type="password" placeholder="至少 6 个字符" autocomplete="new-password">
       <label for="signupPwd2">确认密码</label>
       <input id="signupPwd2" type="password" placeholder="再次输入密码" autocomplete="new-password">
+      <label for="signupCode">邮箱验证码（选填，也可点验证邮件中的链接）</label>
+      <div style="display:flex;gap:8px">
+        <input id="signupCode" inputmode="numeric" placeholder="收到 6 位码时可填" autocomplete="one-time-code">
+        <button class="btn ghost" id="btnSendSignupCode" type="button" style="white-space:nowrap;flex:0 0 auto">重发邮件</button>
+      </div>
       <p class="auth-msg" id="signupMsg" role="status" style="font-size:12.5px;color:var(--red);min-height:18px;margin:8px 0 0"></p>
-      <button class="btn" id="btnSignup" type="submit" style="width:100%">验证并注册</button>
+      <button class="btn" id="btnSignup" type="submit" style="width:100%">注册</button>
     </form>
 
     <!-- 找回密码 -->
     <form class="auth-form" id="aform-reset" role="tabpanel" aria-labelledby="atab-reset" novalidate>
       <label for="resetEmail">注册邮箱</label>
       <input id="resetEmail" type="email" placeholder="you@example.com" autocomplete="email">
-      <label for="resetCode">邮箱验证码</label>
+      <label for="resetCode">邮箱验证码（或点击重置邮件链接）</label>
       <div style="display:flex;gap:8px">
-        <input id="resetCode" inputmode="numeric" placeholder="6 位验证码" autocomplete="one-time-code">
-        <button class="btn ghost" id="btnSendResetCode" type="button" style="white-space:nowrap;flex:0 0 auto">发送重置码</button>
+        <input id="resetCode" inputmode="numeric" placeholder="6 位验证码（链接跳回可留空）" autocomplete="one-time-code">
+        <button class="btn ghost" id="btnSendResetCode" type="button" style="white-space:nowrap;flex:0 0 auto">发送重置邮件</button>
       </div>
       <label for="resetPwd">新密码（6–128 个字符）</label>
       <input id="resetPwd" type="password" placeholder="至少 6 个字符" autocomplete="new-password">
@@ -1839,27 +1839,27 @@
     <form class="auth-form" id="aform-signup" role="tabpanel" aria-labelledby="atab-signup" novalidate>
       <label for="signupEmail">邮箱</label>
       <input id="signupEmail" type="email" placeholder="you@example.com" autocomplete="email">
-      <label for="signupCode">邮箱验证码</label>
-      <div style="display:flex;gap:8px">
-        <input id="signupCode" inputmode="numeric" placeholder="6 位验证码" autocomplete="one-time-code">
-        <button class="btn ghost" id="btnSendSignupCode" type="button" style="white-space:nowrap;flex:0 0 auto">获取验证码</button>
-      </div>
       <label for="signupPwd">设置密码（6–128 个字符）</label>
       <input id="signupPwd" type="password" placeholder="至少 6 个字符" autocomplete="new-password">
       <label for="signupPwd2">确认密码</label>
       <input id="signupPwd2" type="password" placeholder="再次输入密码" autocomplete="new-password">
+      <label for="signupCode">邮箱验证码（选填，也可点验证邮件中的链接）</label>
+      <div style="display:flex;gap:8px">
+        <input id="signupCode" inputmode="numeric" placeholder="收到 6 位码时可填" autocomplete="one-time-code">
+        <button class="btn ghost" id="btnSendSignupCode" type="button" style="white-space:nowrap;flex:0 0 auto">重发邮件</button>
+      </div>
       <p class="auth-msg" id="signupMsg" role="status" style="font-size:12.5px;color:var(--red);min-height:18px;margin:8px 0 0"></p>
-      <button class="btn" id="btnSignup" type="submit" style="width:100%">验证并注册</button>
+      <button class="btn" id="btnSignup" type="submit" style="width:100%">注册</button>
     </form>
 
     <!-- 找回密码 -->
     <form class="auth-form" id="aform-reset" role="tabpanel" aria-labelledby="atab-reset" novalidate>
       <label for="resetEmail">注册邮箱</label>
       <input id="resetEmail" type="email" placeholder="you@example.com" autocomplete="email">
-      <label for="resetCode">邮箱验证码</label>
+      <label for="resetCode">邮箱验证码（或点击重置邮件链接）</label>
       <div style="display:flex;gap:8px">
-        <input id="resetCode" inputmode="numeric" placeholder="6 位验证码" autocomplete="one-time-code">
-        <button class="btn ghost" id="btnSendResetCode" type="button" style="white-space:nowrap;flex:0 0 auto">发送重置码</button>
+        <input id="resetCode" inputmode="numeric" placeholder="6 位验证码（链接跳回可留空）" autocomplete="one-time-code">
+        <button class="btn ghost" id="btnSendResetCode" type="button" style="white-space:nowrap;flex:0 0 auto">发送重置邮件</button>
       </div>
       <label for="resetPwd">新密码（6–128 个字符）</label>
       <input id="resetPwd" type="password" placeholder="至少 6 个字符" autocomplete="new-password">
@@ -1973,12 +1973,13 @@ function load(){
   return {recs:[], weeks:{}, tpls:{}, probs:{}, goals:{}, theme:"light", log:[], code:{}, checkins:{}, today:null};
 }
 var _saveWarned = false;
-function save(){
+function save(skipCloud){
   try{ localStorage.setItem(KEY, JSON.stringify(S)); }
   catch(e){
     // file:// 或预览沙箱环境下 localStorage 可能不可用：界面照常工作，仅提示数据不持久
     if(!_saveWarned){ _saveWarned = true; toast("当前环境无法持久保存，数据刷新后会丢失（用浏览器直接打开本地文件即可正常保存）"); }
   }
+  if(!skipCloud && typeof scheduleBoardSync === "function") scheduleBoardSync();
 }
 function toast(msg){ var t=document.getElementById("toast"); t.textContent=msg; t.classList.add("on"); setTimeout(function(){t.classList.remove("on")},1800); }
 function today(){ var d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
@@ -7385,12 +7386,15 @@ document.getElementById("btnReset").onclick=async function(){
   toast("✓ 已清空全部数据，看板已重置");
 };
 
-/* ================= 云端账号 + 刷题记录 ================= */
-/* publicConfig：由云服务开通时返回，仅这四个值可进入前端 */
+/* ================= 云端账号 + 刷题记录（Supabase Auth + PostgREST） ================= */
+var SB_CFG = {
+  url: "https://evbshgcsdtnoysoystnq.supabase.co",
+  key: "sb_publishable_8z6G01OAxKNHCY2wSQYVAQ_w2_IHPxB"
+};
+var SB_SESS_KEY = "lq18-sb-session-v1";
 var CLOUD_CFG = {
-  endpoint: "https://growth-board-lanqiao.app.workbuddy.host",
-  oauthRelayBaseUrl: "https://www.workbuddy.cn/v2/as/genie-baas/oauth",
-  publishableKey: "wbpk_DdBl4iR4FmcG04FE3DwVoY_U3bWsLuC3b33LBFKqZ2JtVVQVgwAlAfw"
+  endpoint: SB_CFG.url,
+  publishableKey: SB_CFG.key
 };
 var CATEGORY = {
   0:"语法热身",1:"IO与容器",2:"枚举排序",3:"二分",4:"前缀和滑窗",5:"哈希栈队列",
@@ -7399,16 +7403,225 @@ var CATEGORY = {
   17:"模拟枚举",18:"DP贪心",19:"搜索图论",20:"综合套卷",21:"暴力骗分",
   22:"贪心中档",23:"高精度",24:"模板综合"
 };
-var cloud = null, CLOUD_USER = null, CLOUD_RECS = [], _pendingOtp = null, _lastRecAt = {};
-window._initWbCloud = function(){
-  try{
-    if(!cloud && window.WorkBuddyCloud && WorkBuddyCloud.createWorkBuddyCloud){
-      cloud = WorkBuddyCloud.createWorkBuddyCloud(CLOUD_CFG);
-      if(typeof restoreCloudAuth === "function") restoreCloudAuth();
+function sbErrZh(msg){
+  var s = String(msg || "");
+  if(!s) return "操作失败，请稍后重试";
+  if(/Invalid login credentials/i.test(s)) return "邮箱或密码错误";
+  if(/Email not confirmed/i.test(s)) return "邮箱尚未激活，请先打开验证邮件点击确认链接";
+  if(/User already registered|already been registered/i.test(s)) return "该邮箱已注册，请直接登录";
+  if(/rate limit|only request this after/i.test(s)) return "发送过于频繁，请稍等 1 分钟再试";
+  if(/at least 6 characters/i.test(s)) return "密码长度至少需要 6 个字符";
+  if(/Token has expired|otp_expired|invalid.*token/i.test(s)) return "验证码无效或已过期，请重新发送";
+  if(/New password should be different/i.test(s)) return "新密码不能与旧密码相同";
+  if(/Failed to fetch|NetworkError/i.test(s)) return "网络连接失败，请检查网络后重试";
+  return s;
+}
+function createSupabaseCloud(baseUrl, apiKey){
+  var _listeners = [];
+  function readSess(){
+    try{ return JSON.parse(localStorage.getItem(SB_SESS_KEY) || "null"); }catch(e){ return null; }
+  }
+  function writeSess(sess){
+    try{
+      if(sess) localStorage.setItem(SB_SESS_KEY, JSON.stringify(sess));
+      else localStorage.removeItem(SB_SESS_KEY);
+    }catch(e){}
+  }
+  function emit(ev, sess){
+    _listeners.forEach(function(fn){ try{ fn(ev, sess); }catch(e){} });
+  }
+  function saveFromAuth(d){
+    if(!d || !d.access_token) return null;
+    var exp = d.expires_at ? Number(d.expires_at) : Math.floor(Date.now()/1000) + Number(d.expires_in || 3600);
+    var sess = { access_token: d.access_token, refresh_token: d.refresh_token || "", expires_at: exp, user: d.user || null };
+    writeSess(sess);
+    return sess;
+  }
+  async function authReq(path, method, body, token){
+    var headers = { "apikey": apiKey, "Content-Type": "application/json" };
+    if(token) headers["Authorization"] = "Bearer " + token;
+    var res = await fetch(baseUrl + path, {
+      method: method || "POST",
+      headers: headers,
+      body: body !== undefined ? JSON.stringify(body) : undefined
+    });
+    var text = await res.text();
+    var data = null;
+    try{ data = text ? JSON.parse(text) : null; }catch(e){ data = null; }
+    if(!res.ok){
+      var errMsg = (data && (data.msg || data.error_description || data.message || data.error)) || ("HTTP " + res.status);
+      return { data: null, error: { message: sbErrZh(errMsg), raw: errMsg, status: res.status } };
     }
-  }catch(e){}
+    return { data: data, error: null };
+  }
+  async function getValidSession(){
+    var s = readSess();
+    if(!s || !s.access_token) return null;
+    var nowSec = Math.floor(Date.now()/1000);
+    if(s.expires_at && s.expires_at - nowSec < 60 && s.refresh_token){
+      try{
+        var r = await authReq("/auth/v1/token?grant_type=refresh_token", "POST", { refresh_token: s.refresh_token });
+        if(!r.error && r.data && r.data.access_token){
+          s = saveFromAuth(r.data);
+          return s;
+        }
+      }catch(e){}
+      writeSess(null);
+      return null;
+    }
+    return s;
+  }
+  function makeQuery(table){
+    var state = { op: "select", cols: "*", filters: [], order: null, limit: null, single: false, body: null, upsert: false, onConflict: null, ret: false };
+    var q = {
+      select: function(c){ if(state.op === "select") state.cols = c || "*"; else state.ret = true; return q; },
+      eq: function(col, val){ state.filters.push(encodeURIComponent(col) + "=eq." + encodeURIComponent(String(val))); return q; },
+      order: function(col, opts){ state.order = encodeURIComponent(col) + "." + ((opts && opts.ascending === false) ? "desc" : "asc"); return q; },
+      limit: function(n){ state.limit = n; return q; },
+      maybeSingle: function(){ state.single = true; return q; },
+      insert: function(row){ state.op = "insert"; state.body = row; return q; },
+      upsert: function(row, opts){ state.op = "upsert"; state.body = row; state.upsert = true; state.onConflict = opts && opts.onConflict ? opts.onConflict : null; return q; },
+      update: function(row){ state.op = "update"; state.body = row; return q; },
+      delete: function(){ state.op = "delete"; return q; },
+      then: function(resolve, reject){
+        return (async function(){
+          try{
+            var sess = await getValidSession();
+            if(!sess || !sess.access_token) return { data: null, error: { message: "未登录" } };
+            var params = state.filters.slice();
+            if(state.op === "select") params.push("select=" + encodeURIComponent(state.cols));
+            if(state.order) params.push("order=" + state.order);
+            if(state.limit != null) params.push("limit=" + state.limit);
+            if(state.onConflict) params.push("on_conflict=" + encodeURIComponent(state.onConflict));
+            var url = baseUrl + "/rest/v1/" + encodeURIComponent(table) + (params.length ? "?" + params.join("&") : "");
+            var method = state.op === "select" ? "GET" : (state.op === "update" ? "PATCH" : (state.op === "delete" ? "DELETE" : "POST"));
+            var headers = { "apikey": apiKey, "Authorization": "Bearer " + sess.access_token };
+            var prefers = [];
+            if(state.upsert) prefers.push("resolution=merge-duplicates");
+            if(state.ret || state.op === "insert" || state.op === "upsert") prefers.push("return=representation");
+            if(prefers.length) headers["Prefer"] = prefers.join(",");
+            if(method === "POST" || method === "PATCH") headers["Content-Type"] = "application/json";
+            var res = await fetch(url, { method: method, headers: headers, body: state.body !== null ? JSON.stringify(state.body) : undefined });
+            var text = await res.text();
+            var data = null;
+            try{ data = text ? JSON.parse(text) : null; }catch(e){ data = null; }
+            if(!res.ok){
+              return { data: null, error: { message: (data && (data.message || data.hint)) || ("HTTP " + res.status) } };
+            }
+            if(state.single){
+              return { data: Array.isArray(data) ? (data[0] || null) : data, error: null };
+            }
+            return { data: data, error: null };
+          }catch(e){
+            return { data: null, error: { message: sbErrZh(e && e.message) } };
+          }
+        })().then(resolve, reject);
+      }
+    };
+    return q;
+  }
+  return {
+    auth: {
+      signUp: async function(opts){
+        var redirectTo = location.origin && location.origin !== "null" ? (location.origin + location.pathname) : undefined;
+        var r = await authReq("/auth/v1/signup", "POST", { email: opts.email, password: opts.password, options: redirectTo ? { emailRedirectTo: redirectTo } : undefined });
+        if(r.error) return r;
+        var d = r.data || {};
+        var u = d.user || (d.id ? d : null);
+        if(u && Array.isArray(u.identities) && u.identities.length === 0){
+          return { data: null, error: { message: "该邮箱已注册，请直接登录", code: "user_exists" } };
+        }
+        var sess = d.access_token ? saveFromAuth(d) : null;
+        if(sess) emit("SIGNED_IN", sess);
+        return { data: { user: u, session: sess }, error: null };
+      },
+      resendSignup: async function(email){
+        return await authReq("/auth/v1/resend", "POST", { type: "signup", email: email });
+      },
+      sendOtp: async function(opts){
+        return await authReq("/auth/v1/otp", "POST", { email: opts.email, create_user: true });
+      },
+      verifyOtp: async function(opts){
+        var r = await authReq("/auth/v1/verify", "POST", { email: opts.email, token: opts.token, type: opts.type || "signup" });
+        if(r.error) return r;
+        var sess = saveFromAuth(r.data);
+        if(sess) emit("SIGNED_IN", sess);
+        return { data: { user: sess ? sess.user : (r.data && r.data.user), session: sess }, error: null };
+      },
+      signInWithPassword: async function(opts){
+        var r = await authReq("/auth/v1/token?grant_type=password", "POST", { email: opts.email, password: opts.password });
+        if(r.error) return r;
+        var sess = saveFromAuth(r.data);
+        if(sess) emit("SIGNED_IN", sess);
+        return { data: { user: sess ? sess.user : null, session: sess }, error: null };
+      },
+      resetPasswordForEmail: async function(email){
+        var redirectTo = location.origin && location.origin !== "null" ? (location.origin + location.pathname) : undefined;
+        var r = await authReq("/auth/v1/recover", "POST", redirectTo ? { email: email, redirect_to: redirectTo } : { email: email });
+        if(r.error) return r;
+        return { data: { ok: true }, error: null };
+      },
+      updatePassword: async function(newPassword){
+        var sess = await getValidSession();
+        if(!sess || !sess.access_token) return { data: null, error: { message: "请先通过重置邮件验证身份" } };
+        var r = await authReq("/auth/v1/user", "PUT", { password: newPassword }, sess.access_token);
+        if(r.error) return r;
+        if(r.data){ sess.user = r.data; writeSess(sess); }
+        return { data: { user: r.data }, error: null };
+      },
+      resetPasswordForOld: async function(opts){
+        var sess = await getValidSession();
+        var email = (sess && sess.user && sess.user.email) || (CLOUD_USER && CLOUD_USER.email) || "";
+        if(!email) return { data: null, error: { message: "未登录" } };
+        var chk = await authReq("/auth/v1/token?grant_type=password", "POST", { email: email, password: opts.oldPassword });
+        if(chk.error) return { data: null, error: { message: "当前密码错误" } };
+        var newSess = saveFromAuth(chk.data);
+        var upd = await authReq("/auth/v1/user", "PUT", { password: opts.newPassword }, newSess ? newSess.access_token : sess.access_token);
+        if(upd.error) return upd;
+        return { data: { user: upd.data }, error: null };
+      },
+      consumeHashCallback: async function(){
+        if(!location.hash || location.hash.indexOf("access_token=") < 0) return null;
+        var hp = new URLSearchParams(location.hash.slice(1));
+        var at = hp.get("access_token"), rt = hp.get("refresh_token") || "", tp = hp.get("type") || "";
+        if(!at) return null;
+        var uRes = await authReq("/auth/v1/user", "GET", undefined, at);
+        var sess = saveFromAuth({ access_token: at, refresh_token: rt, expires_in: Number(hp.get("expires_in") || 3600), user: uRes.data || null });
+        try{ history.replaceState(null, "", location.pathname + location.search); }catch(e){}
+        if(sess) emit("SIGNED_IN", sess);
+        return { type: tp, session: sess };
+      },
+      getSession: async function(){
+        var sess = await getValidSession();
+        return { data: { session: sess, user: sess ? sess.user : null }, error: null };
+      },
+      getUser: async function(){
+        var sess = await getValidSession();
+        if(!sess) return { data: null, error: null };
+        var r = await authReq("/auth/v1/user", "GET", undefined, sess.access_token);
+        if(!r.error && r.data){ sess.user = r.data; writeSess(sess); return { data: r.data, error: null }; }
+        return { data: sess.user, error: r.error };
+      },
+      signOut: async function(){
+        var sess = readSess();
+        if(sess && sess.access_token){ try{ await authReq("/auth/v1/logout", "POST", {}, sess.access_token); }catch(e){} }
+        writeSess(null);
+        emit("SIGNED_OUT", null);
+        return { error: null };
+      },
+      onAuthStateChange: function(fn){
+        if(typeof fn === "function") _listeners.push(fn);
+      }
+    },
+    database: { from: makeQuery }
+  };
+}
+var cloud = createSupabaseCloud(SB_CFG.url, SB_CFG.key);
+var CLOUD_USER = null, CLOUD_RECS = [], _pendingOtp = null, _lastRecAt = {};
+var _recoveryAuthed = false;
+window._initWbCloud = function(){
+  if(!cloud) cloud = createSupabaseCloud(SB_CFG.url, SB_CFG.key);
 };
-window._initWbCloud();
 
 /* ---------- 通用校验与提示（十发：邮箱登录回退，四发逻辑回归） ---------- */
 var _hasServerJwt = false;
@@ -7452,7 +7665,7 @@ document.querySelectorAll("[data-goto]").forEach(function(b){
 document.getElementById("authClose").onclick = closeAuth;
 document.getElementById("authMask").addEventListener("click", function(e){ if(e.target===this) closeAuth(); });
 
-/* ---------- 注册：邮箱验证码 + 密码 ---------- */
+/* ---------- 注册：邮箱 + 密码（兼容验证链接与 6 位验证码） ---------- */
 var _signupOtp = null;
 function bindSendCode(btnId, emailId, msgId, mode){
   document.getElementById(btnId).onclick = async function(){
@@ -7462,24 +7675,37 @@ function bindSendCode(btnId, emailId, msgId, mode){
     var btn = this; btn.disabled = true; btn.textContent = "发送中…";
     try{
       if(mode === "signup"){
-        var r = await cloud.auth.sendOtp({ email: email });
-        if(r.error){ setMsg(msgId, r.error.message || "验证码发送失败"); btn.disabled=false; btn.textContent="获取验证码"; return; }
-        _signupOtp = { email: email, verificationId: r.data.verificationId, isExistingUser: r.data.isExistingUser };
-        setMsg(msgId, "验证码已发送，请查收邮箱（10 分钟内有效）", true);
+        var pwd = (document.getElementById("signupPwd") && document.getElementById("signupPwd").value) || "";
+        var r = _signupOtp && _signupOtp.email === email
+          ? await cloud.auth.resendSignup(email)
+          : (pwdOk(pwd) ? await cloud.auth.signUp({ email: email, password: pwd }) : await cloud.auth.resendSignup(email));
+        if(r.error){
+          if(r.error.code === "user_exists"){
+            setMsg(msgId, r.error.message); switchAuthTab("login");
+            document.getElementById("loginEmail").value = email;
+          }else setMsg(msgId, r.error.message || "发送失败，请先填密码后直接点下方「注册」");
+          btn.disabled = false; btn.textContent = "重发邮件"; return;
+        }
+        _signupOtp = { email: email };
+        if(r.data && r.data.session){
+          _hasServerJwt = true; closeAuth(); await applySession(r.data); toast("注册成功，已自动登录");
+          btn.disabled = false; btn.textContent = "重发邮件"; return;
+        }
+        setMsg(msgId, "验证邮件已发送，请打开邮箱点击确认链接（或填入 6 位验证码）", true);
       }else{
         var started = await cloud.auth.resetPasswordForEmail(email);
-        if(started.error){ setMsg(msgId, started.error.message || "发送失败，请稍后重试"); btn.disabled=false; btn.textContent="发送重置码"; return; }
-        _resetFlow = { email: email, updateUser: started.data.updateUser };
-        setMsg(msgId, "如果该邮箱已注册，重置验证码已发送", true);
+        if(started.error){ setMsg(msgId, started.error.message || "发送失败，请稍后重试"); btn.disabled=false; btn.textContent="发送重置邮件"; return; }
+        _resetFlow = { email: email };
+        setMsg(msgId, "重置邮件已发送，请点击邮件中的链接（或填入 6 位验证码）", true);
       }
       var left = 60;
       var timer = setInterval(function(){
         left--; btn.textContent = left + "s 后重发";
-        if(left <= 0){ clearInterval(timer); btn.disabled = false; btn.textContent = mode === "signup" ? "重新获取" : "重新发送"; }
+        if(left <= 0){ clearInterval(timer); btn.disabled = false; btn.textContent = mode === "signup" ? "重发邮件" : "重新发送"; }
       }, 1000);
     }catch(e){
       setMsg(msgId, "网络异常，请稍后重试");
-      btn.disabled = false; btn.textContent = mode === "signup" ? "获取验证码" : "发送重置码";
+      btn.disabled = false; btn.textContent = mode === "signup" ? "重发邮件" : "发送重置邮件";
     }
   };
 }
@@ -7495,27 +7721,36 @@ document.getElementById("aform-signup").addEventListener("submit", async functio
   if(!emailOk(email)) return setMsg("signupMsg", "请输入正确的邮箱地址");
   if(!pwdOk(pwd)) return setMsg("signupMsg", "密码长度需为 6–128 个字符");
   if(pwd !== pwd2) return setMsg("signupMsg", "两次输入的密码不一致");
-  if(!_signupOtp || _signupOtp.email !== email) return setMsg("signupMsg", "请先为当前邮箱获取验证码");
-  if(!code) return setMsg("signupMsg", "请输入验证码");
-  if(_signupOtp.isExistingUser){
-    setMsg("signupMsg", "该邮箱已注册，请直接登录");
-    switchAuthTab("login");
-    document.getElementById("loginEmail").value = email;
-    return;
-  }
   var btn = document.getElementById("btnSignup"); btn.disabled = true; btn.textContent = "注册中…";
   try{
-    var r = await cloud.auth.verifyOtp({
-      email: _signupOtp.email, verificationId: _signupOtp.verificationId,
-      isExistingUser: _signupOtp.isExistingUser, token: code, password: pwd
-    });
-    if(r.error){ setMsg("signupMsg", r.error.message || "注册失败，请检查验证码"); return; }
-    _signupOtp = null;
-    closeAuth();
-    await applySession(r.data);
-    toast("注册成功，已自动登录");
+    if(code){
+      var vr = await cloud.auth.verifyOtp({ email: email, token: code, type: "signup" });
+      if(vr.error){ setMsg("signupMsg", vr.error.message || "验证码无效或已过期"); return; }
+      _hasServerJwt = true; _signupOtp = null;
+      closeAuth(); await applySession(vr.data);
+      toast("验证成功，已自动登录");
+      return;
+    }
+    var r = await cloud.auth.signUp({ email: email, password: pwd });
+    if(r.error){
+      setMsg("signupMsg", r.error.message || "注册失败，请稍后重试");
+      if(r.error.code === "user_exists"){
+        switchAuthTab("login");
+        document.getElementById("loginEmail").value = email;
+        setMsg("loginMsg", "该邮箱已注册，请直接输入密码登录");
+      }
+      return;
+    }
+    _signupOtp = { email: email };
+    if(r.data && r.data.session){
+      _hasServerJwt = true; _signupOtp = null;
+      closeAuth(); await applySession(r.data);
+      toast("注册成功，已自动登录");
+    }else{
+      setMsg("signupMsg", "验证邮件已发送至 " + email + "，请打开邮箱点击确认链接激活后自动登录", true);
+    }
   }catch(err){ setMsg("signupMsg", "注册失败，请稍后重试"); }
-  finally{ btn.disabled = false; btn.textContent = "验证并注册"; }
+  finally{ btn.disabled = false; btn.textContent = "注册"; }
 });
 
 /* ---------- 登录：邮箱 + 密码（登录成功置 _hasServerJwt = true，打通云端 RLS 写入） ---------- */
@@ -7532,12 +7767,12 @@ document.getElementById("aform-login").addEventListener("submit", async function
     _hasServerJwt = true;
     closeAuth();
     await applySession(r.data);
-    toast("登录成功，记录将自动同步");
+    toast("登录成功，已开启云端同步");
   }catch(err){ setMsg("loginMsg", "网络异常，请稍后重试"); }
   finally{ btn.disabled = false; btn.textContent = "登录"; }
 });
 
-/* ---------- 找回密码：验证码 + 新密码 ---------- */
+/* ---------- 找回密码：重置邮件链接 或 验证码 + 新密码 ---------- */
 var _resetFlow = null;
 document.getElementById("aform-reset").addEventListener("submit", async function(e){
   e.preventDefault();
@@ -7545,20 +7780,22 @@ document.getElementById("aform-reset").addEventListener("submit", async function
   var code = document.getElementById("resetCode").value.trim();
   var pwd = document.getElementById("resetPwd").value;
   var pwd2 = document.getElementById("resetPwd2").value;
-  if(!emailOk(email)) return setMsg("resetMsg", "请输入正确的邮箱地址");
+  if(!_recoveryAuthed && !emailOk(email)) return setMsg("resetMsg", "请输入正确的邮箱地址");
   if(!pwdOk(pwd)) return setMsg("resetMsg", "密码长度需为 6–128 个字符");
   if(pwd !== pwd2) return setMsg("resetMsg", "两次输入的新密码不一致");
-  if(!_resetFlow || _resetFlow.email !== email) return setMsg("resetMsg", "请先发送重置验证码");
-  if(!code) return setMsg("resetMsg", "请输入验证码");
+  if(!_recoveryAuthed && !code) return setMsg("resetMsg", "请先点击重置邮件中的链接，或填入 6 位验证码");
   var btn = document.getElementById("btnResetPwd"); btn.disabled = true; btn.textContent = "提交中…";
   try{
-    var r = await _resetFlow.updateUser({ nonce: code, password: pwd });
-    if(r.error){ setMsg("resetMsg", r.error.message || "验证码不正确或已过期"); return; }
-    _resetFlow = null;
-    switchAuthTab("login");
-    document.getElementById("loginEmail").value = email;
-    setMsg("loginMsg", "密码已更新，请用新密码登录", true);
-    toast("密码已重置");
+    if(!_recoveryAuthed && code){
+      var vr = await cloud.auth.verifyOtp({ email: email, token: code, type: "recovery" });
+      if(vr.error){ setMsg("resetMsg", vr.error.message || "验证码无效或已过期"); return; }
+    }
+    var r = await cloud.auth.updatePassword(pwd);
+    if(r.error){ setMsg("resetMsg", r.error.message || "重置失败，请重新发送重置邮件"); return; }
+    _resetFlow = null; _recoveryAuthed = false;
+    closeAuth();
+    await applySession(r.data);
+    toast("密码已重置并自动登录");
   }catch(err){ setMsg("resetMsg", "重置失败，请稍后重试"); }
   finally{ btn.disabled = false; btn.textContent = "重置密码"; }
 });
@@ -7595,7 +7832,7 @@ document.addEventListener("keydown", function(e){
   if(e.key === "Escape"){ closeAuth(); closeAccount(); toggleAcctMenu(false); toggleTools(false); }
 });
 document.getElementById("menuAccount").onclick = function(){ toggleAcctMenu(false); openAccount(); };
-document.getElementById("menuSync").onclick = function(){ toggleAcctMenu(false); loadRecords().then(function(){ toast("已同步云端记录"); }); };
+document.getElementById("menuSync").onclick = function(){ toggleAcctMenu(false); fullCloudSync(true); };
 document.getElementById("menuLogout").onclick = function(){ toggleAcctMenu(false); logout(); };
 /* ---------- 账号中心（十发：邮箱版，含修改密码） ---------- */
 function openAccount(){
@@ -7685,9 +7922,84 @@ async function enrichUser(){
   }catch(_){}
 }
 
+/* ---------- 全站进度快照云同步（board_snapshots：打卡/题单/周计划/模板/验收/笔记跨设备合并） ---------- */
+var _boardSyncTimer = null;
+function buildBoardSnapshotPayload(){
+  return {
+    recs: S.recs || [], weeks: S.weeks || {}, tpls: S.tpls || {}, usedTpls: S.usedTpls || {},
+    probs: S.probs || {}, probDoneAt: S.probDoneAt || {}, goals: S.goals || {}, goalChecks: S.goalChecks || {},
+    checkins: S.checkins || {}, stars: S.stars || {}, notes: S.notes || {}, mastery: S.mastery || {},
+    measure: S.measure || null, code: S.code || {}, log: (S.log || []).slice(0, 500), autoMode: S.autoMode || "smart"
+  };
+}
+function mergeBoardSnapshot(c){
+  if(!c || typeof c !== "object") return;
+  function mergeTrue(k){
+    if(!c[k] || typeof c[k] !== "object") return;
+    if(!S[k]) S[k] = {};
+    Object.keys(c[k]).forEach(function(id){ if(c[k][id]) S[k][id] = true; });
+  }
+  function mergeMap(k){
+    if(!c[k] || typeof c[k] !== "object") return;
+    if(!S[k]) S[k] = {};
+    Object.keys(c[k]).forEach(function(id){ if(S[k][id] === undefined || S[k][id] === "") S[k][id] = c[k][id]; });
+  }
+  mergeTrue("probs"); mergeTrue("weeks"); mergeTrue("tpls"); mergeTrue("usedTpls");
+  mergeTrue("checkins"); mergeTrue("stars"); mergeTrue("goalChecks");
+  mergeMap("probDoneAt"); mergeMap("notes"); mergeMap("mastery"); mergeMap("goals"); mergeMap("code");
+  if(c.measure && (!S.measure || S.measure.score === null)) S.measure = c.measure;
+  if(Array.isArray(c.recs) && c.recs.length){
+    if(!Array.isArray(S.recs)) S.recs = [];
+    var seen = {}; S.recs.forEach(function(r){ if(r && r.id) seen[r.id] = 1; });
+    c.recs.forEach(function(r){ if(r && r.id && !seen[r.id]){ S.recs.push(r); seen[r.id] = 1; } });
+  }
+  if(Array.isArray(c.log) && c.log.length){
+    if(!Array.isArray(S.log)) S.log = [];
+    var lseen = {}; S.log.forEach(function(x){ lseen[(x.d||"")+"|"+(x.t||"")] = 1; });
+    c.log.forEach(function(x){ var k = (x.d||"")+"|"+(x.t||""); if(!lseen[k]){ S.log.push(x); lseen[k] = 1; } });
+    S.log.sort(function(a,b){ return String(b.d||"").localeCompare(String(a.d||"")); });
+    if(S.log.length > 500) S.log.length = 500;
+  }
+  save(true);
+}
+async function pushBoardSnapshot(){
+  if(!cloud || !CLOUD_USER || !CLOUD_USER.id || !_hasServerJwt) return;
+  try{
+    await cloud.database.from("board_snapshots").upsert({
+      user_id: CLOUD_USER.id,
+      payload: buildBoardSnapshotPayload(),
+      updated_at: new Date().toISOString()
+    }, { onConflict: "user_id" });
+  }catch(e){}
+}
+function scheduleBoardSync(){
+  if(!cloud || !CLOUD_USER || !_hasServerJwt) return;
+  clearTimeout(_boardSyncTimer);
+  _boardSyncTimer = setTimeout(function(){ pushBoardSnapshot(); }, 1500);
+}
+async function pullBoardSnapshot(){
+  if(!cloud || !CLOUD_USER || !_hasServerJwt) return;
+  try{
+    var r = await cloud.database.from("board_snapshots").select("payload,updated_at").maybeSingle();
+    if(!r.error && r.data && r.data.payload){
+      mergeBoardSnapshot(r.data.payload);
+    }
+    await pushBoardSnapshot();
+  }catch(e){}
+}
+async function fullCloudSync(showToast){
+  if(!CLOUD_USER){ openAuth(); return; }
+  await pullBoardSnapshot();
+  await loadRecords();
+  await memLoadAll();
+  renderAll();
+  if(showToast) toast("已同步云端进度与刷题记录");
+}
+
 async function applySession(payload){
   var sess = payload || {};
   CLOUD_USER = sess.user || (sess.session && sess.session.user) || S.wxUser || null;
+  if(sess.session && sess.session.access_token) _hasServerJwt = true;
   if(!CLOUD_USER && cloud){
     try{
       var s = await cloud.auth.getSession();
@@ -7697,8 +8009,10 @@ async function applySession(payload){
   }
   renderAuthBar();
   if(CLOUD_USER){
+    await pullBoardSnapshot();
     await loadRecords();
     await memLoadAll();
+    renderAll();
   } else renderRecPage();
   renderDash();
   updateFoot();
@@ -7717,7 +8031,7 @@ async function logout(){
 document.getElementById("recAuthBar").addEventListener("click", function(e){
   if(e.target.id === "btnDoLogout") logout();
   if(e.target.id === "btnDoLogin" || e.target.closest("#btnDoLogin")) openAuth();
-  if(e.target.id === "btnDoSync") loadRecords().then(function(){ toast("已同步云端记录"); });
+  if(e.target.id === "btnDoSync") fullCloudSync(true);
 });
 function renderAuthBar(){
   var bar = document.getElementById("recAuthBar");
@@ -7951,15 +8265,19 @@ function renderRecPage(){
 async function restoreCloudAuth(){
   if(!cloud) { renderAuthBar(); return; }
   try{
-    var url = new URL(location.href);
-    if(url.searchParams.has("code") || url.searchParams.has("error")){
-      var provider = url.searchParams.get("provider");
-      if(provider === "workbuddy" && typeof cloud.auth.handleWorkBuddyCallback === "function"){
-        var r = await cloud.auth.handleWorkBuddyCallback();
-        if(r && (r.session || (r.data && r.data.session))){
-          ["code","state","provider"].forEach(function(k){ url.searchParams.delete(k); });
-          history.replaceState(null, "", url.pathname + url.search + url.hash);
-        }else if(r && r.error){ console.warn("oauth", r.error.message); }
+    if(typeof cloud.auth.consumeHashCallback === "function"){
+      var cb = await cloud.auth.consumeHashCallback();
+      if(cb && cb.session){
+        _hasServerJwt = true;
+        CLOUD_USER = cb.session.user;
+        if(cb.type === "recovery"){
+          _recoveryAuthed = true;
+          openAuth("reset");
+          if(CLOUD_USER && CLOUD_USER.email) document.getElementById("resetEmail").value = CLOUD_USER.email;
+          setMsg("resetMsg", "邮件验证已通过，请直接输入新密码并点击「重置密码」", true);
+        }else{
+          toast("邮箱验证成功，已自动登录");
+        }
       }
     }
     var s = await cloud.auth.getSession();
@@ -7971,8 +8289,10 @@ async function restoreCloudAuth(){
     }
     renderAuthBar();
     if(CLOUD_USER){
+      await pullBoardSnapshot();
       await loadRecords();
       await memLoadAll();
+      renderAll();
       if(serverUser) enrichUser().then(function(){ renderAuthBar(); });
     } else renderRecPage();
     /* 会话变化（刷新、过期、换设备）时同步右上角与记录页 */
