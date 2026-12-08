@@ -586,39 +586,95 @@
   .pb-wk .dt{font-size:11.5px;color:var(--ink3);font-family:Consolas,monospace;font-weight:400}
   .pb-wk .cnt{margin-left:auto;font-size:11.5px;color:var(--ink3);font-weight:400}
 
-  /* problem detail（仿夜曲题库做题页） */
+  /* problem detail（左右分栏固定作答区：左侧独立滚动读题，右侧作答区始终不动） */
   #probDetail{scroll-margin-top:68px}
-  .pd-top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
-  .pd-top .back{background:none;border:none;color:var(--blue);cursor:pointer;font-size:13px;font-family:inherit;padding:4px 0}
-  .pd-top .back:hover{text-decoration:underline}
-  .pd-top .no{margin-left:auto;font-size:12.5px;color:var(--ink3);font-family:Consolas,monospace}
-  .pd-grid{display:grid;grid-template-columns:minmax(260px,1fr) minmax(0,2fr);gap:14px;align-items:start}
-  @media(max-width:860px){.pd-grid{grid-template-columns:1fr}}
+  .pd-top{display:flex;align-items:center;gap:10px;margin-bottom:8px;min-height:32px;flex-wrap:wrap}
+  .pd-top .back{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 11px;border-radius:8px;
+    border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:12.5px;font-weight:500;font-family:inherit;
+    transition:border-color .15s,color .15s,background .15s}
+  .pd-top .back:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);text-decoration:none}
+  .pd-top .pd-split-hint{font-size:11px;color:var(--ink3);background:var(--soft);border:1px solid var(--line);
+    padding:2px 8px;border-radius:999px;letter-spacing:.01em}
+  .pd-top .no{margin-left:auto;font-size:12px;color:var(--ink3);font-family:Consolas,monospace;font-variant-numeric:tabular-nums}
+  .pd-grid{display:grid;grid-template-columns:minmax(220px,var(--pd-left-pct,45%)) 10px minmax(280px,1fr);gap:0;align-items:stretch}
   .pd-card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
-  .pd-card h3{margin:0 0 2px;font-size:16px}
+  .pd-card.pd-problem-pane{display:flex;flex-direction:column;padding:0;min-width:0;min-height:0;overflow:hidden;box-shadow:var(--shadow)}
+  .pd-pane-hd{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:38px;padding:0 14px;
+    background:var(--soft);border-bottom:1px solid var(--line2);font-size:12px;font-weight:600;color:var(--ink2)}
+  .pd-pane-hd-l{display:inline-flex;align-items:center;gap:6px;min-width:0}
+  .pd-pane-badge{font-size:10.5px;font-weight:500;color:var(--ink3);background:var(--card);border:1px solid var(--line);
+    padding:1.5px 7px;border-radius:999px;white-space:nowrap}
+  .pd-problem-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding:14px 18px 20px;
+    overscroll-behavior:contain;scrollbar-gutter:stable}
+  .pd-card h3{margin:0 0 2px;font-size:16px;line-height:1.4}
   .pd-meta{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
   .pd-sec{font-size:12.5px;font-weight:700;color:var(--ink3);margin:14px 0 4px;letter-spacing:.05em}
-  .pd-text{font-size:13.5px;margin:0;white-space:pre-wrap}
-  .pd-codeblock{background:var(--soft);border:1px solid var(--line2);border-radius:8px;padding:8px 12px;font-family:Consolas,Menlo,monospace;font-size:12.5px;white-space:pre-wrap;margin:4px 0}
-  .pd-editor{background:#1e1f24;border:1px solid #2c2d34;border-radius:10px;overflow:hidden}
-  .pd-editor .barline{display:flex;align-items:center;padding:7px 12px;font-size:11.5px;color:#8b8d98;border-bottom:1px solid #2c2d34;font-family:Consolas,monospace}
-  .pd-editor textarea{width:100%;background:#1e1f24;color:#e6e6ea;border:none;resize:vertical;min-height:300px;
-    font-family:Consolas,Menlo,"Courier New",monospace;font-size:13px;line-height:1.6;padding:12px 14px;tab-size:4}
+  .pd-text{font-size:13.5px;margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+  .pd-codeblock{background:var(--soft);border:1px solid var(--line2);border-radius:8px;padding:8px 12px;font-family:Consolas,Menlo,monospace;font-size:12.5px;white-space:pre-wrap;margin:4px 0;overflow-x:auto;max-width:100%}
+  .pd-resizer{display:flex;align-items:center;justify-content:center;cursor:col-resize;user-select:none;touch-action:none;position:relative}
+  .pd-resizer::after{content:"";width:3px;height:36px;border-radius:999px;background:var(--line);
+    transition:background .15s ease,height .15s ease,width .15s ease}
+  .pd-resizer:hover::after,.pd-resizer.dragging::after{background:var(--accent);height:56px;width:4px}
+  .pd-answer-pane{display:flex;flex-direction:column;min-width:0;min-height:0;overflow:hidden;
+    background:var(--card);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow)}
+  .pd-answer-body{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;padding:10px 12px;
+    display:flex;flex-direction:column;overscroll-behavior:contain}
+  #pdCodePane{display:flex;flex-direction:column;flex:1 0 auto;min-height:100%}
+  .pd-editor{background:#1e1f24;border:1px solid #2c2d34;border-radius:10px;overflow:hidden;
+    display:flex;flex-direction:column;flex:1 1 150px;min-height:132px}
+  .pd-editor .barline{flex:0 0 auto;display:flex;align-items:center;padding:6px 10px;font-size:11.5px;color:#8b8d98;border-bottom:1px solid #2c2d34;font-family:Consolas,monospace}
+  .pd-editor textarea{width:100%;flex:1 1 auto;background:#1e1f24;color:#e6e6ea;border:none;resize:none;min-height:98px;height:100%;
+    font-family:Consolas,Menlo,"Courier New",monospace;font-size:13px;line-height:1.55;padding:10px 12px;tab-size:4}
   .pd-editor textarea:focus{outline:none;box-shadow:none}
-  .pd-runrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-  .pd-runrow .btn{border-radius:8px;padding:9px 0;font-size:13.5px}
-  .pd-out{margin-top:8px;background:#1e1f24;border:1px solid #2c2d34;border-radius:10px;color:#c8c9d0;
-    font-family:Consolas,Menlo,monospace;font-size:12.5px;padding:10px 14px;min-height:140px;white-space:pre-wrap;word-break:break-all}
+  .pd-runrow{flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:7px}
+  .pd-runrow .btn{border-radius:8px;padding:6px 8px;font-size:12.5px;white-space:nowrap}
+  #pdDiagBox{flex:0 0 auto}
+  .pd-out{flex:0 0 auto;margin-top:7px;background:#1e1f24;border:1px solid #2c2d34;border-radius:10px;color:#c8c9d0;
+    font-family:Consolas,Menlo,monospace;font-size:12px;padding:8px 12px;min-height:58px;max-height:132px;overflow-y:auto;white-space:pre-wrap;word-break:break-all}
   .pd-out .lbl{color:#5f616d;font-size:11px}
-  .pd-ans{display:none;margin-top:10px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px}
+  .pd-ans{flex:0 0 auto;display:none;margin-top:8px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
   .pd-ans.on{display:block}
-  .pd-ans pre{background:var(--soft);border:1px solid var(--line2);border-radius:8px;padding:10px 12px;overflow-x:auto;font-size:12.5px;line-height:1.6;margin:6px 0}
+  .pd-ans pre{background:var(--card);border:1px solid var(--line2);border-radius:8px;padding:10px 12px;overflow-x:auto;font-size:12.5px;line-height:1.6;margin:6px 0}
   .pd-ans pre code{background:none;border:none;padding:0;color:var(--ink)}
-  .pd-nav{display:flex;justify-content:flex-end;gap:10px;margin-top:14px}
+  .pd-nav{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:0;
+    padding:7px 12px;border-top:1px solid var(--line2);background:var(--soft)}
+  .pd-nav .btn{height:28px;padding:0 12px;font-size:12px}
   .pd-inlbl{font-size:11.5px;color:#8b8d98;margin:8px 0 4px}
-  .pd-input{width:100%;background:#26272e;color:#c8c9d0;border:1px solid #2c2d34;border-radius:8px;
-    font-family:Consolas,monospace;font-size:12.5px;padding:8px 12px;resize:vertical;min-height:44px}
+  .pd-input{flex:0 0 auto;width:100%;background:#26272e;color:#c8c9d0;border:1px solid #2c2d34;border-radius:8px;
+    font-family:Consolas,monospace;font-size:12px;line-height:1.4;padding:6px 10px;resize:none;min-height:36px;height:38px}
   .pd-input:focus{outline:none;border-color:#3d3f49;box-shadow:none}
+  .pd-problem-scroll,.pd-answer-body,.pd-out{scrollbar-width:thin;scrollbar-color:rgba(100,116,139,.35) transparent}
+  .pd-problem-scroll::-webkit-scrollbar,.pd-answer-body::-webkit-scrollbar,.pd-out::-webkit-scrollbar{width:6px;height:6px}
+  .pd-problem-scroll::-webkit-scrollbar-track,.pd-answer-body::-webkit-scrollbar-track,.pd-out::-webkit-scrollbar-track{background:transparent}
+  .pd-problem-scroll::-webkit-scrollbar-thumb,.pd-answer-body::-webkit-scrollbar-thumb,.pd-out::-webkit-scrollbar-thumb{background:rgba(100,116,139,.28);border-radius:999px}
+  .pd-problem-scroll::-webkit-scrollbar-thumb:hover,.pd-answer-body::-webkit-scrollbar-thumb:hover,.pd-out::-webkit-scrollbar-thumb:hover{background:rgba(100,116,139,.5)}
+  body.dark .pd-problem-scroll,body.dark .pd-answer-body,body.dark .pd-out{scrollbar-color:rgba(148,163,184,.3) transparent}
+  body.dark .pd-problem-scroll::-webkit-scrollbar-thumb,body.dark .pd-answer-body::-webkit-scrollbar-thumb,body.dark .pd-out::-webkit-scrollbar-thumb{background:rgba(148,163,184,.25)}
+  body.dark .pd-problem-scroll::-webkit-scrollbar-thumb:hover,body.dark .pd-answer-body::-webkit-scrollbar-thumb:hover,body.dark .pd-out::-webkit-scrollbar-thumb:hover{background:rgba(148,163,184,.45)}
+  @media(min-width:901px){
+    html.prob-detail-open{overflow:hidden}
+    body.prob-detail-open{height:var(--pd-vp-h,calc(100vh / var(--page-zoom)));overflow:hidden;display:flex;flex-direction:column}
+    body.prob-detail-open > .topbar,body.prob-detail-open > .tabs-wrap{flex:0 0 auto}
+    body.prob-detail-open > main.wrap{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding:8px 20px 10px;overflow:hidden}
+    body.prob-detail-open > footer.foot{display:none}
+    body.prob-detail-open #p-prob.on.is-solving{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding-top:0;animation:none}
+    body.prob-detail-open #p-prob.is-solving > .pq-head{display:none}
+    body.prob-detail-open #probDetail{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden}
+    body.prob-detail-open .pd-grid{flex:1 1 auto;min-height:0;height:100%;overflow:hidden}
+    body.prob-detail-open .pd-problem-pane,body.prob-detail-open .pd-answer-pane{height:100%}
+    body.pd-resizing{cursor:col-resize !important;user-select:none !important}
+  }
+  @media(max-width:900px){
+    .pd-top .pd-split-hint,.pd-resizer{display:none}
+    .pd-grid{display:flex;flex-direction:column;gap:12px;height:auto;overflow:visible}
+    .pd-card.pd-problem-pane,.pd-problem-scroll,.pd-answer-pane,.pd-answer-body{height:auto;overflow:visible}
+    .pd-problem-scroll{padding:14px 16px 18px}
+    #pdCodePane{min-height:auto}
+    .pd-editor{flex:none;min-height:0}
+    .pd-editor textarea{min-height:220px;height:220px;resize:vertical}
+    .pd-input{min-height:44px;height:auto;resize:vertical}
+    .pd-out{max-height:220px}
+  }
 
   /* timeline */
   .tl-item{display:flex;gap:14px;padding:10px 0;border-bottom:1px dashed var(--line2)}
@@ -986,22 +1042,22 @@
     background:var(--pq-card);color:var(--pq-ink);font-size:12.5px;padding:0 4px}
 
   /* 做题页双阶段切换栏与 SortPractice 排序组件（还原 SortPractice.vue） */
-  #p-prob .pd-step-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;
-    background:var(--pq-card);border:1px solid var(--pq-line);border-radius:11px;padding:6px 10px;flex-wrap:wrap}
-  #p-prob .pd-steps{display:flex;gap:6px;flex-wrap:wrap}
-  #p-prob .pd-step-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:8px;border:0;
-    background:transparent;color:var(--pq-sub);font-size:12.5px;font-weight:500;cursor:pointer;font-family:inherit}
+  #p-prob .pd-step-bar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:0;
+    min-height:38px;background:var(--pq-strip);border:0;border-bottom:1px solid var(--pq-line);border-radius:0;padding:4px 10px;flex-wrap:wrap}
+  #p-prob .pd-steps{display:flex;gap:4px;flex-wrap:wrap}
+  #p-prob .pd-step-btn{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:7px;border:0;
+    background:transparent;color:var(--pq-sub);font-size:12px;font-weight:500;cursor:pointer;font-family:inherit}
   #p-prob .pd-step-btn.on{background:var(--pq-accent-bg);color:var(--pq-accent);font-weight:600}
-  #p-prob .pd-step-btn .st-dot{width:18px;height:18px;border-radius:50%;background:var(--pq-strip);color:var(--pq-sub);
-    display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700}
-  #p-prob .pd-step-btn.on .st-dot{background:var(--pq-accent);color:#fff}
-  #p-prob .pd-step-btn.done .st-dot{background:var(--pq-done);color:#fff}
-  #p-prob .pd-timer-box{display:flex;align-items:center;gap:8px;font-family:Consolas,Menlo,monospace;font-size:12.5px;color:var(--pq-sub)}
-  #p-prob .pd-timer-btn{background:var(--pq-strip);border:1px solid var(--pq-line2);border-radius:6px;color:var(--pq-sub);
-    font-size:11.5px;padding:3px 8px;cursor:pointer;font-family:inherit}
+  #p-prob .pd-step-btn .st-dot{width:17px;height:17px;border-radius:50%;background:var(--pq-card);color:var(--pq-sub);
+    border:1px solid var(--pq-line2);display:inline-flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:700}
+  #p-prob .pd-step-btn.on .st-dot{background:var(--pq-accent);border-color:var(--pq-accent);color:#fff}
+  #p-prob .pd-step-btn.done .st-dot{background:var(--pq-done);border-color:var(--pq-done);color:#fff}
+  #p-prob .pd-timer-box{display:flex;align-items:center;gap:6px;font-family:Consolas,Menlo,monospace;font-size:12px;color:var(--pq-sub)}
+  #p-prob .pd-timer-btn{background:var(--pq-card);border:1px solid var(--pq-line2);border-radius:6px;color:var(--pq-sub);
+    font-size:11px;padding:2px 7px;cursor:pointer;font-family:inherit}
   #p-prob .pd-timer-btn:hover{border-color:var(--pq-accent);color:var(--pq-accent)}
 
-  #p-prob .sort-card{background:var(--pq-card);border:1px solid var(--pq-line);border-radius:12px;padding:16px 18px}
+  #p-prob .sort-card{background:transparent;border:0;border-radius:0;padding:2px 2px 6px}
   #p-prob .sort-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
   #p-prob .sort-head h4{margin:0;font-size:14.5px;color:var(--pq-ink)}
   #p-prob .sort-sub{font-size:12px;color:var(--pq-sub);margin:2px 0 0}
@@ -1033,7 +1089,7 @@
   #p-prob .pd-ed-tools select,#p-prob .pd-ed-tools button{height:25px;padding:0 8px;border-radius:5px;border:1px solid #3a3c46;
     background:#282a33;color:#cfd1dc;font-size:11.5px;cursor:pointer;font-family:inherit;width:auto}
   #p-prob .pd-ed-tools button:hover,#p-prob .pd-ed-tools select:hover{border-color:#7fb0f5;color:#fff}
-  #p-prob .pd-case-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:8px 0 4px;flex-wrap:wrap}
+  #p-prob .pd-case-bar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:7px 0 4px;flex-wrap:wrap}
   #p-prob .pd-case-tabs{display:flex;gap:5px;flex-wrap:wrap}
   #p-prob .pd-case-tab{padding:3px 9px;border-radius:6px;border:1px solid var(--pq-line2);background:var(--pq-card);
     color:var(--pq-sub);font-size:11.5px;cursor:pointer;font-family:inherit}
@@ -1596,32 +1652,43 @@
   <div id="pqPager" class="pq-pager" style="display:none"></div>
   </div>
 
-  <!-- 做题页（题面 + 思路排序阶段 + 独立代码阶段 + 多用例对拍 + 参考答案，站内完成） -->
+  <!-- 做题页（左题面独立滚动 + 右作答区固定不动 + 拖动分栏 + 多用例对拍 + 参考答案） -->
   <div id="probDetail" style="display:none">
     <div class="pd-top">
       <button class="back" id="pdBack" type="button">‹ 返回题库</button>
       <button class="pq-star" id="pdStarBtn" type="button" title="收藏到重点错题本" aria-label="收藏本题">☆</button>
+      <span class="pd-split-hint">左题右答 · 滚动题目时作答区固定</span>
       <span class="no" id="pdNo"></span>
     </div>
-    <div class="pd-grid">
-      <div class="pd-card">
-        <h3 id="pdTitle"></h3>
-        <div class="pd-meta" id="pdMeta"></div>
-        <div id="pdBody"></div>
-        <!-- 掌握度自评与个人错因笔记（对标 NeetCode / AtCoder Problems） -->
-        <div class="pd-review-box">
-          <div class="pd-mast-row">
-            <span style="font-size:12px;font-weight:600;color:var(--pq-sub)">本题掌握度自评：</span>
-            <div class="pd-mast-btns" id="pdMastBtns">
-              <button type="button" class="pd-mast-btn" data-m="独立AC">✓ 独立AC</button>
-              <button type="button" class="pd-mast-btn" data-m="看题解懂">💡 看题解懂</button>
-              <button type="button" class="pd-mast-btn" data-m="需重做">↻ 需重做</button>
+    <div class="pd-grid" id="pdSplitGrid">
+      <div class="pd-card pd-problem-pane" id="pdProblemPane">
+        <div class="pd-pane-hd">
+          <span class="pd-pane-hd-l">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="2.5" y="2" width="11" height="12" rx="2" stroke="currentColor" stroke-width="1.4"/><path d="M5 5.5h6M5 8h6M5 10.5h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+            <span>题目详情</span>
+          </span>
+          <span class="pd-pane-badge">可滚动浏览</span>
+        </div>
+        <div class="pd-problem-scroll" id="pdProblemScroll">
+          <h3 id="pdTitle"></h3>
+          <div class="pd-meta" id="pdMeta"></div>
+          <div id="pdBody"></div>
+          <!-- 掌握度自评与个人错因笔记（对标 NeetCode / AtCoder Problems） -->
+          <div class="pd-review-box">
+            <div class="pd-mast-row">
+              <span style="font-size:12px;font-weight:600;color:var(--pq-sub)">本题掌握度自评：</span>
+              <div class="pd-mast-btns" id="pdMastBtns">
+                <button type="button" class="pd-mast-btn" data-m="独立AC">✓ 独立AC</button>
+                <button type="button" class="pd-mast-btn" data-m="看题解懂">💡 看题解懂</button>
+                <button type="button" class="pd-mast-btn" data-m="需重做">↻ 需重做</button>
+              </div>
             </div>
+            <textarea class="pd-note-inp" id="pdNote" placeholder="记录本题关键思路、易错边界或时间复杂度（自动保存在本机）…" aria-label="本题个人复盘笔记"></textarea>
           </div>
-          <textarea class="pd-note-inp" id="pdNote" placeholder="记录本题关键思路、易错边界或时间复杂度（自动保存在本机）…" aria-label="本题个人复盘笔记"></textarea>
         </div>
       </div>
-      <div>
+      <div class="pd-resizer" id="pdResizer" role="separator" aria-orientation="vertical" aria-label="拖动调整题目与作答区宽度" title="拖动调整左右宽度，双击恢复默认"></div>
+      <div class="pd-answer-pane" id="pdAnswerPane">
         <!-- 双阶段切换栏（还原夜曲 SortPractice.vue：阶段1 思路排序 -> 阶段2 编码实战） -->
         <div class="pd-step-bar">
           <div class="pd-steps" role="tablist" aria-label="做题阶段模式">
@@ -1639,63 +1706,65 @@
           </div>
         </div>
 
-        <!-- 阶段一：SortProblem 代码逻辑排序练习面板 -->
-        <div class="sort-card" id="pdSortPane" style="display:none">
-          <div class="sort-head">
-            <div>
-              <h4 id="pdSortTitle">按正确执行顺序排列代码</h4>
-            </div>
-            <div style="display:flex;gap:6px">
-              <button type="button" class="btn ghost sm" id="pdSortHint">填入下一行</button>
-              <button type="button" class="btn ghost sm" id="pdSortReset">重新打乱</button>
-            </div>
-          </div>
-          <div class="sort-grid">
-            <div>
-              <div class="sort-col-hd"><span>待选代码行</span><span id="pdSortLeftCnt"></span></div>
-              <div class="sort-pool" id="pdSortPool"></div>
-            </div>
-            <div>
-              <div class="sort-col-hd"><span>目标执行顺序</span><span id="pdSortRightCnt"></span></div>
-              <div class="sort-slots" id="pdSortSlots"></div>
-            </div>
-          </div>
-          <div class="sort-banner" id="pdSortBanner" style="display:none">
-            <span>逻辑顺序正确</span>
-            <button type="button" class="btn sm" id="pdSortToCode">带入代码并进入编码 ›</button>
-          </div>
-        </div>
-
-        <!-- 阶段二：CodeEditor 独立编码面板 -->
-        <div id="pdCodePane">
-          <div class="pd-editor">
-            <div class="barline">
-              <span>Python 3</span>
-              <div class="pd-ed-tools">
-                <select id="pdTplSel" aria-label="插入常用算法模板"><option value="">+ 插入算法模板…</option></select>
-                <button type="button" id="pdCopyCode" title="复制编辑器代码">复制</button>
-                <button type="button" id="pdResetCode" title="恢复题目初始代码骨架">重置</button>
+        <div class="pd-answer-body" id="pdAnswerBody">
+          <!-- 阶段一：SortProblem 代码逻辑排序练习面板 -->
+          <div class="sort-card" id="pdSortPane" style="display:none">
+            <div class="sort-head">
+              <div>
+                <h4 id="pdSortTitle">按正确执行顺序排列代码</h4>
+              </div>
+              <div style="display:flex;gap:6px">
+                <button type="button" class="btn ghost sm" id="pdSortHint">填入下一行</button>
+                <button type="button" class="btn ghost sm" id="pdSortReset">重新打乱</button>
               </div>
             </div>
-            <textarea id="pdCode" spellcheck="false" aria-label="代码编辑区"></textarea>
-          </div>
-          <div class="pd-case-bar">
-            <span class="pd-inlbl" style="margin:0">测试点输入</span>
-            <div class="pd-case-tabs" id="pdCaseTabs">
-              <button type="button" class="pd-case-tab on" data-case="0">样例测试点 1</button>
-              <button type="button" class="pd-case-tab" data-case="1">边界测试点 2</button>
-              <button type="button" class="pd-case-tab" data-case="2">自定义输入 3</button>
+            <div class="sort-grid">
+              <div>
+                <div class="sort-col-hd"><span>待选代码行</span><span id="pdSortLeftCnt"></span></div>
+                <div class="sort-pool" id="pdSortPool"></div>
+              </div>
+              <div>
+                <div class="sort-col-hd"><span>目标执行顺序</span><span id="pdSortRightCnt"></span></div>
+                <div class="sort-slots" id="pdSortSlots"></div>
+              </div>
+            </div>
+            <div class="sort-banner" id="pdSortBanner" style="display:none">
+              <span>逻辑顺序正确</span>
+              <button type="button" class="btn sm" id="pdSortToCode">带入代码并进入编码 ›</button>
             </div>
           </div>
-          <textarea class="pd-input" id="pdInput" spellcheck="false" aria-label="标准输入"></textarea>
-          <div class="pd-runrow" style="grid-template-columns:1.2fr 1fr .8fr">
-            <button class="btn" id="pdRun" type="button">▶ 运行</button>
-            <button class="btn ghost" id="pdAnsBtn" type="button">参考答案</button>
-            <button class="btn ghost" id="pdShareBtn" type="button" title="生成本题打卡成就海报">🎉 打卡卡</button>
+
+          <!-- 阶段二：CodeEditor 独立编码面板 -->
+          <div id="pdCodePane">
+            <div class="pd-editor">
+              <div class="barline">
+                <span>Python 3</span>
+                <div class="pd-ed-tools">
+                  <select id="pdTplSel" aria-label="插入常用算法模板"><option value="">+ 插入算法模板…</option></select>
+                  <button type="button" id="pdCopyCode" title="复制编辑器代码">复制</button>
+                  <button type="button" id="pdResetCode" title="恢复题目初始代码骨架">重置</button>
+                </div>
+              </div>
+              <textarea id="pdCode" spellcheck="false" aria-label="代码编辑区"></textarea>
+            </div>
+            <div class="pd-case-bar">
+              <span class="pd-inlbl" style="margin:0">测试点输入</span>
+              <div class="pd-case-tabs" id="pdCaseTabs">
+                <button type="button" class="pd-case-tab on" data-case="0">样例测试点 1</button>
+                <button type="button" class="pd-case-tab" data-case="1">边界测试点 2</button>
+                <button type="button" class="pd-case-tab" data-case="2">自定义输入 3</button>
+              </div>
+            </div>
+            <textarea class="pd-input" id="pdInput" spellcheck="false" aria-label="标准输入"></textarea>
+            <div class="pd-runrow" style="grid-template-columns:1.2fr 1fr .8fr">
+              <button class="btn" id="pdRun" type="button">▶ 运行</button>
+              <button class="btn ghost" id="pdAnsBtn" type="button">参考答案</button>
+              <button class="btn ghost" id="pdShareBtn" type="button" title="生成本题打卡成就海报">🎉 打卡卡</button>
+            </div>
+            <div id="pdDiagBox"></div>
+            <div class="pd-out" id="pdOutput"><span class="lbl">output</span></div>
+            <div class="pd-ans" id="pdAnswer"></div>
           </div>
-          <div id="pdDiagBox"></div>
-          <div class="pd-out" id="pdOutput"><span class="lbl">output</span></div>
-          <div class="pd-ans" id="pdAnswer"></div>
         </div>
 
         <div class="pd-nav">
@@ -2300,6 +2369,7 @@ function activateTab(b, focus){
     x.tabIndex = on ? 0 : -1;
   });
   document.querySelectorAll(".tabpane").forEach(function(p){p.classList.toggle("on", p.id==="p-"+b.dataset.t)});
+  if(typeof syncProbSolvingLayout === "function") syncProbSolvingLayout();
   updateTabSlider(b);
   if(focus) b.focus();
 }
@@ -2319,7 +2389,7 @@ document.getElementById("tabs").addEventListener("keydown", function(e){
   else i = (i + (e.key==="ArrowRight"?1:-1) + btns.length) % btns.length;
   activateTab(btns[i], true);
 });
-window.addEventListener("resize", function(){ updateTabSlider(); });
+window.addEventListener("resize", function(){ updateTabSlider(); if(typeof syncPdSplitHeight === "function") syncPdSplitHeight(); });
 
 /* ================= 当前周 ================= */
 function weekStartDates(){ // 十八发：日期唯一数据源 = WEEKS[i][1]《作战计划》字面量
@@ -6588,8 +6658,10 @@ function switchPdStep(step){
   sortBtn.setAttribute("aria-selected", inSort ? "true" : "false");
   codeBtn.classList.toggle("on", !inSort);
   codeBtn.setAttribute("aria-selected", !inSort ? "true" : "false");
-  sortPane.style.display = inSort ? "block" : "none";
-  codePane.style.display = inSort ? "none" : "block";
+  sortPane.style.display = inSort ? "" : "none";
+  codePane.style.display = inSort ? "none" : "";
+  var ansBody = document.getElementById("pdAnswerBody");
+  if(ansBody) ansBody.scrollTop = 0;
   updateNavActionStatus();
 }
 document.getElementById("pdStepSort").onclick = function(){ switchPdStep("sort"); };
@@ -6648,6 +6720,71 @@ document.getElementById("pdNote").addEventListener("input", function(e){
   S.notes[_curProb] = e.target.value;
   save();
 });
+
+function syncPdSplitHeight(){
+  var open = document.body.classList.contains("prob-detail-open");
+  if(!open || window.innerWidth <= 900){
+    document.documentElement.style.removeProperty("--pd-vp-h");
+    return;
+  }
+  var z = parseFloat(getComputedStyle(document.documentElement).zoom) || 1;
+  if(!isFinite(z) || z <= 0) z = 1;
+  var cssVpH = Math.floor(window.innerHeight / z);
+  if(cssVpH > 200){
+    document.documentElement.style.setProperty("--pd-vp-h", cssVpH + "px");
+  }
+}
+function syncProbSolvingLayout(){
+  var probPane = document.getElementById("p-prob");
+  var detail = document.getElementById("probDetail");
+  var solving = !!(detail && detail.style.display !== "none");
+  if(probPane) probPane.classList.toggle("is-solving", solving);
+  var activeSolving = !!(solving && probPane && probPane.classList.contains("on"));
+  document.documentElement.classList.toggle("prob-detail-open", activeSolving);
+  document.body.classList.toggle("prob-detail-open", activeSolving);
+  if(activeSolving){
+    syncPdSplitHeight();
+    requestAnimationFrame(syncPdSplitHeight);
+  }else{
+    document.documentElement.style.removeProperty("--pd-vp-h");
+  }
+}
+(function initPdResizer(){
+  var resizer = document.getElementById("pdResizer");
+  var grid = document.getElementById("pdSplitGrid");
+  if(!resizer || !grid) return;
+  var dragging = false;
+  resizer.addEventListener("pointerdown", function(e){
+    if(window.innerWidth <= 900) return;
+    dragging = true;
+    resizer.classList.add("dragging");
+    document.body.classList.add("pd-resizing");
+    if(resizer.setPointerCapture) resizer.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  });
+  resizer.addEventListener("pointermove", function(e){
+    if(!dragging) return;
+    var rect = grid.getBoundingClientRect();
+    if(!rect.width) return;
+    var pct = ((e.clientX - rect.left) / rect.width) * 100;
+    pct = Math.max(30, Math.min(62, pct));
+    grid.style.setProperty("--pd-left-pct", pct.toFixed(1) + "%");
+  });
+  function stopDrag(e){
+    if(!dragging) return;
+    dragging = false;
+    resizer.classList.remove("dragging");
+    document.body.classList.remove("pd-resizing");
+    if(e && resizer.releasePointerCapture){
+      try{ resizer.releasePointerCapture(e.pointerId); }catch(_){}
+    }
+  }
+  resizer.addEventListener("pointerup", stopDrag);
+  resizer.addEventListener("pointercancel", stopDrag);
+  resizer.addEventListener("dblclick", function(){
+    grid.style.removeProperty("--pd-left-pct");
+  });
+})();
 
 function openProb(id){
   var p = PROBS.find(function(x){return x[1]===id}); if(!p) return;
@@ -6716,13 +6853,22 @@ function openProb(id){
     : '<p class="pd-text" style="color:var(--ink3)">本题参考答案暂未收录。卡住时按导航里的优先级找题解：Dotcpp 真题区 → 蓝桥云课官方题库 → 洛谷筛 Python → 问 AI。</p>';
   document.getElementById("pbHome").style.display = "none";
   document.getElementById("probDetail").style.display = "";
+  syncProbSolvingLayout();
+  var pScroll = document.getElementById("pdProblemScroll");
+  if(pScroll) pScroll.scrollTop = 0;
+  var aBody = document.getElementById("pdAnswerBody");
+  if(aBody) aBody.scrollTop = 0;
   window.scrollTo({top:0, behavior:"instant"});
-  document.getElementById("pdCode").focus();
+  var codeEl = document.getElementById("pdCode");
+  if(codeEl){
+    try{ codeEl.focus({preventScroll:true}); }catch(_){ codeEl.focus(); }
+  }
 }
 function closeProb(){
   clearInterval(_timerInt);
   document.getElementById("probDetail").style.display = "none";
   document.getElementById("pbHome").style.display = "";
+  syncProbSolvingLayout();
   _curProb = null;
   renderProbs();
 }
@@ -6814,6 +6960,7 @@ document.getElementById("pdAnsBtn").onclick = function(){
   if(ans.classList.contains("on")){
     MEM.hintCount++;
     toast("先看题自己写 15 分钟再看答案，效果更好");
+    if(ans.scrollIntoView) ans.scrollIntoView({behavior:"smooth", block:"nearest"});
   }
 };
 
@@ -6864,6 +7011,7 @@ function renderDiagBox(norm){
         '<div class="pd-diff-box"><b>期望输出 (Expected)</b>'+esc(norm.want)+'</div>'+
       '</div></div>';
   }
+  if(box.scrollIntoView) box.scrollIntoView({behavior:"smooth", block:"nearest"});
 }
 
 /* 浏览器内 Python 运行（Pyodide 多镜像按需加载；十六发：加载/运行错误分离 + 失败可重试） */
