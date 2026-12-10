@@ -78,6 +78,7 @@
   *{box-sizing:border-box}
   /* 默认桌面端按 1.5 倍作为原始显示比例（窄屏移动端保持 1 倍防挤压） */
   html{zoom:var(--page-zoom)}
+  @media(max-width:1360px) and (min-width:901px){:root{--page-zoom:1.25}}
   @media(max-width:900px){:root{--page-zoom:1}html{zoom:1}}
   /* 无障碍：跳至主内容链接（仅键盘焦点可见） */
   .skip-link{
@@ -188,11 +189,21 @@
     transform:translateY(-1px);box-shadow:0 4px 12px rgba(47,111,208,.12);
   }
   .acct-pill{
-    display:flex;align-items:center;gap:8px;height:36px;padding:0 12px 0 5px;
+    position:relative;display:flex;align-items:center;gap:8px;height:36px;padding:0 12px 0 5px;
     border:1px solid var(--line);border-radius:999px;background:var(--surface);
     cursor:pointer;color:var(--ink-2);font-family:inherit;font-size:12.5px;font-weight:500;
     transition:all .2s cubic-bezier(.22,1,.36,1);
   }
+  .acct-sync-dot{
+    position:absolute;right:0;bottom:0;width:7px;height:7px;border-radius:50%;
+    border:1.5px solid var(--surface);pointer-events:none;z-index:3;
+    transition:background .2s ease, opacity .2s ease;
+  }
+  .acct-sync-dot[hidden]{display:none !important}
+  .acct-sync-dot.synced{background:#10b981;opacity:.75}
+  .acct-sync-dot.syncing{background:var(--accent);animation:syncDotPulse 1.1s ease-in-out infinite}
+  .acct-sync-dot.error{background:#ef4444;pointer-events:auto;cursor:pointer;box-shadow:0 0 0 2px rgba(239,68,68,.24)}
+  @keyframes syncDotPulse{0%,100%{opacity:.4;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
   .acct-pill:hover{
     border-color:var(--accent);color:var(--ink);
     box-shadow:0 4px 12px rgba(47,111,208,.12);transform:translateY(-1px);
@@ -595,6 +606,17 @@
   .tpl .wkno{font-size:11px;color:var(--ink3);flex:0 0 auto}
   .tpl-code-panel{margin:10px 0 4px;padding:12px 14px;background:var(--surface-2);border:1px solid var(--line);border-radius:10px;cursor:default}
   .tpl-code-panel pre{margin:0 0 10px;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;font-size:12px;line-height:1.65;color:var(--ink);max-height:320px;overflow:auto}
+  .tpl.is-cur-wk{border-color:rgba(37,99,235,.42);box-shadow:0 0 0 1px rgba(37,99,235,.14), var(--shadow)}
+  .tpl-head-acts{display:flex;align-items:center;gap:6px;flex:0 0 auto;flex-wrap:wrap}
+  .tpl-dict-inp{width:100%;min-height:140px;padding:10px 12px;border-radius:8px;border:1px solid var(--line-strong);
+    background:var(--card);color:var(--ink);font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;
+    font-size:12px;line-height:1.6;resize:vertical;margin-bottom:8px;tab-size:4}
+  .tpl-dict-inp:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+  .tpl-dict-res{margin-top:8px;padding:9px 11px;border-radius:8px;background:var(--card);border:1px solid var(--line);font-size:12px}
+  .tpl-dict-diff{margin-top:6px;max-height:180px;overflow:auto;font-family:ui-monospace,Consolas,monospace;font-size:11.5px;line-height:1.55}
+  .tpl-diff-ln{padding:1px 6px;border-radius:4px;white-space:pre-wrap;word-break:break-all}
+  .tpl-diff-ln.ok{color:var(--ok);background:var(--ok-soft)}
+  .tpl-diff-ln.miss{color:var(--danger);background:var(--red-l)}
 
   /* goals */
   .goal{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:10px 0;box-shadow:var(--shadow);transition:border-color var(--dur-fast) ease}
@@ -1017,6 +1039,11 @@
   #p-prob .pq-view-grp{display:inline-flex;background:var(--pq-strip);border:1px solid var(--pq-line2);border-radius:9px;padding:2px}
   #p-prob .pq-view-btn{border:0;background:transparent;color:var(--pq-sub);font-size:12px;padding:4px 10px;border-radius:7px;cursor:pointer;font-family:inherit}
   #p-prob .pq-view-btn.on{background:var(--pq-card);color:var(--pq-accent);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+  #p-prob .pq-week-chip{height:32px;padding:0 11px;border-radius:999px;border:1px solid var(--pq-line2);
+    background:var(--pq-card);color:var(--pq-sub);font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;
+    display:inline-flex;align-items:center;gap:5px;white-space:nowrap;transition:all .15s ease}
+  #p-prob .pq-week-chip:hover{border-color:var(--pq-accent);color:var(--pq-accent);background:var(--pq-accent-bg)}
+  #p-prob .pq-week-chip.on{background:var(--pq-accent);color:#fff;border-color:var(--pq-accent)}
   #p-prob .pq-count{margin-left:auto;font-size:12px;color:var(--pq-faint);font-variant-numeric:tabular-nums}
 
   #p-prob .pq-list{background:var(--pq-card);border:1px solid var(--pq-line);border-radius:var(--pq-r);
@@ -1024,6 +1051,7 @@
   #p-prob .pb-wk{display:flex;align-items:center;flex-wrap:wrap;gap:4px 9px;margin:0;padding:11px 22px;
     background:var(--pq-strip);border-top:1px solid var(--pq-line);border-bottom:1px solid var(--pq-line);
     font-size:12.5px;font-weight:600;color:var(--pq-ink)}
+  #p-prob .pb-wk.now{background:var(--pq-accent-bg);border-left:3px solid var(--pq-accent);padding-left:19px}
   #p-prob .pb-wk:first-child{border-top:0}
   #p-prob .pb-wk b{font-family:Consolas,Menlo,monospace;font-size:11px;color:var(--pq-accent);font-weight:600;
     background:var(--pq-accent-bg);padding:3px 7px;border-radius:5px}
@@ -1146,6 +1174,13 @@
   #p-prob .pd-case-tab.on{background:var(--pq-accent-bg);border-color:var(--pq-accent);color:var(--pq-accent);font-weight:600}
   #p-prob .pd-diag{margin-top:8px;border-radius:10px;padding:11px 14px;font-size:12.5px;border:1px solid var(--pq-line2);background:var(--pq-card)}
   #p-prob .pd-diag.ok{background:var(--pq-easy-bg);border-color:var(--pq-easy);color:var(--pq-easy)}
+  #p-prob .pd-ac-pills{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:8px}
+  #p-prob .pd-ac-pill{padding:3px 10px;border-radius:999px;border:1px solid rgba(15,157,124,.32);background:var(--pq-card);
+    color:var(--pq-sub);font-size:11.5px;font-weight:500;cursor:pointer;font-family:inherit;transition:all .14s ease}
+  #p-prob .pd-ac-pill:hover{border-color:var(--pq-easy);color:var(--pq-ink)}
+  #p-prob .pd-ac-pill.on-ac{background:var(--pq-easy);border-color:var(--pq-easy);color:#fff;font-weight:600}
+  #p-prob .pd-ac-pill.on-hint{background:var(--pq-mid);border-color:var(--pq-mid);color:#fff;font-weight:600}
+  #p-prob .pd-ac-pill.on-redo{background:var(--pq-hard);border-color:var(--pq-hard);color:#fff;font-weight:600}
   #p-prob .pd-diag.err{background:var(--pq-hard-bg);border-color:var(--pq-hard);color:var(--pq-hard)}
   #p-prob .pd-diag.diff{background:var(--pq-mid-bg);border-color:var(--pq-mid);color:var(--pq-ink)}
   #p-prob .pd-diff-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;font-family:Consolas,Menlo,monospace;font-size:12px}
@@ -1457,6 +1492,7 @@
       <input type="file" id="fileImp" accept=".json" style="display:none">
       <button class="acct-pill" id="btnAuth" aria-haspopup="menu" aria-expanded="false" aria-controls="acctMenu" title="登录 / 账号管理">
         <span class="acct-avatar" id="acctAvatar" aria-hidden="true">登</span>
+        <span class="acct-sync-dot" id="acctSyncDot" hidden></span>
         <span class="acct-name" id="acctName">登录 / 注册</span>
         <span class="acct-caret" aria-hidden="true">▾</span>
       </button>
@@ -1513,9 +1549,6 @@
         <span>时间轴</span>
       </button>
     </div>
-    <div class="tabs-quick" aria-label="快捷入口">
-      <button type="button" class="nav-q-pill pri" id="navQuickRandom" title="随机抽取一道未完成真题立即开练"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2.2 5h2.2c1.4 0 2.1.8 3 2.1l1.2 1.8c.9 1.3 1.6 2.1 3 2.1h2.2M11.6 3.2 13.8 5l-2.2 1.8M2.2 11h2.2c1.4 0 2.1-.8 3-2.1M11.6 9.2 13.8 11l-2.2 1.8M9.3 6.2c.6-.7 1.3-1.2 2.3-1.2h2.2" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>随机刷题</button>
-    </div>
   </div>
 </div>
 </div></div>
@@ -1571,27 +1604,13 @@
     <div id="memBody"></div>
   </section>
 
-  <div class="grid2d">
-    <section class="card stages" aria-labelledby="stageTitle">
-      <div class="card-h" style="display:flex;align-items:center;gap:10px;padding:14px 20px 0">
-        <h3 id="stageTitle" style="font-size:15px;font-weight:600;margin:0">阶段进度</h3>
-        <span class="meta" id="stageTotal" style="margin-left:auto;font-size:12px;color:var(--ink-3)">总进度 0%</span>
-      </div>
-      <div id="stageList"></div>
-    </section>
-
-    <section class="card focus" aria-labelledby="focusTitle">
-      <div class="card-h" style="display:flex;align-items:center;gap:10px;padding:14px 20px 0">
-        <h3 id="focusTitle" style="font-size:15px;font-weight:600;margin:0">本周聚焦</h3>
-        <span class="meta" id="focusWeek" style="margin-left:auto;font-size:12px;color:var(--ink-3)">W0</span>
-      </div>
-      <ul id="focusList"></ul>
-      <div class="redline">
-        <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="5.6" stroke="currentColor" stroke-width="1.3"/><path d="M8 4.8V8l2 1.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
-        每日最低 60 分钟
-      </div>
-    </section>
-  </div>
+  <section class="card stages" aria-labelledby="stageTitle" style="margin-bottom:16px">
+    <div class="card-h" style="display:flex;align-items:center;gap:10px;padding:14px 20px 0">
+      <h3 id="stageTitle" style="font-size:15px;font-weight:600;margin:0">阶段进度</h3>
+      <span class="meta" id="stageTotal" style="margin-left:auto;font-size:12px;color:var(--ink-3)">总进度 0%</span>
+    </div>
+    <div id="stageList"></div>
+  </section>
 
   <button class="callout" id="examCallout" type="button" aria-expanded="false" aria-controls="calloutDetail" hidden>
     <svg class="ic" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.3"/><path d="M8 7.2v3.4M8 5.3v.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
@@ -1688,6 +1707,7 @@
       <button type="button" class="pq-view-btn on" id="pbViewGroup" data-view="group">按周分组</button>
       <button type="button" class="pq-view-btn" id="pbViewPage" data-view="page">紧凑分页</button>
     </div>
+    <button type="button" class="pq-week-chip" id="pbOnlyCurWeek" title="一键筛选当前周次题目">只看本周</button>
     <label><input type="checkbox" id="pbFltTodo">只看未完成</label>
     <label><input type="checkbox" id="pbFltStar">只看★收藏</label>
     <label title="刷题防剧透：关闭后隐藏列表中的算法考点标签"><input type="checkbox" id="pbShowTag" checked>显示算法标签</label>
@@ -1851,6 +1871,17 @@
 
 <!-- ============ 周计划 ============ -->
 <section class="tabpane" id="p-week" role="tabpanel" aria-labelledby="tab-week" tabindex="0">
+  <section class="card focus" aria-labelledby="focusTitle" style="margin-bottom:14px">
+    <div class="card-h" style="display:flex;align-items:center;gap:10px;padding:14px 20px 0">
+      <h3 id="focusTitle" style="font-size:15px;font-weight:600;margin:0">本周聚焦</h3>
+      <span class="meta" id="focusWeek" style="margin-left:auto;font-size:12px;color:var(--ink-3)">W0</span>
+    </div>
+    <ul id="focusList"></ul>
+    <div class="redline">
+      <svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="5.6" stroke="currentColor" stroke-width="1.3"/><path d="M8 4.8V8l2 1.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+      每日最低 60 分钟
+    </div>
+  </section>
   <div class="auto-check-bar">
     <div class="ac-left">
       <span class="auto-check-pill"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8.8 2 3.6 9h4l-.8 5 5.6-7h-4L8.8 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>自动勾选</span>
@@ -2479,6 +2510,15 @@ function activateTab(b, focus){
   document.querySelectorAll(".tabpane").forEach(function(p){p.classList.toggle("on", p.id==="p-"+b.dataset.t)});
   if(typeof syncProbSolvingLayout === "function") syncProbSolvingLayout();
   updateTabSlider(b);
+  window.scrollTo({ top: 0, behavior: "instant" });
+  if(b && b.dataset && b.dataset.t === "week"){
+    requestAnimationFrame(function(){
+      var curWkEl = document.querySelector("#weekList .wk.now");
+      if(curWkEl && curWkEl.scrollIntoView){
+        curWkEl.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    });
+  }
   if(focus) b.focus();
 }
 document.getElementById("tabs").addEventListener("mouseover", function(e){ var b = e.target.closest(".tab"); if(b) updateTabSlider(b); });
@@ -2654,16 +2694,20 @@ function syncAutoChecks(){
     S.weeks[w] = wProbs.length > 0 && wDone >= wProbs.length;
   }
 
-  // 3. 模板库自动勾选：当模板入库周已完成，或在编辑器中插入演练过该模板时自动勾选
+  // 3. 模板库自动勾选：明确盲写演练通过，或模板入库周已完成（若用户手动重置则保持未完成）
   TEMPLATES.forEach(function(t, idx){
     var m = /W(\d+)/.exec(t[1] || "");
     var wkNum = m ? parseInt(m[1], 10) : 0;
     var wkProbs = PROBS.filter(function(p){ return p[0] === wkNum; });
     var wkDone = wkProbs.filter(function(p){ return !!S.probs[p[1]]; }).length;
     var wkProbAllDone = wkProbs.length > 0 && wkDone >= wkProbs.length;
-    if(S.usedTpls[idx] || wkProbAllDone){
+    if(S.usedTpls[idx] === true){
       S.tpls[idx] = true;
-    }else if(S.autoMode === "strict" && !S.usedTpls[idx] && !wkProbAllDone){
+    }else if(S.usedTpls[idx] === false){
+      S.tpls[idx] = false;
+    }else if(wkProbAllDone){
+      S.tpls[idx] = true;
+    }else if(S.autoMode === "strict"){
       S.tpls[idx] = false;
     }
   });
@@ -2682,13 +2726,13 @@ function buildTodayTasks(cw){
   if(cw >= 0 && cw <= 25){
     var wtitle = WEEKS[cw][2].split("★")[0].replace(/\s+$/, "");
     if(wtitle.length > 22) wtitle = wtitle.slice(0, 22) + "…";
-    list.push({ type:"week", wk:cw, t:"W"+cw+" 周计划："+wtitle, m:"30 分钟" });
+    list.push({ type:"week", wk:cw, t:"W"+cw+" 周计划："+wtitle, m:"20 分钟" });
     var wp = PROBS.filter(function(p){ return p[0] === cw; });
     if(!wp.length) wp = PROBS.slice();
     if(wp.length) list.push({ type:"prob", id:wp[0][1], t:"刷题："+wp[0][2], m:"20 分钟" });
-    var ti = TEMPLATES.findIndex(function(t){ return t[1].indexOf("W"+cw) === 0; });
+    var ti = TEMPLATES.findIndex(function(t){ return tplMatchesWeek(t[1], cw); });
     if(ti < 0) ti = 0;
-    if(ti >= 0) list.push({ type:"tpl", idx:ti, t:"默写模板："+TEMPLATES[ti][0], m:"25 分钟" });
+    if(ti >= 0) list.push({ type:"tpl", idx:ti, t:"默写模板："+TEMPLATES[ti][0], m:"20 分钟" });
   }
   var fallback = ["整理错题本：写清卡在哪一步","回看今日课程笔记","做一道往届填空真题"];
   var fi = 0;
@@ -2698,11 +2742,22 @@ function buildTodayTasks(cw){
   }
   return list.slice(0, 3);
 }
+/* 模板入库周次匹配（支持单周 W8 与跨周 W9–W10） */
+function tplMatchesWeek(wkLabel, cw){
+  if(cw < 0) return false;
+  var s = String(wkLabel || "");
+  var m = /W(\d+)\s*[–\-−]\s*W?(\d+)/.exec(s);
+  if(m) return cw >= parseInt(m[1], 10) && cw <= parseInt(m[2], 10);
+  var m1 = /W(\d+)/.exec(s);
+  return !!(m1 && parseInt(m1[1], 10) === cw);
+}
 /* 今日任务按日期冻结：勾掉一项后不会换成下一题，进度环才稳定 */
 function todayTasks(cw){
   var key = today();
   var stale = !S.today || S.today.date !== key || !Array.isArray(S.today.items) || !S.today.items.length;
-  if(!stale && S.today.items.some(function(it){ return it.type === "week" && it.wk === undefined; })) stale = true;
+  if(!stale && S.today.items.some(function(it){
+    return (it.type === "week" && it.wk === undefined) || it.m === "30 分钟" || it.m === "25 分钟";
+  })) stale = true;
   if(stale){
     S.today = { date:key, items:buildTodayTasks(cw) };
     save();
@@ -2710,15 +2765,18 @@ function todayTasks(cw){
   var doneIds = doneProblemIds();
   return S.today.items.map(function(it){
     var done = false;
+    var prog = "";
     if(it.type === "week"){
-      /* 十七发：周计划任务 = 本周题单有真实做题进展，不再要求整周 100% 通关，
-         也彻底断开「打卡 / 日期 → 周计划」的假完成链路 */
+      /* Phase 2 (P15)：展示真实部分进度（本周 k/N 题），需完成整周或至少 2 题才勾选，避免刷 1 题同时勾两项 */
       var wp = PROBS.filter(function(p){ return p[0] === it.wk; });
-      done = wp.some(function(p){ return !!doneIds[p[1]]; });
+      var wDoneCnt = wp.filter(function(p){ return !!doneIds[p[1]]; }).length;
+      var targetCnt = Math.min(2, wp.length);
+      done = !!S.weeks[it.wk] || (targetCnt > 0 && wDoneCnt >= targetCnt);
+      if(wp.length) prog = "本周 " + wDoneCnt + "/" + wp.length + " 题";
     }
     else if(it.type === "prob") done = !!doneIds[it.id];
     else if(it.type === "tpl") done = !!S.tpls[it.idx];
-    return Object.assign({}, it, { done:done });
+    return Object.assign({}, it, { done:done, prog:prog });
   });
 }
 function renderDash(){
@@ -2760,7 +2818,9 @@ function renderDash(){
   var tasks = todayTasks(cw);
   var doneN = tasks.filter(function(t){ return t.done; }).length;
   document.getElementById("taskList").innerHTML = tasks.map(function(t, i){
-    var stTxt = t.done ? ('✓ 已自动勾选 · ' + t.m) : ('去完成 › · ' + t.m);
+    var stTxt = t.done
+      ? ('✓ 已自动勾选 · ' + t.m)
+      : ((t.prog ? (t.prog + ' · ') : '去完成 › · ') + t.m);
     return '<li class="task'+(t.done?' done':'')+'" data-task-idx="'+i+'" title="点击前往完成该任务，达标后系统自动勾选"><label>'+
       '<input type="checkbox" data-task="'+i+'" data-auto="1" tabindex="-1"'+(t.done?' checked':'')+' disabled>'+
       '<span class="box" aria-hidden="true"><svg width="11" height="11" viewBox="0 0 12 12" fill="none"><path d="m2.4 6.2 2.3 2.3L9.6 3.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'+
@@ -2775,7 +2835,7 @@ function renderDash(){
     ? (checkedIn ? "今日已打卡，保持节奏" : "今天已完成，记得打卡")
     : "再完成 " + (tasks.length - doneN) + " 个任务即可打卡";
   var subEl = document.getElementById("todaySub");
-  if(subEl) subEl.textContent = "今日红线 60 分钟 · " + tasks.length + " 个任务，预计 75 分钟";
+  if(subEl) subEl.textContent = "今日红线 60 分钟 · " + tasks.length + " 个任务，预计 60 分钟";
   var cbState = document.getElementById("btnCheckin");
   if(cbState){
     cbState.textContent = checkedIn ? "✓ 今日已打卡" : "今日打卡";
@@ -2853,7 +2913,7 @@ document.getElementById("taskList").addEventListener("click", function(e){
   }else if(t.type === "tpl"){
     var bTpl = document.querySelector('#tabs button[data-t="tpl"]');
     if(bTpl) activateTab(bTpl, false);
-    toast("展开模板并点击「我已默写演练」即可完成今日模板任务");
+    toast("点击「开始默写」完成盲写并对照检验即可完成今日模板任务");
   }else{
     var bWk = document.querySelector('#tabs button[data-t="week"]');
     if(bWk) activateTab(bWk, false);
@@ -3304,7 +3364,9 @@ function renderProbs(){
       var wi = WEEKS[w];
       var items = PROBS.filter(function(x){ return x[0] === w; });
       var dcnt = items.filter(function(x){ return getProbStat(x[1]).done; }).length;
-      html += '<div class="pb-wk"><b>W'+w+'</b>'+
+      var isNowW = (w === cw);
+      html += '<div class="pb-wk'+(isNowW?' now':'')+'"'+(isNowW?' id="pbWkNow"':'')+'><b>W'+w+'</b>'+
+        (isNowW?'<span class="wk-auto-badge now">本周</span>':'')+
         '<span>'+wi[2].split('★')[0]+'</span><span class="dt">'+wi[1]+'</span>'+
         '<span class="cnt">已完成 '+dcnt+'/'+items.length+'</span></div>';
     }
@@ -3347,6 +3409,27 @@ function renderProbs(){
   var cnt = "显示 " + shown + " / " + total + " 题";
   if(cw >= 0 && cw <= 25 && wkItems.length) cnt += " · 本周 W" + cw + " " + wkDone + "/" + wkItems.length;
   document.getElementById("pqCount").textContent = cnt;
+  var curWChip = document.getElementById("pbOnlyCurWeek");
+  if(curWChip){
+    var targetW = cw >= 0 && cw <= 25 ? cw : 0;
+    var fltWEl = document.getElementById("pbFltW");
+    var isOnlyCur = !!(fltWEl && fltWEl.value === String(targetW));
+    curWChip.textContent = "只看本周 W" + targetW;
+    curWChip.classList.toggle("on", isOnlyCur);
+    curWChip.setAttribute("aria-pressed", isOnlyCur ? "true" : "false");
+  }
+}
+var _pbCurWeekChip = document.getElementById("pbOnlyCurWeek");
+if(_pbCurWeekChip){
+  _pbCurWeekChip.addEventListener("click", function(){
+    var cw = currentWeek();
+    var targetW = String(cw >= 0 && cw <= 25 ? cw : 0);
+    var sel = document.getElementById("pbFltW");
+    if(!sel) return;
+    sel.value = (sel.value === targetW) ? "" : targetW;
+    _pqPage = 1;
+    renderProbs();
+  });
 }
 
 document.getElementById("probList").addEventListener("click", function(e){
@@ -6684,6 +6767,13 @@ function fmtTimer(s){
   var m = Math.floor(s / 60), r = s % 60;
   return "⏱ " + String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
 }
+function stopPdTimer(){
+  _timerRunning = false;
+  clearInterval(_timerInt);
+  _timerInt = null;
+  var btn = document.getElementById("pdTimerToggle");
+  if(btn) btn.textContent = "继续";
+}
 function startPdTimer(reset){
   if(reset) _timerSec = 0;
   _timerRunning = true;
@@ -6699,8 +6789,11 @@ function startPdTimer(reset){
   }, 1000);
 }
 document.getElementById("pdTimerToggle").onclick = function(){
-  _timerRunning = !_timerRunning;
-  this.textContent = _timerRunning ? "暂停" : "继续";
+  if(_timerRunning){
+    stopPdTimer();
+  }else{
+    startPdTimer(false);
+  }
 };
 document.getElementById("pdTimerReset").onclick = function(){
   startPdTimer(true);
@@ -6915,11 +7008,25 @@ document.getElementById("pdMastBtns").addEventListener("click", function(e){
   save(); renderPdStarAndMastery(_curProb); renderProbs(); renderTl();
   toast(S.mastery[_curProb] ? ("已标记为：" + S.mastery[_curProb]) : "已清除掌握度标记");
 });
+var _pdNoteToastTimer = null;
+var _pdNoteDirty = false;
 document.getElementById("pdNote").addEventListener("input", function(e){
   if(!_curProb) return;
   ensureProbExtState();
   S.notes[_curProb] = e.target.value;
   save();
+  _pdNoteDirty = true;
+  clearTimeout(_pdNoteToastTimer);
+  _pdNoteToastTimer = setTimeout(function(){
+    if(_pdNoteDirty){ _pdNoteDirty = false; toast("已保存"); }
+  }, 650);
+});
+document.getElementById("pdNote").addEventListener("blur", function(){
+  if(_pdNoteDirty){
+    clearTimeout(_pdNoteToastTimer);
+    _pdNoteDirty = false;
+    toast("已保存");
+  }
 });
 
 var _chromeAnimTimer = null;
@@ -7045,8 +7152,12 @@ function syncProbSolvingLayout(){
   });
 })();
 
+var _probListScrollY = 0;
 function openProb(id){
   var p = PROBS.find(function(x){return x[1]===id}); if(!p) return;
+  if(!_curProb){
+    _probListScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+  }
   _curProb = id;
   _probOpenedAt = Date.now();
   startPdTimer(true);
@@ -7124,12 +7235,17 @@ function openProb(id){
   }
 }
 function closeProb(){
-  clearInterval(_timerInt);
+  stopPdTimer();
   document.getElementById("probDetail").style.display = "none";
   document.getElementById("pbHome").style.display = "";
   syncProbSolvingLayout();
   _curProb = null;
   renderProbs();
+  var restoreY = _probListScrollY || 0;
+  window.scrollTo({ top: restoreY, behavior: "instant" });
+  requestAnimationFrame(function(){
+    window.scrollTo({ top: restoreY, behavior: "instant" });
+  });
 }
 document.getElementById("pdBack").onclick = closeProb;
 function navProb(d){
@@ -7483,12 +7599,42 @@ function normalizePyResult(rawOut, errText, tbText, wantOut, elapsedMs, errLine)
 function renderDiagBox(norm){
   var box = document.getElementById("pdDiagBox"); if(!box) return;
   if(norm.code === 20000){
+    var curM = (_curProb && S.mastery && S.mastery[_curProb]) || "独立AC";
+    var pillsHtml = !norm.isCustom
+      ? '<div class="pd-ac-pills" id="pdDiagMastPills" role="group" aria-label="快捷标记掌握度">'+
+          ["独立AC","看题解懂","需重做"].map(function(m){
+            var onCls = curM === m ? (m === "独立AC" ? " on-ac" : (m === "看题解懂" ? " on-hint" : " on-redo")) : "";
+            return '<button type="button" class="pd-ac-pill'+onCls+'" data-ac-m="'+m+'">'+m+'</button>';
+          }).join("")+
+        '</div>'
+      : '';
     box.innerHTML = '<div class="pd-diag ok"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">'+
       '<b>'+esc(norm.title)+'</b>'+
-      (!norm.isCustom ? '<button type="button" class="btn sm" id="pdDiagShareBtn">生成通关打卡卡</button>' : '')+
-      '</div></div>';
+      (!norm.isCustom ? '<button type="button" class="btn sm" id="pdDiagShareBtn">生成通关打卡</button>' : '')+
+      '</div>'+pillsHtml+'</div>';
     var sb = document.getElementById("pdDiagShareBtn");
     if(sb) sb.onclick = function(){ openSharePopup(_curProb); };
+    var mp = document.getElementById("pdDiagMastPills");
+    if(mp){
+      mp.addEventListener("click", function(e){
+        var b = e.target.closest("button[data-ac-m]");
+        if(!b || !_curProb) return;
+        ensureProbExtState();
+        var m = b.dataset.acM;
+        S.mastery[_curProb] = m;
+        if(m === "需重做") S.stars[_curProb] = true;
+        if(m === "独立AC") noteProblemDone(_curProb, "标记为独立AC");
+        save();
+        renderPdStarAndMastery(_curProb);
+        renderProbs();
+        renderRecs();
+        mp.querySelectorAll("button[data-ac-m]").forEach(function(btn){
+          var bm = btn.dataset.acM;
+          btn.className = "pd-ac-pill" + (bm === m ? (bm === "独立AC" ? " on-ac" : (bm === "看题解懂" ? " on-hint" : " on-redo")) : "");
+        });
+        toast("已标记为：" + m);
+      });
+    }
   }else if(norm.errorType === "cheat"){
     box.innerHTML = '<div class="pd-diag err"><b>'+esc(norm.title)+'</b>'+
       (norm.hint ? '<div style="margin-top:4px;font-size:12px;opacity:.9">'+esc(norm.hint)+'</div>' : '')+'</div>';
@@ -7683,6 +7829,14 @@ document.getElementById("pdRun").onclick = async function(){
       }
     }
 
+    if(_curProb && verdictOk){
+      stopPdTimer();
+      ensureProbExtState();
+      if(!S.mastery[_curProb]) S.mastery[_curProb] = MEM.hintCount > 0 ? "看题解懂" : "独立AC";
+      noteProblemDone(_curProb, "全部测试点通过");
+      save(); renderPdStarAndMastery(_curProb);
+    }
+
     renderDiagBox(norm);
     var tag = document.createElement("div");
     tag.style.marginTop = "6px";
@@ -7692,12 +7846,7 @@ document.getElementById("pdRun").onclick = async function(){
     out.appendChild(tag);
 
     if(_curProb){
-      if(verdictOk){
-        if(!S.mastery[_curProb]) S.mastery[_curProb] = MEM.hintCount > 0 ? "看题解懂" : "独立AC";
-        noteProblemDone(_curProb, "全部测试点通过");
-        save(); renderPdStarAndMastery(_curProb);
-      }
-      var dur = _probOpenedAt ? Math.round((Date.now() - _probOpenedAt) / 1000) : null;
+      var dur = _timerSec > 0 ? _timerSec : (_probOpenedAt ? Math.max(1, Math.round((Date.now() - _probOpenedAt) / 1000)) : null);
       recordPractice(_curProb, verdictOk ? "passed" : "failed", verdictAcc, dur, code).then(function(saved){
         if(saved) toast(verdictOk ? "已记录本次通过（正确率 100%）" : "已记录本次尝试（正确率 " + verdictAcc + "%）");
       }).catch(function(){});
@@ -7748,7 +7897,7 @@ function openSharePopup(probId){
   var id = probId || _curProb || "P1001";
   /* 十六发：只是打开看一眼不能算「攻克」 */
   if(!doneProblemIds()[id]){
-    toast("完成本题（运行通过样例，或标记独立AC）后才能生成通关打卡卡");
+    toast("完成本题（运行通过样例，或标记独立AC）后才能生成通关打卡");
     return;
   }
   var p = PROBS.find(function(x){ return x[1] === id; }) || [0, id, "蓝桥杯训练题", "入门"];
@@ -8023,41 +8172,131 @@ document.getElementById("weekList").addEventListener("click", function(e){
   }
 });
 
-/* ================= 模板库（展开代码 / 复制 / 跳题单 / 明确演练） ================= */
+/* ================= 模板库（查看代码 / 盲写默写对照 / 重置 / 当前周置顶） ================= */
 var _tplOpen = -1;
+var _tplDictIdx = -1;
+var _tplDictDraft = {};
+var _tplDictResult = {};
+function evalTplDictation(userCode, refCode){
+  var refLines = String(refCode || "").replace(/\r\n/g, "\n").split("\n")
+    .map(function(l){ return l.replace(/\s+$/, ""); })
+    .filter(function(l){ return l.trim().length > 0; });
+  var userLines = String(userCode || "").replace(/\r\n/g, "\n").split("\n")
+    .map(function(l){ return l.replace(/\s+$/, ""); })
+    .filter(function(l){ return l.trim().length > 0; });
+  var normLine = function(s){ return s.trim().replace(/\s+/g, " "); };
+  var userSet = {};
+  userLines.forEach(function(l){ userSet[normLine(l)] = (userSet[normLine(l)] || 0) + 1; });
+  var matched = 0;
+  var diff = refLines.map(function(rl, idx){
+    var key = normLine(rl);
+    var ok = !!(userLines[idx] && normLine(userLines[idx]) === key);
+    if(!ok && userSet[key] > 0){ ok = true; }
+    if(ok){
+      matched++;
+      if(userSet[key] > 0) userSet[key]--;
+    }
+    return { ok: ok, text: rl };
+  });
+  var pct = refLines.length ? Math.round(matched / refLines.length * 100) : 0;
+  return { pct: pct, matched: matched, total: refLines.length, diff: diff };
+}
 function renderTpls(){
   syncAutoChecks();
-  document.getElementById("tplList").innerHTML = TEMPLATES.map(function(t,i){
+  var cw = currentWeek();
+  var order = TEMPLATES.map(function(t, i){ return { t:t, i:i, cur: tplMatchesWeek(t[1], cw) }; });
+  order.sort(function(a, b){
+    if(a.cur !== b.cur) return a.cur ? -1 : 1;
+    return a.i - b.i;
+  });
+  document.getElementById("tplList").innerHTML = order.map(function(item){
+    var t = item.t, i = item.i, isCur = item.cur;
     var done = !!S.tpls[i];
-    var open = _tplOpen === i;
+    var inDict = _tplDictIdx === i;
+    var open = (_tplOpen === i) && !inDict;
     var wk = (String(t[1]).match(/W(\d+)/) || [])[1] || "0";
     var code = TPL_CODE[i] || "# 该模板代码整理中";
+    var curPill = isCur ? '<span class="wk-auto-badge now">本周</span>' : '';
     var statusPill = done
       ? '<span class="wk-auto-badge ok">✓ 已演练</span>'
-      : '<span class="wk-auto-badge wait">入库 ' + t[1] + '</span>';
-    return '<div class="tpl' + (done?' done':'') + '" data-tpl-idx="' + i + '" style="margin-bottom:6px">'+
-      '<div data-act="toggle" style="display:flex;align-items:center;gap:8px;cursor:pointer;padding:4px 0">'+
-        '<input type="checkbox" data-t="'+i+'" data-auto="1" disabled'+(done?' checked':'')+' aria-label="模板状态：'+esc(t[0])+'">'+
-        '<span class="no">'+(i+1)+'</span><span class="nm" style="flex:1">'+esc(t[0])+'</span>'+
-        statusPill + '<span style="color:var(--ink3);font-size:12px">'+(open?'▾ 收起':'▸ 查看代码')+'</span>'+
-      '</div>'+
-      (open ? '<div class="tpl-code-panel">'+
+      : '<span class="wk-auto-badge wait">' + esc(t[1]) + '</span>';
+    var dictPanel = "";
+    if(inDict){
+      var res = _tplDictResult[i];
+      var resHtml = res ? (
+        '<div class="tpl-dict-res">'+
+          '<b>对照结果：匹配率 '+res.pct+'%（命中 '+res.matched+'/'+res.total+' 行）</b>'+
+          '<div class="tpl-dict-diff">'+
+            res.diff.map(function(d){
+              return '<div class="tpl-diff-ln '+(d.ok?'ok':'miss')+'">'+(d.ok?'✓ ':'✗ ')+esc(d.text)+'</div>';
+            }).join("")+
+          '</div>'+
+        '</div>'
+      ) : '';
+      dictPanel = '<div class="tpl-code-panel">'+
+        '<textarea class="tpl-dict-inp" data-dict-inp="'+i+'" placeholder="不看参考代码，在此盲写模板代码…" aria-label="盲写模板：'+esc(t[0])+'">'+esc(_tplDictDraft[i] || "")+'</textarea>'+
+        '<div style="display:flex;gap:8px;flex-wrap:wrap">'+
+          '<button type="button" class="btn sm" data-act="check">对照检验</button>'+
+          '<button type="button" class="btn ghost sm" data-act="cancel-dict">退出默写</button>'+
+        '</div>'+resHtml+'</div>';
+    }
+    var viewPanel = open ? (
+      '<div class="tpl-code-panel">'+
         '<pre>'+esc(code)+'</pre>'+
         '<div style="display:flex;gap:8px;flex-wrap:wrap">'+
           '<button type="button" class="btn ghost sm" data-act="copy">复制模板代码</button>'+
           '<button type="button" class="btn ghost sm" data-act="week">前往 W'+wk+' 题单</button>'+
-          '<button type="button" class="btn sm" data-act="done">✓ 我已默写演练</button>'+
-        '</div></div>' : '')+
+          '<button type="button" class="btn sm" data-act="dictate">开始默写</button>'+
+        '</div></div>'
+    ) : '';
+    return '<div class="tpl' + (done?' done':'') + (isCur?' is-cur-wk':'') + '" data-tpl-idx="' + i + '" style="margin-bottom:6px">'+
+      '<div style="display:flex;align-items:center;gap:8px;padding:4px 0;flex-wrap:wrap">'+
+        '<input type="checkbox" data-t="'+i+'" data-auto="1" disabled'+(done?' checked':'')+' aria-label="模板状态：'+esc(t[0])+'">'+
+        '<span class="no">'+(i+1)+'</span><span class="nm" style="flex:1;min-width:120px" data-act="toggle">'+esc(t[0])+'</span>'+
+        curPill + statusPill +
+        '<span class="tpl-head-acts">'+
+          '<button type="button" class="btn ghost sm" data-act="toggle">'+(open?'收起代码':'查看代码')+'</button>'+
+          '<button type="button" class="btn ghost sm" data-act="dictate">'+(inDict?'退出默写':'开始默写')+'</button>'+
+          (done ? '<button type="button" class="btn ghost sm" data-act="reset" title="重置演练状态">重置</button>' : '')+
+        '</span>'+
+      '</div>'+
+      viewPanel + dictPanel +
     '</div>';
   }).join("");
 }
+document.getElementById("tplList").addEventListener("input", function(e){
+  var inp = e.target.closest("textarea[data-dict-inp]");
+  if(!inp) return;
+  _tplDictDraft[Number(inp.dataset.dictInp)] = inp.value;
+});
 document.getElementById("tplList").addEventListener("click", function(e){
   var card = e.target.closest("[data-tpl-idx]"); if(!card) return;
   var i = Number(card.dataset.tplIdx);
   if(isNaN(i) || !TEMPLATES[i]) return;
   var btn = e.target.closest("[data-act]");
-  var act = btn ? btn.dataset.act : "toggle";
-  if(act === "toggle"){ _tplOpen = (_tplOpen === i ? -1 : i); renderTpls(); return; }
+  if(!btn) return;
+  var act = btn.dataset.act;
+  if(act === "toggle"){
+    _tplDictIdx = -1;
+    _tplOpen = (_tplOpen === i ? -1 : i);
+    renderTpls();
+    return;
+  }
+  if(act === "dictate"){
+    _tplOpen = -1;
+    _tplDictIdx = (_tplDictIdx === i ? -1 : i);
+    renderTpls();
+    if(_tplDictIdx === i){
+      var ta = document.querySelector('#tplList textarea[data-dict-inp="'+i+'"]');
+      if(ta) ta.focus();
+    }
+    return;
+  }
+  if(act === "cancel-dict"){
+    _tplDictIdx = -1;
+    renderTpls();
+    return;
+  }
   if(act === "copy"){ copyTextSafe(TPL_CODE[i] || ""); toast("✓ 已复制「"+TEMPLATES[i][0]+"」模板代码"); return; }
   if(act === "week"){
     var wk = (String(TEMPLATES[i][1]).match(/W(\d+)/) || [])[1] || "0";
@@ -8066,15 +8305,37 @@ document.getElementById("tplList").addEventListener("click", function(e){
     var bProb = document.querySelector('#tabs button[data-t="prob"]');
     if(bProb) activateTab(bProb, false);
     renderProbs();
-    toast("已切换到 W"+wk+" 题单，练完回来标记演练");
+    toast("已切换到 W"+wk+" 题单");
     return;
   }
-  if(act === "done"){
+  if(act === "check"){
+    var taEl = card.querySelector('textarea[data-dict-inp="'+i+'"]');
+    var val = taEl ? taEl.value : (_tplDictDraft[i] || "");
+    if(!String(val).trim()){
+      toast("请先输入默写代码再对照检验");
+      if(taEl) taEl.focus();
+      return;
+    }
+    _tplDictDraft[i] = val;
+    var res = evalTplDictation(val, TPL_CODE[i] || "");
+    _tplDictResult[i] = res;
     if(!S.usedTpls) S.usedTpls = {};
     S.usedTpls[i] = true;
-    syncAutoChecks(); addLog("默写演练模板：" + TEMPLATES[i][0]);
+    syncAutoChecks(); addLog("盲写演练模板：" + TEMPLATES[i][0] + "（匹配率 " + res.pct + "%）");
     save(); renderAll();
-    toast("✓ 已记录演练「" + TEMPLATES[i][0] + "」");
+    toast("✓ 已完成盲写检验（匹配率 " + res.pct + "%）");
+    return;
+  }
+  if(act === "reset"){
+    if(!S.usedTpls) S.usedTpls = {};
+    S.usedTpls[i] = false;
+    S.tpls[i] = false;
+    delete _tplDictResult[i];
+    delete _tplDictDraft[i];
+    if(_tplDictIdx === i) _tplDictIdx = -1;
+    syncAutoChecks(); save(); renderAll();
+    toast("已重置「" + TEMPLATES[i][0] + "」演练状态");
+    return;
   }
 });
 
@@ -8133,6 +8394,7 @@ function renderGoals(){
   }).join("");
 }
 var _goalTimer = null;
+var _goalToastTimer = null;
 document.getElementById("goalList").addEventListener("input", function(e){
   var id = e.target.dataset.g; if(!id) return;
   var v = e.target.value === "" ? null : Number(e.target.value);
@@ -8140,19 +8402,23 @@ document.getElementById("goalList").addEventListener("input", function(e){
   save();
   clearTimeout(_goalTimer);
   _goalTimer = setTimeout(function(){ refreshGoalCard(id); }, 80);
+  clearTimeout(_goalToastTimer);
+  _goalToastTimer = setTimeout(function(){ toast("已保存"); }, 600);
 });
 document.getElementById("goalList").addEventListener("change", function(e){
   var gc = e.target.dataset.gc;
   if(gc){
     if(!S.goalChecks) S.goalChecks = {};
     S.goalChecks[gc] = !!e.target.checked;
-    save(); refreshGoalCard(gc.split("_")[0]); return;
+    save(); refreshGoalCard(gc.split("_")[0]); toast("已保存"); return;
   }
   var id = e.target.dataset.g;
   if(id && S.goals[id] != null){
     var g = GOALS.find(function(x){ return x.id === id; });
     addLog(g.t + " 实测 " + S.goals[id] + "/" + g.max + "（" + goalCheck(g, S.goals[id]).state + "）");
     save(); renderTl();
+    clearTimeout(_goalToastTimer);
+    toast("已保存");
   }
 });
 
@@ -8976,15 +9242,51 @@ function mergeBoardSnapshot(c){
   }
   save(true);
 }
+function setSyncDot(state){
+  var dot = document.getElementById("acctSyncDot");
+  if(!dot) return;
+  if(!CLOUD_USER || state === "hidden"){
+    dot.hidden = true;
+    dot.className = "acct-sync-dot";
+    dot.title = "";
+    return;
+  }
+  dot.hidden = false;
+  if(state === "syncing"){
+    dot.className = "acct-sync-dot syncing";
+    dot.title = "云端同步中…";
+  }else if(state === "error"){
+    dot.className = "acct-sync-dot error";
+    dot.title = "同步失败，点击重试";
+  }else{
+    var d = new Date();
+    var hhmm = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
+    dot.className = "acct-sync-dot synced";
+    dot.title = "已同步 " + hhmm;
+  }
+}
+var _acctSyncDotEl = document.getElementById("acctSyncDot");
+if(_acctSyncDotEl){
+  _acctSyncDotEl.addEventListener("click", function(e){
+    if(!this.classList.contains("error")) return;
+    e.preventDefault(); e.stopPropagation();
+    fullCloudSync(true);
+  });
+}
 async function pushBoardSnapshot(){
   if(!cloud || !CLOUD_USER || !CLOUD_USER.id || !_hasServerJwt) return;
+  setSyncDot("syncing");
   try{
-    await cloud.database.from("board_snapshots").upsert({
+    var res = await cloud.database.from("board_snapshots").upsert({
       user_id: CLOUD_USER.id,
       payload: buildBoardSnapshotPayload(),
       updated_at: new Date().toISOString()
     }, { onConflict: "user_id" });
-  }catch(e){}
+    if(res && res.error) setSyncDot("error");
+    else setSyncDot("synced");
+  }catch(e){
+    setSyncDot("error");
+  }
 }
 function scheduleBoardSync(){
   if(!cloud || !CLOUD_USER || !_hasServerJwt) return;
@@ -8993,13 +9295,17 @@ function scheduleBoardSync(){
 }
 async function pullBoardSnapshot(){
   if(!cloud || !CLOUD_USER || !_hasServerJwt) return;
+  setSyncDot("syncing");
   try{
     var r = await cloud.database.from("board_snapshots").select("payload,updated_at").maybeSingle();
-    if(!r.error && r.data && r.data.payload){
+    if(r && r.error){ setSyncDot("error"); return; }
+    if(r && r.data && r.data.payload){
       mergeBoardSnapshot(r.data.payload);
     }
     await pushBoardSnapshot();
-  }catch(e){}
+  }catch(e){
+    setSyncDot("error");
+  }
 }
 async function fullCloudSync(showToast){
   if(!CLOUD_USER){ openAuth(); return; }
@@ -9053,6 +9359,7 @@ function renderAuthBar(){
   var avatar = document.getElementById("acctAvatar"), nameEl = document.getElementById("acctName"),
       mailEl = document.getElementById("acctMail");
   if(!CLOUD_USER){
+    setSyncDot("hidden");
     if(btnAuth){ btnAuth.classList.remove("logged-in"); btnAuth.title = "登录 / 注册"; btnAuth.setAttribute("aria-label", "登录 / 注册"); }
     avatar.className = "acct-avatar";
     avatar.innerHTML = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="5.5" r="2.6" stroke="currentColor" stroke-width="1.5"/><path d="M3.2 13.4c.8-2.3 2.6-3.4 4.8-3.4s4 1.1 4.8 3.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
@@ -9073,6 +9380,8 @@ function renderAuthBar(){
     btnAuth.title = shortName + (mail ? (" (" + mail + ")") : "");
     btnAuth.setAttribute("aria-label", "账号菜单：" + shortName);
   }
+  var _dotNow = document.getElementById("acctSyncDot");
+  if(_dotNow && _dotNow.hidden) setSyncDot("synced");
   avatar.className = "acct-avatar";
   if(avSrc){
     avatar.innerHTML = '<img class="acct-av-img" src="'+avSrc+'" alt="'+esc(shortName)+'">';
@@ -9876,22 +10185,13 @@ applyTheme(); renderAll();
 restoreCloudAuth();
 
 
-// 顶栏品牌与导航栏右侧快捷按钮交互
+// 顶栏品牌点击返回仪表盘
 var topBrandEl = document.getElementById("topBrand");
 if(topBrandEl){
   topBrandEl.onclick = function(){
     var dashTab = document.querySelector('#tabs button[data-t="dash"]');
     if(dashTab) activateTab(dashTab, false);
     window.scrollTo({top:0, behavior:"smooth"});
-  };
-}
-var navRandBtn = document.getElementById("navQuickRandom");
-if(navRandBtn){
-  navRandBtn.onclick = function(){
-    var probTab = document.querySelector('#tabs button[data-t="prob"]');
-    if(probTab) activateTab(probTab, false);
-    var rBtn = document.getElementById("pbRandom");
-    if(rBtn) rBtn.click();
   };
 }
 
