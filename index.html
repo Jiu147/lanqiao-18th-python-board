@@ -666,8 +666,16 @@
   .pd-editor{background:#1e1f24;border:1px solid #2c2d34;border-radius:10px;overflow:hidden;
     display:flex;flex-direction:column;flex:1 1 150px;min-height:132px}
   .pd-editor .barline{flex:0 0 auto;display:flex;align-items:center;padding:6px 10px;font-size:11.5px;color:#8b8d98;border-bottom:1px solid #2c2d34;font-family:Consolas,monospace}
-  .pd-editor textarea{width:100%;flex:1 1 auto;background:#1e1f24;color:#e6e6ea;border:none;resize:none;min-height:98px;height:100%;
-    font-family:Consolas,Menlo,"Courier New",monospace;font-size:13px;line-height:1.55;padding:10px 12px;tab-size:4}
+  .pd-code-wrap{position:relative;flex:1 1 auto;min-height:98px;display:flex;overflow:hidden;background:#1e1f24}
+  .pd-gutter{flex:0 0 auto;width:36px;padding:10px 6px 24px 0;text-align:right;background:#18191e;border-right:1px solid #2a2b34;
+    color:#5d6070;font-family:Consolas,Menlo,"Courier New",monospace;font-size:13px;line-height:20px;user-select:none;overflow:hidden;
+    font-variant-numeric:tabular-nums}
+  .pd-gutter .ln{display:block;height:20px;line-height:20px;padding-right:2px}
+  .pd-gutter .ln.err{color:#ff7b89;background:rgba(244,63,94,.22);font-weight:700;box-shadow:inset -2px 0 0 #f43f5e}
+  .pd-err-band{position:absolute;left:36px;right:0;height:20px;background:rgba(244,63,94,.14);border-left:2px solid #f43f5e;
+    pointer-events:none;display:none;z-index:1}
+  .pd-editor textarea{position:relative;z-index:2;width:100%;flex:1 1 auto;background:transparent;color:#e6e6ea;border:none;resize:none;min-height:98px;height:100%;
+    font-family:Consolas,Menlo,"Courier New",monospace;font-size:13px;line-height:20px;padding:10px 12px;tab-size:4;white-space:pre;overflow-wrap:normal;overflow:auto}
   .pd-editor textarea:focus{outline:none;box-shadow:none}
   .pd-runrow{flex:0 0 auto;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:7px}
   .pd-runrow .btn{border-radius:8px;padding:6px 8px;font-size:12.5px;white-space:nowrap}
@@ -974,7 +982,7 @@
   #p-prob .pq-donut-in{position:absolute;inset:8px;display:grid;place-items:center;z-index:1;
     font-size:11.5px;color:var(--pq-sub);font-weight:600}
 
-  #p-prob .pq-levels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:center;gap:10px}
+  #p-prob .pq-levels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;gap:10px}
   #p-prob .pq-lv{display:flex;align-items:center;gap:10px;min-width:0;padding:6px 8px;border-radius:10px;cursor:pointer;transition:background .12s}
   #p-prob .pq-lv:hover{background:var(--pq-strip)}
   #p-prob .pq-lv.active{background:var(--pq-accent-bg);outline:1px solid var(--pq-accent)}
@@ -1175,7 +1183,7 @@
 
   @media(max-width:900px){
     #p-prob .pq-sum{grid-template-columns:minmax(0,1fr)}
-    #p-prob .pq-levels{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
+    #p-prob .pq-levels{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
     #p-prob .sort-grid{grid-template-columns:1fr}
     #p-prob .pq-tbl-head,#p-prob .pq-row{grid-template-columns:22px 20px 58px minmax(0,1fr) 74px 76px}
     #p-prob .pq-row .pq-src,#p-prob .pq-tbl-head .th-src{display:none}
@@ -1183,6 +1191,7 @@
   @media(max-width:560px){
     #p-prob .pq-title{font-size:20px}
     #p-prob .pq-card{padding:16px 18px}
+    #p-prob .pq-levels{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
     #p-prob .pq-tbl-head{display:none}
     #p-prob .pq-row{grid-template-columns:20px 18px minmax(0,1fr) auto;gap:8px;min-height:52px;padding:6px 14px}
     #p-prob .pq-row .pid,#p-prob .pq-row .pq-src,#p-prob .pq-row .pq-rate{display:none}
@@ -1618,13 +1627,6 @@
         <div id="recCats"></div>
       </div>
     </div>
-
-    <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:4px 0 10px">
-      <select id="rcTime" style="width:130px" aria-label="按时间筛选"><option value="all">全部时间</option><option value="7">近 7 天</option><option value="30">近 30 天</option><option value="month">本月</option></select>
-      <select id="rcCat" style="width:150px" aria-label="按题目分类筛选"><option value="">全部分类</option></select>
-      <span id="rcCount" style="margin-left:auto;font-size:12.5px;color:var(--ink3)"></span>
-    </div>
-    <div id="cloudRecList"></div>
   </div>
 
   <section class="card kcpanel" id="kcPanel" style="display:none" aria-labelledby="kcTitle">
@@ -1640,10 +1642,11 @@
     <select id="fltMaster" style="width:120px" aria-label="按掌握度筛选"><option value="">全部掌握度</option><option>独立AC</option><option>看题解懂</option><option>需重做</option></select>
     <input id="fltKw" placeholder="搜题名 / 考点…" style="width:180px" aria-label="搜索题名或考点关键词">
   </div>
-  <div class="g3" style="margin-bottom:10px">
-    <div class="stat"><div class="v" id="r-total">0</div><div class="k">总题数</div></div>
-    <div class="stat"><div class="v" id="r-ac">0</div><div class="k">独立 AC</div></div>
-    <div class="stat"><div class="v" id="r-redo">0</div><div class="k">需重做</div></div>
+  <div class="g4" style="margin-bottom:10px">
+    <div class="stat"><div class="v" id="r-total">0</div><div class="k">总记录</div></div>
+    <div class="stat"><div class="v" id="r-ac">0</div><div class="k">已通过</div></div>
+    <div class="stat"><div class="v" id="r-redo">0</div><div class="k">未通过</div></div>
+    <div class="stat"><div class="v" id="r-firstpass">0<small>%</small></div><div class="k">一次通过率</div></div>
   </div>
   <div id="recList"></div>
 </section>
@@ -1673,7 +1676,7 @@
       <input type="search" id="pbSearch" placeholder="搜索题号 / 题名 / 算法…" aria-label="搜索题目">
     </div>
     <select id="pbFltW" aria-label="按周次筛选"><option value="">全部周次</option></select>
-    <select id="pbFltD" aria-label="按难度筛选"><option value="">全部难度</option><option>入门</option><option>普及−</option><option>普及/提高−</option><option>专题卡</option></select>
+    <select id="pbFltD" aria-label="按难度筛选"><option value="">全部难度</option><option>入门</option><option>普及−</option><option>普及/提高−</option></select>
     <select id="pbFltMem" aria-label="按状态与记忆筛选">
       <option value="">全部状态</option>
       <option value="due">⏰ 到期复习 (FSRS)</option>
@@ -1785,7 +1788,11 @@
                   <button type="button" id="pdResetCode" title="恢复题目初始代码骨架">重置</button>
                 </div>
               </div>
-              <textarea id="pdCode" spellcheck="false" aria-label="代码编辑区"></textarea>
+              <div class="pd-code-wrap">
+                <div class="pd-gutter" id="pdGutter" aria-hidden="true"><span class="ln">1</span></div>
+                <div class="pd-err-band" id="pdErrBand" aria-hidden="true"></div>
+                <textarea id="pdCode" spellcheck="false" aria-label="代码编辑区"></textarea>
+              </div>
             </div>
             <div class="pd-case-bar">
               <span class="pd-inlbl" style="margin:0">标准输入</span>
@@ -1798,7 +1805,7 @@
             <div class="pd-runrow" style="grid-template-columns:1.2fr 1fr .8fr">
               <button class="btn" id="pdRun" type="button">▶ 运行</button>
               <button class="btn ghost" id="pdAnsBtn" type="button">参考答案</button>
-              <button class="btn ghost" id="pdShareBtn" type="button" title="生成本题打卡成就海报">🎉 打卡卡</button>
+              <button class="btn ghost" id="pdShareBtn" type="button" title="生成本题通关打卡海报" style="display:inline-flex;align-items:center;justify-content:center;gap:5px"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.2 9.7 5.7l3.8.5-2.8 2.7.7 3.8L8 10.9l-3.4 1.8.7-3.8-2.8-2.7 3.8-.5L8 2.2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>通关打卡</button>
             </div>
             <div id="pdDiagBox"></div>
             <div class="pd-out" id="pdOutput"><span class="lbl">output</span></div>
@@ -1830,7 +1837,7 @@
   <div class="mask" id="pqShareMask" role="dialog" aria-modal="true" aria-labelledby="shModalTitle">
     <div class="modal" style="max-width:460px">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px">
-        <h3 id="shModalTitle" style="margin:0">🎉 刷题通关成就卡</h3>
+        <h3 id="shModalTitle" style="margin:0">刷题通关成就卡</h3>
         <button type="button" class="iconbtn" id="shCloseBtn">关闭</button>
       </div>
       <div id="shBody"></div>
@@ -1977,10 +1984,9 @@
           <input id="signupPwd2" type="password" placeholder="再次输入" autocomplete="new-password">
         </div>
       </div>
-      <label for="signupCode">验证码（选填，点验证邮件链接亦可激活）</label>
-      <div style="display:flex;gap:8px">
-        <input id="signupCode" inputmode="numeric" placeholder="收到 6 位码时可填" autocomplete="one-time-code">
-        <button class="btn ghost" id="btnSendSignupCode" type="button" style="white-space:nowrap;flex:0 0 auto">重发邮件</button>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px">
+        <span style="font-size:12px;color:var(--ink-3)">注册后请前往邮箱点击确认链接激活账号</span>
+        <button class="btn ghost sm" id="btnSendSignupCode" type="button" style="white-space:nowrap;flex:0 0 auto">重发邮件</button>
       </div>
       <p class="auth-msg" id="signupMsg" role="status" style="font-size:12.5px;color:var(--red);min-height:18px;margin:8px 0 0"></p>
       <button class="btn" id="btnSignup" type="submit" style="width:100%">创建账号</button>
@@ -1989,12 +1995,11 @@
     <!-- 找回密码 -->
     <form class="auth-form" id="aform-reset" role="tabpanel" aria-labelledby="atab-reset" novalidate>
       <label for="resetEmail">注册邮箱</label>
-      <input id="resetEmail" type="email" placeholder="you@example.com" autocomplete="email">
-      <label for="resetCode">验证码（或点击重置邮件链接）</label>
       <div style="display:flex;gap:8px">
-        <input id="resetCode" inputmode="numeric" placeholder="6 位码（链接跳回可留空）" autocomplete="one-time-code">
-        <button class="btn ghost" id="btnSendResetCode" type="button" style="white-space:nowrap;flex:0 0 auto">发送重置邮件</button>
+        <input id="resetEmail" type="email" placeholder="you@example.com" autocomplete="email">
+        <button class="btn ghost" id="btnSendResetCode" type="button" style="white-space:nowrap;flex:0 0 auto;height:40px;margin-top:0">发送重置邮件</button>
       </div>
+      <p class="auth-hint" style="margin:6px 0 2px">提交后请前往邮箱点击重置密码链接，跳转回本页后设置新密码</p>
       <label for="resetPwd">新密码（6–128 位）</label>
       <input id="resetPwd" type="password" placeholder="至少 6 位" autocomplete="new-password">
       <label for="resetPwd2">确认新密码</label>
@@ -2097,10 +2102,9 @@
           <input id="signupPwd2" type="password" placeholder="再次输入" autocomplete="new-password">
         </div>
       </div>
-      <label for="signupCode">验证码（选填，点验证邮件链接亦可激活）</label>
-      <div style="display:flex;gap:8px">
-        <input id="signupCode" inputmode="numeric" placeholder="收到 6 位码时可填" autocomplete="one-time-code">
-        <button class="btn ghost" id="btnSendSignupCode" type="button" style="white-space:nowrap;flex:0 0 auto">重发邮件</button>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:8px">
+        <span style="font-size:12px;color:var(--ink-3)">注册后请前往邮箱点击确认链接激活账号</span>
+        <button class="btn ghost sm" id="btnSendSignupCode" type="button" style="white-space:nowrap;flex:0 0 auto">重发邮件</button>
       </div>
       <p class="auth-msg" id="signupMsg" role="status" style="font-size:12.5px;color:var(--red);min-height:18px;margin:8px 0 0"></p>
       <button class="btn" id="btnSignup" type="submit" style="width:100%">创建账号</button>
@@ -2109,12 +2113,11 @@
     <!-- 找回密码 -->
     <form class="auth-form" id="aform-reset" role="tabpanel" aria-labelledby="atab-reset" novalidate>
       <label for="resetEmail">注册邮箱</label>
-      <input id="resetEmail" type="email" placeholder="you@example.com" autocomplete="email">
-      <label for="resetCode">验证码（或点击重置邮件链接）</label>
       <div style="display:flex;gap:8px">
-        <input id="resetCode" inputmode="numeric" placeholder="6 位码（链接跳回可留空）" autocomplete="one-time-code">
-        <button class="btn ghost" id="btnSendResetCode" type="button" style="white-space:nowrap;flex:0 0 auto">发送重置邮件</button>
+        <input id="resetEmail" type="email" placeholder="you@example.com" autocomplete="email">
+        <button class="btn ghost" id="btnSendResetCode" type="button" style="white-space:nowrap;flex:0 0 auto;height:40px;margin-top:0">发送重置邮件</button>
       </div>
+      <p class="auth-hint" style="margin:6px 0 2px">提交后请前往邮箱点击重置密码链接，跳转回本页后设置新密码</p>
       <label for="resetPwd">新密码（6–128 位）</label>
       <input id="resetPwd" type="password" placeholder="至少 6 位" autocomplete="new-password">
       <label for="resetPwd2">确认新密码</label>
@@ -2268,52 +2271,86 @@ function noteProblemDone(pid, label){
 }
 function refreshProgressViews(){
   updateNavBadges(); renderDash(); renderRecs(); renderWeeks(); renderTpls(); renderTl();
+  if(typeof renderRecPage === "function") try{ renderRecPage(); }catch(_){}
 }
-/* 十七发：刷题记录统一视图 —— 手动记录 + 站内自动做题（本地镜像）+ 云端记录，按题号去重 */
+/* 严格精确匹配站内题号（仅精确题号 /^P\d+$/i 或精确题名） */
+function matchExactBankPid(name){
+  var trimmed = String(name || "").trim();
+  if(!trimmed) return null;
+  if(/^P\d+$/i.test(trimmed)){
+    var up = trimmed.toUpperCase();
+    for(var i = 0; i < PROBS.length; i++){
+      if(PROBS[i][1].toUpperCase() === up) return PROBS[i][1];
+    }
+    return null;
+  }
+  for(var j = 0; j < PROBS.length; j++){
+    if(PROBS[j][2] === trimmed) return PROBS[j][1];
+  }
+  return null;
+}
+/* 十七发 / Phase 1：刷题记录统一视图 —— 站内判题记录与站外补记分离，互不覆盖 */
 function allPracticeRows(){
   var byPid = {}, extra = [];
+  var rank = { failed: 0, marked: 1, passed: 2 };
   function findPid(name){
-    var hit = null;
-    PROBS.forEach(function(p){
-      if(String(name||"").toUpperCase().indexOf(p[1].toUpperCase()) >= 0 || String(name||"").indexOf(p[2]) >= 0) hit = p[1];
-    });
-    return hit;
+    return matchExactBankPid(name);
   }
   function autoRow(r){
     var p = PROBS.find(function(x){ return x[1] === r.problem_id; });
+    var wk = p ? p[0] : (typeof r.week === "number" ? r.week : 0);
     return {
       pid: r.problem_id,
+      week: wk,
+      category: r.category || (typeof CATEGORY !== "undefined" && CATEGORY[wk]) || ("W" + wk),
       name: r.problem_title || (p ? p[2] : r.problem_id),
       diff: p ? p[3] : "站内",
       master: r.status === "passed" ? "独立AC" : (r.status === "marked" ? "看题解懂" : "需重做"),
       src: "站内做题",
       date: String(r.updated_at || r.first_passed_at || "").slice(0,10) || today(),
+      updated_at: r.updated_at || r.first_passed_at || "",
       tag: "自动记录", note: "", auto: true, id: "auto_" + r.problem_id,
-      status: r.status, accuracy: r.accuracy
+      status: r.status,
+      accuracy: typeof r.accuracy === "number" ? r.accuracy : null,
+      attempts: Math.max(1, Number(r.attempts || 1))
     };
   }
-  (S.wxCloudRecs || []).forEach(function(r){
+  function mergeAuto(r){
     if(!r || !r.problem_id) return;
-    if(!byPid[r.problem_id] || (r.status === "passed" && byPid[r.problem_id].status !== "passed")) byPid[r.problem_id] = autoRow(r);
-  });
-  (typeof CLOUD_RECS !== "undefined" && CLOUD_RECS ? CLOUD_RECS : []).forEach(function(r){
-    if(!r || !r.problem_id || byPid[r.problem_id]) return;
-    byPid[r.problem_id] = autoRow(r);
-  });
+    var row = autoRow(r);
+    var cur = byPid[r.problem_id];
+    if(!cur){
+      byPid[r.problem_id] = row;
+      return;
+    }
+    var curRank = rank[cur.status] != null ? rank[cur.status] : -1;
+    var newRank = rank[row.status] != null ? rank[row.status] : -1;
+    var keep = newRank > curRank ? row : cur;
+    var other = newRank > curRank ? cur : row;
+    keep.attempts = Math.max(cur.attempts || 1, row.attempts || 1);
+    if(typeof other.accuracy === "number"){
+      keep.accuracy = typeof keep.accuracy === "number" ? Math.max(keep.accuracy, other.accuracy) : other.accuracy;
+    }
+    if(String(other.updated_at || "") > String(keep.updated_at || "")){
+      keep.updated_at = other.updated_at;
+      keep.date = other.date;
+    }
+    byPid[r.problem_id] = keep;
+  }
+  (S.wxCloudRecs || []).forEach(mergeAuto);
+  (typeof CLOUD_RECS !== "undefined" && CLOUD_RECS ? CLOUD_RECS : []).forEach(mergeAuto);
   (S.recs || []).forEach(function(r){
     if(!r) return;
     var pid = findPid(r.name);
-    var row = { pid:pid, name:r.name, diff:r.diff, master:r.master, src:r.src,
-      date:r.date, tag:r.tag || "", note:r.note || "", auto:false, id:r.id, status:"manual" };
-    if(pid && byPid[pid]){
-      row.src = "站内做题 + " + r.src;
-      row.tag = (row.tag ? row.tag + " · " : "") + "含自动记录";
-      byPid[pid] = row;
-    }else extra.push(row);
+    var srcLabel = r.src && r.src !== "站外补记" ? ("站外补记 · " + r.src) : "站外补记";
+    extra.push({
+      pid: pid, name: r.name, diff: r.diff, master: r.master, src: srcLabel,
+      date: r.date, updated_at: r.date ? (r.date + "T00:00:00") : "",
+      tag: r.tag || "", note: r.note || "", auto: false, id: r.id,
+      status: "manual", attempts: 1, accuracy: null,
+      category: r.diff || "站外补记"
+    });
   });
-  /* 十八发：所有完成题都必须有一行 —— 手动独立AC / 自评 / 云端合并 / 站外记录匹配。
-     以 doneProblemIds() 为准补齐 byPid 缺失的题号；extra 中已有的同题号手动记录不重复生成，
-     保证「导航徽章 / 统计卡 / 列表条数」三处口径完全同源。 */
   var extraPids = {};
   extra.forEach(function(r){ if(r && r.pid) extraPids[r.pid] = 1; });
   Object.keys(doneProblemIds()).forEach(function(pid){
@@ -2321,16 +2358,56 @@ function allPracticeRows(){
     var p = PROBS.find(function(x){ return x[1] === pid; });
     if(!p) return;
     byPid[pid] = {
-      pid: pid, week: p[0], name: p[2], diff: p[3],
+      pid: pid, week: p[0],
+      category: (typeof CATEGORY !== "undefined" && CATEGORY[p[0]]) || ("W" + p[0]),
+      name: p[2], diff: p[3],
       master: (S.mastery && S.mastery[pid]) || "独立AC",
       date: String((S.probDoneAt && S.probDoneAt[pid]) || "").slice(0,10) || today(),
+      updated_at: String((S.probDoneAt && S.probDoneAt[pid]) || ""),
       src: "站内完成", tag: "站内完成", note: "", auto: true,
-      id: "done_" + pid, status: "marked"
+      id: "done_" + pid, status: "marked", attempts: 1, accuracy: null
     };
   });
   var rows = Object.keys(byPid).map(function(k){ return byPid[k]; }).concat(extra);
   rows.sort(function(a,b){ return String(b.date||"").localeCompare(String(a.date||"")); });
   return rows;
+}
+/* Phase 1：全站统一指标计算口径（仪表盘 / 导航徽章 / 刷题记录 / 验收目标唯一数据源） */
+function computeBoardStats(){
+  var ps = progressStats();
+  var rows = allPracticeRows();
+  var passedCount = 0, failedCount = 0, firstPassCount = 0, attemptedCount = 0;
+  rows.forEach(function(r){
+    if(r.status === "passed"){
+      passedCount++;
+      attemptedCount++;
+      if(Number(r.attempts || 1) === 1) firstPassCount++;
+    }else if(r.status === "failed"){
+      failedCount++;
+      attemptedCount++;
+    }else if(r.status === "manual"){
+      if(r.master === "独立AC") passedCount++;
+      else if(r.master === "需重做") failedCount++;
+    }
+  });
+  var firstPassRate = attemptedCount ? Math.round(firstPassCount / attemptedCount * 100) : 0;
+  var extraOutside = (S.recs || []).filter(function(r){
+    return r && r.name && r.master !== "需重做" && !matchExactBankPid(r.name);
+  }).length;
+  return {
+    bankDone: ps.done,
+    bankTotal: ps.total,
+    weekDone: ps.weekDone,
+    doneIds: ps.ids,
+    rows: rows,
+    totalRecords: rows.length,
+    passedCount: passedCount,
+    failedCount: failedCount,
+    firstPassCount: firstPassCount,
+    attemptedCount: attemptedCount,
+    firstPassRate: firstPassRate,
+    goalSolved: ps.done + extraOutside
+  };
 }
 
 /* ================= 主题 ================= */
@@ -2375,13 +2452,12 @@ function updateNavBadges(){
   var br = document.getElementById("tbBadgeRec");
   var bw = document.getElementById("tbBadgeWeek");
   var bt = document.getElementById("tbBadgeTpl");
+  var st = (bp || br) ? computeBoardStats() : null;
   if(bp){
-    var ps = progressStats();
-    bp.textContent = ps.done + "/" + ps.total;
+    bp.textContent = st.bankDone + "/" + st.bankTotal;
   }
   if(br){
-    /* 十八发：与刷题记录页 / 列表条数同源，所有完成题都计入导航徽章 */
-    br.textContent = String(allPracticeRows().length);
+    br.textContent = String(st.totalRecords);
   }
   if(bw){
     var cw = currentWeek();
@@ -2483,18 +2559,19 @@ function calcLongestStreak(){
 function doneProblemIds(){
   var set = {};
   Object.keys(S.probs||{}).forEach(function(k){ if(S.probs[k]) set[k]=1; });
+  (S.wxCloudRecs||[]).forEach(function(r){
+    if(r && (r.status === "passed" || r.status === "marked")) set[r.problem_id]=1;
+  });
   (CLOUD_RECS||[]).forEach(function(r){
-    if(r.status === "passed" || r.status === "marked") set[r.problem_id]=1;
+    if(r && (r.status === "passed" || r.status === "marked")) set[r.problem_id]=1;
   });
   Object.keys(S.mastery||{}).forEach(function(pid){
     if(S.mastery[pid] === "独立AC" || S.mastery[pid] === "看题解懂") set[pid]=1;
   });
   (S.recs||[]).forEach(function(r){
     if(!r || !r.name || r.master === "需重做") return;
-    var nm = String(r.name).toUpperCase();
-    PROBS.forEach(function(p){
-      if(nm.indexOf(p[1].toUpperCase()) >= 0 || String(r.name).indexOf(p[2]) >= 0) set[p[1]]=1;
-    });
+    var pid = matchExactBankPid(r.name);
+    if(pid) set[pid] = 1;
   });
   /* 只认站内题库题号，脏数据不会虚增完成数 */
   var valid = {}; PROBS.forEach(function(p){ valid[p[1]]=1; });
@@ -2510,15 +2587,18 @@ function progressStats(){
   Object.keys(S.probDoneAt||{}).forEach(function(pid){
     if(new Date(S.probDoneAt[pid]) >= ws && ids[pid]) weekIds[pid]=1;
   });
+  (S.wxCloudRecs||[]).forEach(function(r){
+    if(r && new Date(r.updated_at||0) >= ws && (r.status === "passed" || r.status === "marked") && ids[r.problem_id]) weekIds[r.problem_id]=1;
+  });
   (CLOUD_RECS||[]).forEach(function(r){
-    if(new Date(r.updated_at||0) >= ws && (r.status === "passed" || r.status === "marked") && ids[r.problem_id]) weekIds[r.problem_id]=1;
+    if(r && new Date(r.updated_at||0) >= ws && (r.status === "passed" || r.status === "marked") && ids[r.problem_id]) weekIds[r.problem_id]=1;
   });
   (S.recs||[]).forEach(function(r){
+    if(!r || !r.name || r.master === "需重做") return;
     var t = new Date((r.date||"")+"T00:00:00");
-    if(t >= ws && r.name){
-      PROBS.forEach(function(p){
-        if(String(r.name).toUpperCase().indexOf(p[1].toUpperCase()) >= 0 && ids[p[1]]) weekIds[p[1]]=1;
-      });
+    if(t >= ws){
+      var pid = matchExactBankPid(r.name);
+      if(pid && ids[pid]) weekIds[pid] = 1;
     }
   });
   return { done:Object.keys(ids).length, total:PROBS.length, weekDone:Object.keys(weekIds).length, ids:ids };
@@ -2654,9 +2734,10 @@ function renderDash(){
   document.getElementById("streakDays").textContent = streak;
   document.getElementById("d-streak-max").textContent = "最长 " + Math.max(longest, streak) + " 天";
 
-  var ps = progressStats();
-  document.getElementById("d-total").textContent = ps.done;
-  document.getElementById("d-total-week").textContent = "本周新增 " + ps.weekDone + " 题";
+  var bs = computeBoardStats();
+  var ps = { done: bs.bankDone, total: bs.bankTotal, weekDone: bs.weekDone, ids: bs.doneIds };
+  document.getElementById("d-total").textContent = bs.bankDone;
+  document.getElementById("d-total-week").textContent = "本周新增 " + bs.weekDone + " 题";
 
   var now = new Date(today()+"T00:00:00");
   var weekNames = ["周日","周一","周二","周三","周四","周五","周六"];
@@ -2772,7 +2853,7 @@ document.getElementById("taskList").addEventListener("click", function(e){
   }else if(t.type === "tpl"){
     var bTpl = document.querySelector('#tabs button[data-t="tpl"]');
     if(bTpl) activateTab(bTpl, false);
-    toast("⚡ 演练或复制模板后将自动勾选今日模板任务");
+    toast("展开模板并点击「我已默写演练」即可完成今日模板任务");
   }else{
     var bWk = document.querySelector('#tabs button[data-t="week"]');
     if(bWk) activateTab(bWk, false);
@@ -2862,13 +2943,8 @@ function resolveBankProbId(pid, name){
   if(pid && PROB_CONTENT[pid]) return pid;
   var upPid = String(pid || "").trim().toUpperCase();
   if(upPid && PROB_CONTENT[upPid]) return upPid;
-  var txt = String(name || "");
-  var m = /\b(P\d+)\b/i.exec(txt);
-  if(m && PROB_CONTENT[m[1].toUpperCase()]) return m[1].toUpperCase();
-  var hit = PROBS.find(function(p){
-    return PROB_CONTENT[p[1]] && (txt.toUpperCase().indexOf(p[1].toUpperCase()) >= 0 || (p[2] && txt.indexOf(p[2]) >= 0));
-  });
-  return hit ? hit[1] : "";
+  var exact = matchExactBankPid(name);
+  return (exact && PROB_CONTENT[exact]) ? exact : "";
 }
 function rowMatchesRecStatus(r, st){
   if(!st) return true;
@@ -2887,7 +2963,8 @@ function renderRecs(){
   var stEl = document.getElementById("rcStatus"), st = stEl ? stEl.value : "failed";
   var fd=document.getElementById("fltDiff").value, fm=document.getElementById("fltMaster").value,
       kw=document.getElementById("fltKw").value.trim().toLowerCase();
-  var rows = allPracticeRows();
+  var bs = computeBoardStats();
+  var rows = bs.rows;
   var list = rows.filter(function(r){
     if(st && !rowMatchesRecStatus(r, st)) return false;
     if(fd && r.diff!==fd) return false;
@@ -2895,12 +2972,17 @@ function renderRecs(){
     if(kw && ((r.name+" "+(r.pid||"")+" "+r.tag).toLowerCase().indexOf(kw)<0)) return false;
     return true;
   });
-  /* 十八发：统计卡 / 导航徽章 / 列表条数统一以 allPracticeRows() 为唯一口径 */
-  document.getElementById("r-total").textContent = rows.length;
-  document.getElementById("r-ac").textContent = rows.filter(function(r){ return r.master==="独立AC" || r.status==="passed"; }).length;
-  document.getElementById("r-redo").textContent = rows.filter(function(r){ return (r.status==="failed" || r.master==="需重做") && r.status !== "passed"; }).length;
+  document.getElementById("r-total").textContent = bs.totalRecords;
+  document.getElementById("r-ac").textContent = bs.passedCount;
+  document.getElementById("r-redo").textContent = bs.failedCount;
+  var fpEl = document.getElementById("r-firstpass");
+  if(fpEl) fpEl.textContent = bs.firstPassRate + "%";
   var el = document.getElementById("recList");
   if(!list.length){
+    if(st === "failed" && rows.length > 0){
+      el.innerHTML='<div class="empty">暂无未通过记录 <button type="button" class="btn ghost sm" id="btnRecShowAll" style="margin-left:8px">查看全部 ('+rows.length+')</button></div>';
+      return;
+    }
     var emptyTxt = st === "failed" ? "暂无未通过记录" : (st === "passed" ? "暂无已通过记录" : (st === "marked" ? "暂无已标记完成记录" : (rows.length ? "暂无符合条件的记录" : "暂无刷题记录")));
     el.innerHTML='<div class="empty">'+emptyTxt+'</div>';
     return;
@@ -2934,15 +3016,23 @@ window.delRec=async function(id){
 ["fltDiff","fltMaster","fltKw"].forEach(function(id){
   document.getElementById(id).addEventListener("input", renderRecs);
 });
-["recList","cloudRecList"].forEach(function(listId){
-  var listEl = document.getElementById(listId);
-  if(!listEl) return;
-  listEl.addEventListener("click", function(e){
+var _recListEl = document.getElementById("recList");
+if(_recListEl){
+  _recListEl.addEventListener("click", function(e){
+    if(e.target && e.target.id === "btnRecShowAll"){
+      var stEl = document.getElementById("rcStatus"); if(stEl) stEl.value = "";
+      var fdEl = document.getElementById("fltDiff"); if(fdEl) fdEl.value = "";
+      var fmEl = document.getElementById("fltMaster"); if(fmEl) fmEl.value = "";
+      var kwEl = document.getElementById("fltKw"); if(kwEl) kwEl.value = "";
+      renderRecs();
+      if(typeof renderRecPage === "function") renderRecPage();
+      return;
+    }
     var btn = e.target.closest("[data-open-prob]");
     if(!btn) return;
     openProbFromRec(btn.getAttribute("data-open-prob"));
   });
-});
+}
 
 /* ================= 题库（逐周精选题单，题目链接到资源导航主站） ================= */
 /* 字段：周次, 题号/标识, 题名, 难度。id 以 P 开头走洛谷，以 http 开头为专题卡直链 */
@@ -3163,7 +3253,7 @@ function renderProbs(){
     '</div>'+
     '<div class="pq-donut" style="--p:'+pct+'"><div class="pq-donut-in">'+pct+'%</div></div>';
 
-  var LV = [["入门","easy"],["普及−","mid"],["普及/提高−","hard"],["专题卡","spec"]];
+  var LV = [["入门","easy"],["普及−","mid"],["普及/提高−","hard"]];
   document.getElementById("pqLevels").innerHTML = LV.map(function(l){
     var items = PROBS.filter(function(p){ return p[3] === l[0]; });
     var dn = items.filter(function(p){ return getProbStat(p[1]).done; }).length;
@@ -6623,7 +6713,9 @@ function buildSortProblem(id){
   var raw = (c && c.a) ? c.a : "import sys\ndata = sys.stdin.read().split()\nprint(data[0])";
   var titleEl = document.getElementById("pdSortTitle");
   if(titleEl){
-    titleEl.textContent = (c && c.spTitle) ? c.spTitle : "把核心代码步骤按正确执行顺序排列";
+    var rawSpTitle = (c && c.spTitle) ? String(c.spTitle) : "";
+    var catMatch = /^(【[^】]+】)/.exec(rawSpTitle);
+    titleEl.textContent = (catMatch ? catMatch[1] : "") + "按正确执行逻辑排列代码步骤";
   }
   var items = [];
   if(c && Array.isArray(c.sp) && c.sp.length){
@@ -6996,12 +7088,14 @@ function openProb(id){
 
   // 编辑器：恢复草稿或给骨架
   document.getElementById("pdCode").value = (S.code && S.code[id]) || "# "+p[2]+"\n# 先写暴力跑通样例，再想优化\n\n";
+  setPdErrLine(0);
   MEM.hintCount = 0; MEM.openedAt = Date.now();
   memRenderBadge();
   // 服务端草稿优先（换设备也能续上）；没有则保留本地草稿
   memLoadDraft(id).then(function(d){
     if(d && typeof d.answer === "string" && d.answer && !(S.code && S.code[id]) && _curProb === id){
       document.getElementById("pdCode").value = d.answer;
+      syncPdGutter();
       toast("已恢复上次未提交的草稿");
     }
   });
@@ -7096,13 +7190,67 @@ document.getElementById("pdResetCode").onclick = function(){
   toast("已重置为初始代码骨架");
 };
 
-// 草稿自动保存
+// 编辑器行号槽 + 错误行高亮同步
+var _pdErrLine = 0;
+var _pdGutterLines = 0;
+var _pdGutterErr = -1;
+function syncPdErrBand(){
+  var ta = document.getElementById("pdCode");
+  var gutter = document.getElementById("pdGutter");
+  var band = document.getElementById("pdErrBand");
+  if(!ta || !gutter || !band) return;
+  gutter.scrollTop = ta.scrollTop;
+  if(_pdErrLine > 0){
+    var totalLines = Math.max(1, String(ta.value || "").split("\n").length);
+    if(_pdErrLine <= totalLines){
+      var topPx = 10 + (_pdErrLine - 1) * 20 - ta.scrollTop;
+      var wrapH = ta.clientHeight || 98;
+      if(topPx + 20 > 0 && topPx < wrapH){
+        band.style.top = topPx + "px";
+        band.style.display = "block";
+        return;
+      }
+    }
+  }
+  band.style.display = "none";
+}
+function syncPdGutter(){
+  var ta = document.getElementById("pdCode");
+  var gutter = document.getElementById("pdGutter");
+  if(!ta || !gutter) return;
+  var lines = Math.max(1, String(ta.value || "").split("\n").length);
+  if(lines !== _pdGutterLines || _pdErrLine !== _pdGutterErr){
+    var html = "";
+    for(var i = 1; i <= lines; i++){
+      html += '<span class="ln' + (i === _pdErrLine ? ' err' : '') + '">' + i + '</span>';
+    }
+    gutter.innerHTML = html;
+    _pdGutterLines = lines;
+    _pdGutterErr = _pdErrLine;
+  }
+  syncPdErrBand();
+}
+function setPdErrLine(lineNo){
+  var n = Number(lineNo || 0);
+  _pdErrLine = (n > 0 && isFinite(n)) ? Math.floor(n) : 0;
+  var ta = document.getElementById("pdCode");
+  if(ta && _pdErrLine > 0){
+    var targetY = 10 + (_pdErrLine - 1) * 20;
+    if(targetY < ta.scrollTop || targetY + 20 > ta.scrollTop + ta.clientHeight){
+      ta.scrollTop = Math.max(0, targetY - 40);
+    }
+  }
+  syncPdGutter();
+}
+// 草稿自动保存 + 行号同步
 document.getElementById("pdCode").addEventListener("input", function(e){
+  setPdErrLine(0);
   if(!_curProb) return;
   if(!S.code) S.code = {};
   S.code[_curProb] = e.target.value; save();
   memSaveDraft(_curProb, e.target.value, Date.now() - MEM.openedAt);
 });
+document.getElementById("pdCode").addEventListener("scroll", syncPdErrBand);
 // Tab 键缩进 + Ctrl/Cmd + Enter 快捷运行
 document.getElementById("pdCode").addEventListener("keydown", function(e){
   if((e.ctrlKey || e.metaKey) && e.key === "Enter"){
@@ -7162,7 +7310,7 @@ async function runPyCase(py, code, stdinText){
   py.globals.set("__stdin_text", String(stdinText == null ? "" : stdinText));
   py.globals.set("__user_code", String(code == null ? "" : code));
   var rawJson = await py.runPythonAsync(
-    "import sys, io, builtins, traceback, json\n" +
+    "import sys, io, builtins, traceback, json, time\n" +
     "_old_stdin, _old_stdout, _old_stderr, _old_input = sys.stdin, sys.stdout, sys.stderr, builtins.input\n" +
     "_read_cnt = [0]\n" +
     "class _CountingBytesIO:\n" +
@@ -7238,16 +7386,42 @@ async function runPyCase(py, code, stdinText){
     "sys.meta_path.insert(0, _finder)\n" +
     "_err = ''\n" +
     "_tb = ''\n" +
+    "_err_line = 0\n" +
+    "_deadline = time.monotonic() + 3.0\n" +
+    "_trace_steps = [0]\n" +
+    "def _tle_trace(frame, event, arg):\n" +
+    "    if event == 'call' and frame.f_code.co_filename != '<code>':\n" +
+    "        return None\n" +
+    "    if event == 'line' or event == 'call':\n" +
+    "        _trace_steps[0] += 1\n" +
+    "        if (_trace_steps[0] & 255) == 0 and time.monotonic() > _deadline:\n" +
+    "            raise TimeoutError('运行超时（TLE，超过 3 秒），请检查是否存在死循环')\n" +
+    "    return _tle_trace\n" +
     "try:\n" +
-    "    exec(compile(__user_code, '<code>', 'exec'), {'__name__': '__main__'})\n" +
+    "    _compiled = compile(__user_code, '<code>', 'exec')\n" +
+    "    sys.settrace(_tle_trace)\n" +
+    "    exec(_compiled, {'__name__': '__main__'})\n" +
     "except SystemExit as e:\n" +
+    "    sys.settrace(None)\n" +
     "    if e.code not in (None, 0):\n" +
     "        _err = 'SystemExit: ' + str(e.code)\n" +
     "        _tb = traceback.format_exc()\n" +
-    "except BaseException as e:\n" +
+    "except SyntaxError as e:\n" +
+    "    sys.settrace(None)\n" +
     "    _err = type(e).__name__ + ': ' + str(e)\n" +
     "    _tb = traceback.format_exc()\n" +
+    "    _err_line = int(e.lineno or 0)\n" +
+    "except BaseException as e:\n" +
+    "    sys.settrace(None)\n" +
+    "    _err = type(e).__name__ + ': ' + str(e)\n" +
+    "    _tb = traceback.format_exc()\n" +
+    "    _t = e.__traceback__\n" +
+    "    while _t is not None:\n" +
+    "        if _t.tb_frame.f_code.co_filename == '<code>':\n" +
+    "            _err_line = int(_t.tb_lineno or 0)\n" +
+    "        _t = _t.tb_next\n" +
     "finally:\n" +
+    "    sys.settrace(None)\n" +
     "    try:\n" +
     "        sys.meta_path.remove(_finder)\n" +
     "    except ValueError:\n" +
@@ -7257,35 +7431,50 @@ async function runPyCase(py, code, stdinText){
     "    sys.stderr = _old_stderr\n" +
     "    sys.stdin = _old_stdin\n" +
     "    builtins.input = _old_input\n" +
-    "json.dumps({'out': _buf.getvalue(), 'err': _err, 'tb': _tb, 'readBytes': _read_cnt[0]})"
+    "json.dumps({'out': _buf.getvalue(), 'err': _err, 'tb': _tb, 'errLine': _err_line, 'readBytes': _read_cnt[0]})"
   );
   return JSON.parse(rawJson);
 }
 
+/* 仅提取用户代码帧 File "<code>", line N 的行号，彻底规避外层包装器 +77 行偏移 */
+function extractUserCodeLine(tbText){
+  if(!tbText) return 0;
+  var re = /File\s+"<code>",\s*line\s+(\d+)/g;
+  var m, last = 0;
+  while((m = re.exec(tbText)) !== null){
+    last = Number(m[1]) || 0;
+  }
+  return last;
+}
+
 /* 还原 03-逆向夜曲/reference/codeRunner.js 的 normalizeResult(v, config) 三态诊断器 */
-function normalizePyResult(rawOut, errText, tbText, wantOut, elapsedMs){
+function normalizePyResult(rawOut, errText, tbText, wantOut, elapsedMs, errLine){
   if(errText){
-    var m = /line\s*(\d+)/i.exec(tbText || "");
-    var lineNo = m ? m[1] : null;
-    var title = lineNo ? ("第 " + lineNo + " 行附近出现错误：" + errText) : ("运行异常：" + errText);
+    var lineNo = (typeof errLine === "number" && errLine > 0) ? Math.floor(errLine) : extractUserCodeLine(tbText);
+    var title = lineNo ? ("第 " + lineNo + " 行出现错误：" + errText) : ("运行异常：" + errText);
     var hint = "检查该行语法、变量名拼写与缩进。";
-    if(errText.indexOf("EOFError") >= 0) hint = "input() 读取次数超过了输入数据行数，请检查循环条件或输入格式。";
-    else if(errText.indexOf("IndexError") >= 0) hint = "列表或字符串下标越界，请检查边界条件（如 n-1 与 n）。";
+    if(errText.indexOf("TimeoutError") >= 0) hint = "程序运行超过 3 秒（TLE），请检查是否存在死循环或算法时间复杂度过高。";
+    else if(errText.indexOf("IndentationError") >= 0 || errText.indexOf("TabError") >= 0) hint = "缩进错误：请统一使用 4 个空格缩进，避免 Tab 与空格混用。";
     else if(errText.indexOf("SyntaxError") >= 0) hint = "语法错误：请检查冒号、括号闭合或中英文符号混用。";
-    else if(errText.indexOf("ValueError") >= 0) hint = "类型转换失败：如一行多个整数请使用 map(int, input().split()) 而非直接 int(input())。";
+    else if(errText.indexOf("NameError") >= 0) hint = "变量或函数未定义：请检查拼写、大小写，或确认已在使用前赋值与导入。";
     else if(errText.indexOf("ZeroDivisionError") >= 0) hint = "除数为 0，请排查分母或取模变量是否可能为 0。";
+    else if(errText.indexOf("IndexError") >= 0) hint = "列表或字符串下标越界，请检查边界条件（如 n-1 与 n）。";
+    else if(errText.indexOf("ValueError") >= 0) hint = "类型转换失败：如一行多个整数请使用 map(int, input().split()) 而非直接 int(input())。";
+    else if(errText.indexOf("EOFError") >= 0) hint = "input() 读取次数超过了输入数据行数，请检查循环条件或输入格式。";
+    else if(errText.indexOf("TypeError") >= 0) hint = "类型不匹配：请检查参与运算或传入函数的变量类型（如 str 与 int 混用）。";
+    else if(errText.indexOf("RecursionError") >= 0) hint = "递归层数过深：请检查递归终止条件是否遗漏，或改用迭代实现。";
     else if(errText.indexOf("ImportError") >= 0) hint = "请仅使用 Python 标准库完成作答，判题环境禁止导入宿主模块。";
-    return { code: 40002, errorType: "system", success: false, title: title, hint: hint, output: rawOut, tb: tbText, elapsedMs: elapsedMs };
+    return { code: 40002, errorType: "system", success: false, title: title, hint: hint, lineNo: lineNo, output: rawOut, tb: tbText, elapsedMs: elapsedMs };
   }
   var got = normalizeOjText(rawOut), want = normalizeOjText(wantOut);
   if(!want){
-    return { code: 20000, errorType: "", success: true, isCustom: true, title: "✓ 运行完成（自定义输入不计入判题 · " + elapsedMs + " ms）", output: rawOut, elapsedMs: elapsedMs };
+    return { code: 20000, errorType: "", success: true, isCustom: true, lineNo: 0, title: "✓ 运行完成（自定义输入不计入判题 · " + elapsedMs + " ms）", output: rawOut, elapsedMs: elapsedMs };
   }
   if(got === want){
-    return { code: 20000, errorType: "", success: true, isCustom: false, title: "✓ 答案正确（" + elapsedMs + " ms）", output: rawOut, want: want, elapsedMs: elapsedMs };
+    return { code: 20000, errorType: "", success: true, isCustom: false, lineNo: 0, title: "✓ 答案正确（" + elapsedMs + " ms）", output: rawOut, want: want, elapsedMs: elapsedMs };
   }
   return {
-    code: 40003, errorType: "OutputError", success: false,
+    code: 40003, errorType: "OutputError", success: false, lineNo: 0,
     title: "✗ 输出与预期不符（匹配率 " + outAccuracy(got, want) + "%）",
     output: got || "（无输出）", want: want, elapsedMs: elapsedMs
   };
@@ -7296,7 +7485,7 @@ function renderDiagBox(norm){
   if(norm.code === 20000){
     box.innerHTML = '<div class="pd-diag ok"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">'+
       '<b>'+esc(norm.title)+'</b>'+
-      (!norm.isCustom ? '<button type="button" class="btn sm" id="pdDiagShareBtn">🎉 生成通关打卡卡</button>' : '')+
+      (!norm.isCustom ? '<button type="button" class="btn sm" id="pdDiagShareBtn">生成通关打卡卡</button>' : '')+
       '</div></div>';
     var sb = document.getElementById("pdDiagShareBtn");
     if(sb) sb.onclick = function(){ openSharePopup(_curProb); };
@@ -7305,7 +7494,7 @@ function renderDiagBox(norm){
       (norm.hint ? '<div style="margin-top:4px;font-size:12px;opacity:.9">'+esc(norm.hint)+'</div>' : '')+'</div>';
   }else if(norm.errorType === "system"){
     box.innerHTML = '<div class="pd-diag err"><b>'+esc(norm.title)+'</b>'+
-      '<div style="margin-top:4px;font-size:12px;opacity:.9">💡 排错建议：'+esc(norm.hint)+'</div></div>';
+      '<div style="margin-top:4px;font-size:12px;opacity:.9">排错建议：'+esc(norm.hint)+'</div></div>';
   }else if(norm.errorType === "OutputError"){
     box.innerHTML = '<div class="pd-diag diff"><b style="color:var(--pq-mid)">'+esc(norm.title)+'</b>'+
       '<div class="pd-diff-grid">'+
@@ -7385,6 +7574,7 @@ document.getElementById("pdRun").onclick = async function(){
   var out = document.getElementById("pdOutput"), btn = this;
   var code = document.getElementById("pdCode").value;
   var stdin = document.getElementById("pdInput").value;
+  setPdErrLine(0);
   btn.disabled = true;
   var py;
   var waitT0 = Date.now();
@@ -7414,7 +7604,8 @@ document.getElementById("pdRun").onclick = async function(){
       var celapsed = Math.max(1, Date.now() - ct0);
       var cresult = cres.out + (cres.err ? ("\n[错误] " + cres.err) : "");
       out.innerHTML = '<span class="lbl">output · 自定义输入 · ' + celapsed + ' ms</span>\n' + esc(cresult || "（无输出）");
-      var cnorm = normalizePyResult(cres.out, cres.err, cres.tb, "", celapsed);
+      var cnorm = normalizePyResult(cres.out, cres.err, cres.tb, "", celapsed, cres.errLine);
+      setPdErrLine(cnorm.lineNo || 0);
       renderDiagBox(cnorm);
       return;
     }
@@ -7431,13 +7622,16 @@ document.getElementById("pdRun").onclick = async function(){
     var statusText = "";
 
     if(res0.err){
-      norm = normalizePyResult(res0.out, res0.err, res0.tb, cases[0].so, elapsed0);
+      norm = normalizePyResult(res0.out, res0.err, res0.tb, cases[0].so, elapsed0, res0.errLine);
+      setPdErrLine(norm.lineNo || 0);
       statusText = "✗ 样例运行出错";
     }else if(normalizeOjText(res0.out) !== normalizeOjText(cases[0].so)){
-      norm = normalizePyResult(res0.out, "", "", cases[0].so, elapsed0);
+      norm = normalizePyResult(res0.out, "", "", cases[0].so, elapsed0, 0);
+      setPdErrLine(0);
       verdictAcc = outAccuracy(normalizeOjText(res0.out), normalizeOjText(cases[0].so));
       statusText = "✗ 与样例输出不一致（期望：\n" + normalizeOjText(cases[0].so) + "）";
     }else if(res0.readBytes === 0){
+      setPdErrLine(0);
       norm = {
         code: 40004, errorType: "cheat", success: false,
         title: "✗ 未通过审核 · 代码未读取输入数据（请使用 input() 或 sys.stdin 读取输入）",
@@ -7448,11 +7642,13 @@ document.getElementById("pdRun").onclick = async function(){
     }else{
       var failedHiddenIdx = 0;
       var failedHiddenErr = "";
+      var failedHiddenLine = 0;
       for(var ci = 1; ci < cases.length; ci++){
         var hres = await runPyCase(py, code, cases[ci].si);
         if(hres.err){
           failedHiddenIdx = ci;
           failedHiddenErr = hres.err;
+          failedHiddenLine = (typeof hres.errLine === "number" && hres.errLine > 0) ? hres.errLine : extractUserCodeLine(hres.tb);
           break;
         }
         if(hres.readBytes === 0 || normalizeOjText(hres.out) !== normalizeOjText(cases[ci].so)){
@@ -7462,10 +7658,11 @@ document.getElementById("pdRun").onclick = async function(){
       }
       var totalMs = Math.max(1, Date.now() - t0);
       if(failedHiddenIdx > 0){
+        setPdErrLine(failedHiddenLine || 0);
         norm = {
           code: 40004, errorType: "cheat", success: false,
           title: failedHiddenErr
-            ? ("✗ 未通过审核 · 样例通过，但隐藏测试点 #" + failedHiddenIdx + " 运行异常（" + failedHiddenErr + "）")
+            ? ("✗ 未通过审核 · 样例通过，但隐藏测试点 #" + failedHiddenIdx + (failedHiddenLine ? (" 第 " + failedHiddenLine + " 行") : "") + " 运行异常（" + failedHiddenErr + "）")
             : ("✗ 未通过审核 · 样例通过，但隐藏测试点 #" + failedHiddenIdx + " 未通过（请检查通用逻辑，勿硬编码结果）"),
           hint: failedHiddenErr
             ? "请检查边界规模、空行或异常输入下的代码健壮性。"
@@ -7474,6 +7671,7 @@ document.getElementById("pdRun").onclick = async function(){
         verdictAcc = Math.round((failedHiddenIdx / cases.length) * 100);
         statusText = "✗ 样例通过，但隐藏测试点 #" + failedHiddenIdx + " 未通过";
       }else{
+        setPdErrLine(0);
         verdictOk = true;
         verdictAcc = 100;
         norm = {
@@ -7656,7 +7854,8 @@ function renderMeasureModal(){
   var body = document.getElementById("msBody"); if(!body) return;
   if(_msViewResult && S.measure.score !== null){
     var sc = S.measure.score, pass = sc >= 80;
-    var recWeek = sc >= 80 ? 3 : (sc >= 60 ? 1 : 0);
+    var rawRecWeek = sc >= 80 ? 3 : (sc >= 60 ? 1 : 0);
+    var recWeek = Math.min(WEEKS.length - 1, Math.max(rawRecWeek, Math.max(0, currentWeek())));
     var q = MEASURE_QUESTIONS[_msInspectIdx] || MEASURE_QUESTIONS[0];
     var uAns = S.measure.answers[q.id];
     var isRight = isMeasureAnswerRight(q, uAns);
@@ -7664,7 +7863,7 @@ function renderMeasureModal(){
       '<div style="text-align:center;padding:12px;background:var(--pq-strip);border-radius:12px;border:1px solid var(--pq-line)">'+
         '<div style="font-size:12px;color:var(--pq-sub)">编程能力测试成绩单（及格线 80 分）</div>'+
         '<div style="font-size:36px;font-weight:700;color:'+(pass?'var(--pq-easy)':'var(--pq-mid)')+';line-height:1.2;margin:4px 0">'+sc+' <small style="font-size:14px;font-weight:400">/ 100</small></div>'+
-        '<div style="font-size:13px;font-weight:600;color:var(--pq-ink)">'+(pass ? "🎉 恭喜通过能力测试，题库已全面解锁！" : "💡 基础尚有薄弱点，建议从 W"+recWeek+" 循序渐进补强")+'</div>'+
+        '<div style="font-size:13px;font-weight:600;color:var(--pq-ink)">'+(pass ? "能力摸底已完成，可直接按当前周次刷题" : "基础尚有薄弱点，建议从 W"+recWeek+" 循序渐进补强")+'</div>'+
         '<div style="font-size:12px;color:var(--pq-sub);margin-top:2px">共 '+MEASURE_QUESTIONS.length+' 题 · 每题 20 分 · 答对 '+
           MEASURE_QUESTIONS.filter(function(mq){ return isMeasureAnswerRight(mq, S.measure.answers[mq.id]); }).length+' 题</div>'+
       '</div>'+
@@ -7681,7 +7880,7 @@ function renderMeasureModal(){
       '</div>'+
       '<div style="display:flex;justify-content:space-between;gap:8px;margin-top:14px;flex-wrap:wrap">'+
         '<button type="button" class="btn ghost" id="msRetryBtn">↻ 再测一次</button>'+
-        '<button type="button" class="btn" id="msGoWeekBtn">🎯 跳转到推荐周次 (W'+recWeek+') 刷题</button>'+
+        '<button type="button" class="btn" id="msGoWeekBtn">跳转到推荐周次 (W'+recWeek+') 刷题</button>'+
       '</div>';
     return;
   }
@@ -7752,7 +7951,8 @@ document.getElementById("pqMeasureMask").addEventListener("click", function(e){
   }
   if(e.target.id === "msGoWeekBtn"){
     var sc = S.measure.score || 0;
-    var rw = sc >= 80 ? "3" : (sc >= 60 ? "1" : "0");
+    var rawRw = sc >= 80 ? 3 : (sc >= 60 ? 1 : 0);
+    var rw = String(Math.min(WEEKS.length - 1, Math.max(rawRw, Math.max(0, currentWeek()))));
     document.getElementById("pbFltW").value = rw;
     document.getElementById("pqMeasureMask").classList.remove("on");
     renderProbs();
@@ -7880,14 +8080,7 @@ document.getElementById("tplList").addEventListener("click", function(e){
 
 /* ================= 目标验收（分数 + 可核对条件 + 自评项，实时判定） ================= */
 function goalTotalSolved(){
-  /* 站内完成题 + 手动记录中的站外题（站内最多 110 题，站外靠「记录一道题」补） */
-  var ps = progressStats();
-  var extra = (S.recs || []).filter(function(r){
-    if(!r || !r.name) return false;
-    var nm = String(r.name).toUpperCase();
-    return !PROBS.some(function(p){ return nm.indexOf(p[1].toUpperCase()) >= 0 || String(r.name).indexOf(p[2]) >= 0; });
-  }).length;
-  return ps.done + extra;
+  return computeBoardStats().goalSolved;
 }
 function goalCheck(g, v){
   var miss = [];
@@ -8445,7 +8638,7 @@ document.querySelectorAll("[data-goto]").forEach(function(b){
 document.getElementById("authClose").onclick = closeAuth;
 document.getElementById("authMask").addEventListener("click", function(e){ if(e.target===this) closeAuth(); });
 
-/* ---------- 注册：邮箱 + 密码（兼容验证链接与 6 位验证码） ---------- */
+/* ---------- 注册：邮箱 + 密码（邮件确认链接） ---------- */
 var _signupOtp = null;
 function bindSendCode(btnId, emailId, msgId, mode){
   document.getElementById(btnId).onclick = async function(){
@@ -8471,12 +8664,12 @@ function bindSendCode(btnId, emailId, msgId, mode){
           _hasServerJwt = true; closeAuth(); await applySession(r.data); toast("注册成功，已自动登录");
           btn.disabled = false; btn.textContent = "重发邮件"; return;
         }
-        setMsg(msgId, "验证邮件已发送，请打开邮箱点击确认链接（或填入 6 位验证码）", true);
+        setMsg(msgId, "验证邮件已发送，请打开邮箱点击确认链接", true);
       }else{
         var started = await cloud.auth.resetPasswordForEmail(email);
         if(started.error){ setMsg(msgId, started.error.message || "发送失败，请稍后重试"); btn.disabled=false; btn.textContent="发送重置邮件"; return; }
         _resetFlow = { email: email };
-        setMsg(msgId, "重置邮件已发送，请点击邮件中的链接（或填入 6 位验证码）", true);
+        setMsg(msgId, "重置邮件已发送，请打开邮箱点击重置链接", true);
       }
       var left = 60;
       var timer = setInterval(function(){
@@ -8496,7 +8689,8 @@ document.getElementById("aform-signup").addEventListener("submit", async functio
   e.preventDefault();
   var nick = (document.getElementById("signupName") ? document.getElementById("signupName").value.trim() : "");
   var email = document.getElementById("signupEmail").value.trim();
-  var code = document.getElementById("signupCode").value.trim();
+  var codeEl = document.getElementById("signupCode");
+  var code = codeEl ? codeEl.value.trim() : "";
   var pwd = document.getElementById("signupPwd").value;
   var pwd2 = document.getElementById("signupPwd2").value;
   if(!emailOk(email)) return setMsg("signupMsg", "请输入正确的邮箱地址");
@@ -8563,13 +8757,14 @@ var _resetFlow = null;
 document.getElementById("aform-reset").addEventListener("submit", async function(e){
   e.preventDefault();
   var email = document.getElementById("resetEmail").value.trim();
-  var code = document.getElementById("resetCode").value.trim();
+  var codeEl = document.getElementById("resetCode");
+  var code = codeEl ? codeEl.value.trim() : "";
   var pwd = document.getElementById("resetPwd").value;
   var pwd2 = document.getElementById("resetPwd2").value;
   if(!_recoveryAuthed && !emailOk(email)) return setMsg("resetMsg", "请输入正确的邮箱地址");
   if(!pwdOk(pwd)) return setMsg("resetMsg", "密码长度需为 6–128 个字符");
   if(pwd !== pwd2) return setMsg("resetMsg", "两次输入的新密码不一致");
-  if(!_recoveryAuthed && !code) return setMsg("resetMsg", "请先点击重置邮件中的链接，或填入 6 位验证码");
+  if(!_recoveryAuthed && !code) return setMsg("resetMsg", "请先点击重置邮件中的确认链接，再设置新密码");
   var btn = document.getElementById("btnResetPwd"); btn.disabled = true; btn.textContent = "提交中…";
   try{
     if(!_recoveryAuthed && code){
@@ -8931,7 +9126,7 @@ async function recordPractice(problemId, status, accuracy, durationSec, answer){
   if(!p) return false;
   var now = new Date().toISOString();
   var stamp = problemId + ":" + status;
-  if(_lastRecAt[stamp] && Date.now() - _lastRecAt[stamp] < 3000) return false;
+  if(_lastRecAt[stamp] && Date.now() - _lastRecAt[stamp] < 300) return false;
   _lastRecAt[stamp] = Date.now();
   var rank = { failed:0, marked:1, passed:2 };
   var base = {
@@ -9023,28 +9218,26 @@ function inTimeRange(iso, range){
 }
 function renderRecPage(){
   var wrap = document.getElementById("cloudRecWrap");
+  if(!wrap) return;
   if(!CLOUD_USER){ wrap.style.display = "none"; return; }
   wrap.style.display = "";
-  var time = document.getElementById("rcTime").value, cat = document.getElementById("rcCat").value,
-      st = document.getElementById("rcStatus").value;
-  var list = CLOUD_RECS.filter(function(r){
-    if(!inTimeRange(r.updated_at, time)) return false;
-    if(cat && r.category !== cat) return false;
-    if(st && r.status !== st) return false;
-    return true;
-  });
-  var passed = CLOUD_RECS.filter(function(r){return r.status === "passed";}).length;
-  var marked = CLOUD_RECS.filter(function(r){return r.status === "marked";}).length;
-  var done = passed + marked;
+  var bs = computeBoardStats();
+  var rows = bs.rows;
   var accSum = 0, accN = 0;
-  CLOUD_RECS.forEach(function(r){ if(typeof r.accuracy === "number"){ accSum += r.accuracy; accN++; } });
+  rows.forEach(function(r){ if(typeof r.accuracy === "number"){ accSum += r.accuracy; accN++; } });
   var weekAgo = Date.now() - 7*864e5;
-  var weekNew = CLOUD_RECS.filter(function(r){ return new Date(r.updated_at).getTime() >= weekAgo; }).length;
-  document.getElementById("recKpi").innerHTML =
-    '<div class="stat"><div class="v">'+done+'</div><div class="k">已完成题目（去重）</div></div>'+
-    '<div class="stat"><div class="v">'+(CLOUD_RECS.length ? Math.round(passed / CLOUD_RECS.length * 100) : 0)+'<small>%</small></div><div class="k">一次通过率（通过 / 已做题）</div></div>'+
-    '<div class="stat"><div class="v">'+weekNew+'</div><div class="k">近 7 天新增记录</div></div>'+
-    '<div class="stat"><div class="v">'+(accN ? Math.round(accSum / accN) : 0)+'<small>%</small></div><div class="k">平均正确率</div></div>';
+  var weekNew = rows.filter(function(r){
+    var ts = new Date(r.updated_at || (r.date ? r.date + "T00:00:00" : 0)).getTime();
+    return !isNaN(ts) && ts >= weekAgo;
+  }).length;
+  var kpiEl = document.getElementById("recKpi");
+  if(kpiEl){
+    kpiEl.innerHTML =
+      '<div class="stat"><div class="v">'+bs.bankDone+'</div><div class="k">已完成题目（去重）</div></div>'+
+      '<div class="stat"><div class="v">'+bs.firstPassRate+'<small>%</small></div><div class="k">一次通过率</div></div>'+
+      '<div class="stat"><div class="v">'+weekNew+'</div><div class="k">近 7 天新增记录</div></div>'+
+      '<div class="stat"><div class="v">'+(accN ? Math.round(accSum / accN) : 0)+'<small>%</small></div><div class="k">平均正确率</div></div>';
+  }
 
   // 近 14 天趋势（按日期聚合）
   var days = [], idx = {};
@@ -9053,60 +9246,34 @@ function renderRecPage(){
     var key = d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
     idx[key] = days.length; days.push({ key:key, n:0, label:(d.getMonth()+1)+"/"+d.getDate() });
   }
-  CLOUD_RECS.forEach(function(r){
-    var key = String(r.updated_at || "").slice(0,10);
+  rows.forEach(function(r){
+    var key = String(r.updated_at || r.date || "").slice(0,10);
     if(idx[key] !== undefined) days[idx[key]].n++;
   });
   var maxN = Math.max.apply(null, days.map(function(x){return x.n;}).concat([1]));
-  document.getElementById("recTrend").innerHTML = '<div class="rc-trend">' + days.map(function(x){
-    var h = Math.max(2, Math.round(x.n / maxN * 92));
-    return '<div class="rc-col" title="'+x.key+'：'+x.n+' 条"><i style="height:'+h+'px;opacity:'+(x.n?0.9:0.25)+'"></i><em>'+x.label+'</em></div>';
-  }).join("") + '</div>';
-
-  // 分类分布
-  var cats = {}, totalCat = 0;
-  CLOUD_RECS.forEach(function(r){ cats[r.category] = (cats[r.category]||0)+1; totalCat++; });
-  var catArr = Object.keys(cats).map(function(k){return [k,cats[k]];}).sort(function(a,b){return b[1]-a[1];}).slice(0,8);
-  var maxC = Math.max.apply(null, catArr.map(function(x){return x[1];}).concat([1]));
-  document.getElementById("recCats").innerHTML = catArr.length
-    ? catArr.map(function(x){
-        return '<div class="rc-row"><b title="'+esc(x[0])+'">'+esc(x[0])+'</b>'+
-          '<div class="rc-bar"><i style="width:'+Math.round(x[1]/maxC*100)+'%"></i></div><span>'+x[1]+'</span></div>';
-      }).join("")
-    : '<div class="empty">还没有分类数据</div>';
-
-  var sel = document.getElementById("rcCat"), cur = sel.value, allCats = Object.keys(cats).sort();
-  var sig = allCats.join("|");
-  if(sel.dataset.sig !== sig){
-    sel.dataset.sig = sig;
-    sel.innerHTML = '<option value="">全部分类</option>' + allCats.map(function(c){
-      return '<option'+(c===cur?' selected':'')+'>'+esc(c)+'</option>';
-    }).join("");
+  var trendEl = document.getElementById("recTrend");
+  if(trendEl){
+    trendEl.innerHTML = '<div class="rc-trend">' + days.map(function(x){
+      var h = Math.max(2, Math.round(x.n / maxN * 92));
+      return '<div class="rc-col" title="'+x.key+'：'+x.n+' 条"><i style="height:'+h+'px;opacity:'+(x.n?0.9:0.25)+'"></i><em>'+x.label+'</em></div>';
+    }).join("") + '</div>';
   }
 
-  document.getElementById("rcCount").textContent = "筛选后 " + list.length + " 条 / 共 " + CLOUD_RECS.length + " 条";
-  var statusBadge = { passed:'<span class="b b-p2">已通过</span>', marked:'<span class="b b-blue">已标记</span>', failed:'<span class="b b-p1">未通过</span>' };
-  document.getElementById("cloudRecList").innerHTML = list.length ? list.map(function(r){
-    var d = new Date(r.updated_at);
-    var ds = d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")+" "+
-             String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
-    var bankPid = resolveBankProbId(r.problem_id, r.problem_title);
-    var titleHtml = bankPid
-      ? '<button type="button" class="t-open" data-open-prob="'+esc(bankPid)+'">'+esc(r.problem_title)+'</button>'
-      : esc(r.problem_title);
-    var openBtn = bankPid
-      ? '<div class="ops"><button type="button" class="iconbtn open-rec-btn" data-open-prob="'+esc(bankPid)+'" aria-label="打开题目：'+esc(r.problem_title)+'">打开</button></div>'
-      : '';
-    return '<div class="rec"><div class="main"><div class="t">'+titleHtml+' <span style="font-size:11.5px;color:var(--ink3);font-weight:400">'+esc(r.problem_id)+'</span></div>'+
-      '<div class="m">'+(statusBadge[r.status]||'')+'<span class="chip">'+esc(r.category)+'</span><span class="chip">W'+r.week+'</span>'+
-      '<span>正确率 '+r.accuracy+'%</span><span>尝试 '+(r.attempts||1)+' 次</span>'+
-      (r.duration_sec ? '<span>用时 '+Math.max(1,Math.round(r.duration_sec/60))+' 分</span>' : '')+
-      '<span style="color:var(--ink3)">'+ds+'</span></div></div>'+openBtn+'</div>';
-  }).join("") : '<div class="empty">'+(st === "failed" ? "暂无未通过记录" : "暂无符合条件的记录")+'</div>';
+  // 分类分布
+  var cats = {};
+  rows.forEach(function(r){ var c = r.category || r.diff || "其他"; cats[c] = (cats[c]||0)+1; });
+  var catArr = Object.keys(cats).map(function(k){return [k,cats[k]];}).sort(function(a,b){return b[1]-a[1];}).slice(0,8);
+  var maxC = Math.max.apply(null, catArr.map(function(x){return x[1];}).concat([1]));
+  var catsEl = document.getElementById("recCats");
+  if(catsEl){
+    catsEl.innerHTML = catArr.length
+      ? catArr.map(function(x){
+          return '<div class="rc-row"><b title="'+esc(x[0])+'">'+esc(x[0])+'</b>'+
+            '<div class="rc-bar"><i style="width:'+Math.round(x[1]/maxC*100)+'%"></i></div><span>'+x[1]+'</span></div>';
+        }).join("")
+      : '<div class="empty">还没有分类数据</div>';
+  }
 }
-["rcTime","rcCat"].forEach(function(id){
-  document.getElementById(id).addEventListener("change", renderRecPage);
-});
 document.getElementById("rcStatus").addEventListener("change", function(){ renderRecs(); renderRecPage(); });
 async function restoreCloudAuth(){
   if(!cloud) { renderAuthBar(); return; }
