@@ -104,7 +104,7 @@
     transition:background var(--dur-base) ease,color var(--dur-base) ease}
   /* 布局容器：宽屏舒适阅读宽度（≤1480px 居中，1.5x 下 20px 边距视觉等于 30px） */
   .wrap{max-width:1480px;margin:0 auto;padding:0 20px 60px}
-  main.wrap{width:100%;padding:20px 20px 0;transition:padding .36s cubic-bezier(.22,1,.36,1)}
+  main.wrap{width:100%;padding:20px 20px 36px;transition:padding .36s cubic-bezier(.22,1,.36,1)}
   code{background:var(--soft);border:1px solid var(--line);border-radius:5px;padding:1.5px 6px;
     font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;font-size:12.5px;color:#be185d}
   body.dark code{color:#f472b6;background:var(--surface-2);border-color:var(--line)}
@@ -700,7 +700,6 @@
     html.prob-detail-open{overflow:hidden}
     body.prob-detail-open{height:var(--pd-vp-h,calc(100vh / var(--page-zoom)));min-height:0;overflow:hidden}
     body.prob-detail-open > main.wrap{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding:12px 20px 12px;overflow:hidden}
-    body.prob-detail-open > footer.foot{display:none}
     body.prob-detail-open #p-prob.on.is-solving{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding-top:0;animation:none}
     body.prob-detail-open #probDetail{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden}
     body.prob-detail-open .pd-grid{flex:1 1 auto;min-height:0;height:100%;overflow:hidden}
@@ -874,12 +873,9 @@
   .kc-row span{text-align:right;color:var(--ink-4);font-size:11.5px;font-family:ui-monospace,Consolas,monospace;font-variant-numeric:tabular-nums}
   @media(max-width:900px){ .mem-grid{grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 16px 0} .mem-cell{padding:8px 10px} .mem-cell .v{font-size:19px}
     .kc-row{grid-template-columns:86px 1fr 52px} .kc-row .next{display:none} }
-  .foot{border-top:1px solid var(--line);margin-top:32px;padding:16px 0 24px;font-size:11.5px;color:var(--ink-4)}
-  .foot .wrap{padding-top:0;padding-bottom:0;display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
   @media(max-width:900px){
     .wrap{padding-left:16px;padding-right:16px}
     main.wrap{padding:16px 16px 40px}
-    .foot{padding-left:16px;padding-right:16px}
     .topbar .wrap{height:56px;gap:10px}
     .brand{font-size:14.5px;gap:8px;white-space:nowrap;min-width:0}
     .brand > span:not(.brand-logo-box){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -1903,13 +1899,6 @@
 </section>
 
 </main>
-
-<footer class="foot">
-  <div class="wrap">
-    <span id="footData"></span>
-    <span>第十八届蓝桥杯 · Python 组 · 省赛 2027-04-10</span>
-  </div>
-</footer>
 
 <!-- 记录弹窗 -->
 <div class="mask" id="mask">
