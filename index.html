@@ -559,8 +559,13 @@
   .rec:hover{border-color:var(--line-strong);box-shadow:var(--shadow-md)}
   .rec .main{flex:1;min-width:0}
   .rec .t{font-weight:650;font-size:14px}
+  .rec .t-open{background:none;border:0;padding:0;margin:0;font:inherit;font-weight:650;color:var(--ink);
+    cursor:pointer;text-align:left;transition:color var(--dur-fast) ease}
+  .rec .t-open:hover{color:var(--accent);text-decoration:underline}
   .rec .m{font-size:12px;color:var(--ink3);margin-top:4px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-  .rec .ops{display:flex;gap:6px;flex:0 0 auto}
+  .rec .ops{display:flex;gap:6px;flex:0 0 auto;align-items:center}
+  .rec .ops .open-rec-btn{background:var(--accent-soft);border-color:rgba(37,99,235,.22);color:var(--accent);font-weight:600}
+  .rec .ops .open-rec-btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
   .iconbtn{background:var(--surface-2);border:1px solid var(--line);border-radius:7px;color:var(--ink-2);cursor:pointer;font-size:12px;padding:4px 10px;font-family:inherit;transition:all var(--dur-fast) ease}
   .iconbtn:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
   .iconbtn.del:hover{color:var(--danger);border-color:var(--danger);background:var(--red-l)}
@@ -828,6 +833,7 @@
   .focus .redline svg{flex:0 0 auto}
   .callout{display:flex;align-items:center;gap:10px;padding:0 16px;min-height:48px;background:var(--surface);
     border:1px solid var(--line);border-radius:var(--radius);font-size:12.5px;color:var(--ink-2);cursor:pointer;width:100%;text-align:left;font-family:inherit;box-shadow:var(--shadow);transition:border-color var(--dur-fast) ease,background var(--dur-fast) ease}
+  .callout[hidden],.callout-detail[hidden]{display:none !important}
   .callout:hover{border-color:var(--line-strong);background:var(--surface-2)}
   .callout svg.ic{color:var(--accent);flex:0 0 auto}
   .callout b{font-weight:600;color:var(--ink)}
@@ -1582,14 +1588,14 @@
     </section>
   </div>
 
-  <button class="callout" id="examCallout" type="button" aria-expanded="false" aria-controls="calloutDetail">
+  <button class="callout" id="examCallout" type="button" aria-expanded="false" aria-controls="calloutDetail" hidden>
     <svg class="ic" width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6" stroke="currentColor" stroke-width="1.3"/><path d="M8 7.2v3.4M8 5.3v.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
     <span><b>考场作战图：</b>先拿 A、B（40 分钟）→ 再啃 C、D（20 分）→ 30 分保底后再碰 E–H</span>
     <span class="tail" id="calloutTail">展开
       <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="m3 4.5 3 3 3-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
     </span>
   </button>
-  <div class="callout-detail" id="calloutDetail">
+  <div class="callout-detail" id="calloutDetail" hidden>
     <p><b>进场 0–10 分钟：</b>通读全卷，标 ★ / ★★ / ★★★，先判断哪些题属于「填空 + C、D」。</p>
     <p><b>0–50 分钟：</b>填空 A、B 必须拿满，卡住就标记跳过。</p>
     <p><b>50–115 分钟：</b>啃 C、D（简单编程），先写暴力跑通样例再优化。</p>
@@ -1620,7 +1626,6 @@
     <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:4px 0 10px">
       <select id="rcTime" style="width:130px" aria-label="按时间筛选"><option value="all">全部时间</option><option value="7">近 7 天</option><option value="30">近 30 天</option><option value="month">本月</option></select>
       <select id="rcCat" style="width:150px" aria-label="按题目分类筛选"><option value="">全部分类</option></select>
-      <select id="rcStatus" style="width:130px" aria-label="按完成状态筛选"><option value="">全部状态</option><option value="passed">已通过</option><option value="marked">已标记完成</option><option value="failed">未通过</option></select>
       <span id="rcCount" style="margin-left:auto;font-size:12.5px;color:var(--ink3)"></span>
     </div>
     <div id="cloudRecList"></div>
@@ -1634,6 +1639,7 @@
   <h2 style="margin-top:24px"><span class="n">记</span>刷题记录</h2>
   <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px">
     <button class="btn" id="btnAddRec">＋ 记录一道题</button>
+    <select id="rcStatus" style="width:120px" aria-label="按完成状态筛选"><option value="">全部状态</option><option value="passed">已通过</option><option value="marked">已标记完成</option><option value="failed" selected>未通过</option></select>
     <select id="fltDiff" style="width:110px" aria-label="按难度筛选"><option value="">全部难度</option><option>入门</option><option>普及−</option><option>普及/提高−</option><option>真题</option></select>
     <select id="fltMaster" style="width:120px" aria-label="按掌握度筛选"><option value="">全部掌握度</option><option>独立AC</option><option>看题解懂</option><option>需重做</option></select>
     <input id="fltKw" placeholder="搜题名 / 考点…" style="width:180px" aria-label="搜索题名或考点关键词">
@@ -2710,6 +2716,18 @@ function renderDash(){
   var stages = PHASES.map(function(p){ return { name:p.n, w:p.w, d:p.d, a:p.a, b:p.b }; });
   var curIdx = stages.findIndex(function(s){ return cw >= s.a && cw <= s.b; });
   if(curIdx < 0) curIdx = cw < 0 ? 0 : stages.length - 1;
+  var lastPhase = PHASES[PHASES.length - 1];
+  var isLastPhase = !!(lastPhase && cw >= lastPhase.a);
+  var examBtn = document.getElementById("examCallout");
+  var examDet = document.getElementById("calloutDetail");
+  if(examBtn) examBtn.hidden = !isLastPhase;
+  if(examDet){
+    examDet.hidden = !isLastPhase;
+    if(!isLastPhase){
+      examDet.classList.remove("on");
+      if(examBtn) examBtn.setAttribute("aria-expanded", "false");
+    }
+  }
   var pct = Math.round(ps.done / ps.total * 100);
   document.getElementById("stageTotal").textContent = "总进度 " + pct + "% · " + ps.done + "/" + ps.total + " 题";
   document.getElementById("stageList").innerHTML = stages.map(function(s, i){
@@ -2851,28 +2869,64 @@ function masterBadge(m){
   if(m==="看题解懂") return '<span class="b b-p1">看题解懂</span>';
   return '<span class="b b-p0">需重做</span>';
 }
+function resolveBankProbId(pid, name){
+  if(pid && PROB_CONTENT[pid]) return pid;
+  var upPid = String(pid || "").trim().toUpperCase();
+  if(upPid && PROB_CONTENT[upPid]) return upPid;
+  var txt = String(name || "");
+  var m = /\b(P\d+)\b/i.exec(txt);
+  if(m && PROB_CONTENT[m[1].toUpperCase()]) return m[1].toUpperCase();
+  var hit = PROBS.find(function(p){
+    return PROB_CONTENT[p[1]] && (txt.toUpperCase().indexOf(p[1].toUpperCase()) >= 0 || (p[2] && txt.indexOf(p[2]) >= 0));
+  });
+  return hit ? hit[1] : "";
+}
+function rowMatchesRecStatus(r, st){
+  if(!st) return true;
+  if(st === "failed") return r.status === "failed" || (r.status === "manual" && r.master === "需重做");
+  if(st === "passed") return r.status === "passed" || (r.status === "manual" && r.master === "独立AC");
+  if(st === "marked") return r.status === "marked" || (r.status === "manual" && r.master === "看题解懂");
+  return r.status === st;
+}
+window.openProbFromRec = function(pid){
+  if(!pid || !PROB_CONTENT[pid]) return;
+  var probTab = document.querySelector('#tabs button[data-t="prob"]');
+  if(probTab) activateTab(probTab, false);
+  openProb(pid);
+};
 function renderRecs(){
+  var stEl = document.getElementById("rcStatus"), st = stEl ? stEl.value : "failed";
   var fd=document.getElementById("fltDiff").value, fm=document.getElementById("fltMaster").value,
       kw=document.getElementById("fltKw").value.trim().toLowerCase();
   var rows = allPracticeRows();
   var list = rows.filter(function(r){
+    if(st && !rowMatchesRecStatus(r, st)) return false;
     if(fd && r.diff!==fd) return false;
     if(fm && r.master!==fm) return false;
-    if(kw && ((r.name+" "+r.pid+" "+r.tag).toLowerCase().indexOf(kw)<0)) return false;
+    if(kw && ((r.name+" "+(r.pid||"")+" "+r.tag).toLowerCase().indexOf(kw)<0)) return false;
     return true;
   });
   /* 十八发：统计卡 / 导航徽章 / 列表条数统一以 allPracticeRows() 为唯一口径 */
   document.getElementById("r-total").textContent = rows.length;
   document.getElementById("r-ac").textContent = rows.filter(function(r){ return r.master==="独立AC" || r.status==="passed"; }).length;
-  document.getElementById("r-redo").textContent = rows.filter(function(r){ return r.master==="需重做" && r.status !== "passed"; }).length;
+  document.getElementById("r-redo").textContent = rows.filter(function(r){ return (r.status==="failed" || r.master==="需重做") && r.status !== "passed"; }).length;
   var el = document.getElementById("recList");
-  if(!list.length){ el.innerHTML='<div class="empty">还没有记录。站内做题会自动出现在这里，也可以点「＋ 记录一道题」补一笔站外题。</div>'; return; }
+  if(!list.length){
+    var emptyTxt = st === "failed" ? "暂无未通过记录" : (st === "passed" ? "暂无已通过记录" : (st === "marked" ? "暂无已标记完成记录" : (rows.length ? "暂无符合条件的记录" : "暂无刷题记录")));
+    el.innerHTML='<div class="empty">'+emptyTxt+'</div>';
+    return;
+  }
   el.innerHTML = list.map(function(r){
+    var bankPid = resolveBankProbId(r.pid, r.name);
+    var openBtn = bankPid ? '<button type="button" class="iconbtn open-rec-btn" data-open-prob="'+esc(bankPid)+'" aria-label="打开题目：'+esc(r.name)+'">打开</button>' : '';
     var ops = r.auto
-      ? '<div class="ops"><span class="chip">站内自动</span></div>'
-      : '<div class="ops"><button class="iconbtn" aria-label="编辑记录：'+esc(r.name)+'" onclick="editRec(\''+esc(r.id)+'\')">编辑</button>'+
+      ? '<div class="ops">'+openBtn+'</div>'
+      : '<div class="ops">'+openBtn+'<button class="iconbtn" aria-label="编辑记录：'+esc(r.name)+'" onclick="editRec(\''+esc(r.id)+'\')">编辑</button>'+
         '<button class="iconbtn del" aria-label="删除记录：'+esc(r.name)+'" onclick="delRec(\''+esc(r.id)+'\')">删</button></div>';
-    return '<div class="rec"><div class="main"><div class="t">'+esc(r.name)+(r.pid?' <span class="chip">'+esc(r.pid)+'</span>':'')+'</div>'+
+    var titleHtml = bankPid
+      ? '<button type="button" class="t-open" data-open-prob="'+esc(bankPid)+'">'+esc(r.name)+'</button>'
+      : esc(r.name);
+    return '<div class="rec"><div class="main"><div class="t">'+titleHtml+(r.pid?' <span class="chip">'+esc(r.pid)+'</span>':'')+'</div>'+
       '<div class="m"><span class="b b-blue">'+esc(r.diff||"站内")+'</span>'+masterBadge(r.master)+
       '<span class="chip">'+esc(r.src||"")+'</span><span>'+esc(r.date||"")+'</span>'+
       (r.tag?'<span style="color:var(--ink3)">#'+esc(r.tag).split(/[,，]/).join(' #')+'</span>':'')+'</div>'+
@@ -2890,6 +2944,15 @@ window.delRec=async function(id){
 };
 ["fltDiff","fltMaster","fltKw"].forEach(function(id){
   document.getElementById(id).addEventListener("input", renderRecs);
+});
+["recList","cloudRecList"].forEach(function(listId){
+  var listEl = document.getElementById(listId);
+  if(!listEl) return;
+  listEl.addEventListener("click", function(e){
+    var btn = e.target.closest("[data-open-prob]");
+    if(!btn) return;
+    openProbFromRec(btn.getAttribute("data-open-prob"));
+  });
 });
 
 /* ================= 题库（逐周精选题单，题目链接到资源导航主站） ================= */
@@ -8946,7 +9009,7 @@ async function recordPractice(problemId, status, accuracy, durationSec, answer){
       }
     }catch(e){ /* 云端失败不影响本地记录 */ }
   }
-  try{ updateNavBadges(); renderDash(); }catch(e){}
+  try{ updateNavBadges(); renderDash(); renderRecs(); }catch(e){}
   return true;
 }
 
@@ -9038,16 +9101,24 @@ function renderRecPage(){
     var d = new Date(r.updated_at);
     var ds = d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")+" "+
              String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");
-    return '<div class="rec"><div class="main"><div class="t">'+esc(r.problem_title)+' <span style="font-size:11.5px;color:var(--ink3);font-weight:400">'+esc(r.problem_id)+'</span></div>'+
+    var bankPid = resolveBankProbId(r.problem_id, r.problem_title);
+    var titleHtml = bankPid
+      ? '<button type="button" class="t-open" data-open-prob="'+esc(bankPid)+'">'+esc(r.problem_title)+'</button>'
+      : esc(r.problem_title);
+    var openBtn = bankPid
+      ? '<div class="ops"><button type="button" class="iconbtn open-rec-btn" data-open-prob="'+esc(bankPid)+'" aria-label="打开题目：'+esc(r.problem_title)+'">打开</button></div>'
+      : '';
+    return '<div class="rec"><div class="main"><div class="t">'+titleHtml+' <span style="font-size:11.5px;color:var(--ink3);font-weight:400">'+esc(r.problem_id)+'</span></div>'+
       '<div class="m">'+(statusBadge[r.status]||'')+'<span class="chip">'+esc(r.category)+'</span><span class="chip">W'+r.week+'</span>'+
       '<span>正确率 '+r.accuracy+'%</span><span>尝试 '+(r.attempts||1)+' 次</span>'+
       (r.duration_sec ? '<span>用时 '+Math.max(1,Math.round(r.duration_sec/60))+' 分</span>' : '')+
-      '<span style="color:var(--ink3)">'+ds+'</span></div></div></div>';
-  }).join("") : '<div class="empty">该筛选条件下还没有记录。去题库做一道题，通过后会自动出现在这里。</div>';
+      '<span style="color:var(--ink3)">'+ds+'</span></div></div>'+openBtn+'</div>';
+  }).join("") : '<div class="empty">'+(st === "failed" ? "暂无未通过记录" : "暂无符合条件的记录")+'</div>';
 }
-["rcTime","rcCat","rcStatus"].forEach(function(id){
+["rcTime","rcCat"].forEach(function(id){
   document.getElementById(id).addEventListener("change", renderRecPage);
 });
+document.getElementById("rcStatus").addEventListener("change", function(){ renderRecs(); renderRecPage(); });
 async function restoreCloudAuth(){
   if(!cloud) { renderAuthBar(); return; }
   try{
