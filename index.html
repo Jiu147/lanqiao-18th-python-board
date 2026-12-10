@@ -98,17 +98,49 @@
     *,*::before,*::after{transition:none !important;animation:none !important;scroll-behavior:auto !important}
   }
   body{margin:0;background:var(--bg);color:var(--ink);
+    display:flex;flex-direction:column;
     font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
     font-size:14.5px;line-height:1.65;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
     transition:background var(--dur-base) ease,color var(--dur-base) ease}
   /* 布局容器：宽屏舒适阅读宽度（≤1480px 居中，1.5x 下 20px 边距视觉等于 30px） */
   .wrap{max-width:1480px;margin:0 auto;padding:0 20px 60px}
-  main.wrap{width:100%;padding:20px 20px 0}
+  main.wrap{width:100%;padding:20px 20px 0;transition:padding .36s cubic-bezier(.22,1,.36,1)}
   code{background:var(--soft);border:1px solid var(--line);border-radius:5px;padding:1.5px 6px;
     font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;font-size:12.5px;color:#be185d}
   body.dark code{color:#f472b6;background:var(--surface-2);border-color:var(--line)}
   a{color:var(--accent);text-decoration:none;transition:color var(--dur-fast) ease}
   a:hover{color:var(--accent-h);text-decoration:underline}
+
+  /* ===== 顶栏与导航外层折叠壳（答题专注模式丝滑收起，平时 overflow:visible 保下拉菜单不裁切） ===== */
+  .site-chrome{
+    position:sticky;top:-65px;z-index:50;width:100%;flex:0 0 auto;
+    display:grid;grid-template-rows:1fr;
+    opacity:1;visibility:visible;
+    transition:grid-template-rows .36s cubic-bezier(.22,1,.36,1), opacity .28s cubic-bezier(.22,1,.36,1), visibility 0s linear 0s;
+  }
+  .site-chrome-inner{
+    min-height:0;overflow:visible;
+    transform:translateY(0);opacity:1;
+    transition:transform .36s cubic-bezier(.22,1,.36,1), opacity .26s cubic-bezier(.22,1,.36,1);
+    will-change:transform,opacity;
+  }
+  body.prob-detail-open .site-chrome{
+    top:0;grid-template-rows:0fr;opacity:0;pointer-events:none;visibility:hidden;
+    transition:grid-template-rows .36s cubic-bezier(.22,1,.36,1), opacity .24s cubic-bezier(.22,1,.36,1), visibility 0s linear .36s;
+  }
+  body.prob-detail-open .site-chrome-inner{
+    overflow:hidden;transform:translateY(-14px);opacity:0;
+  }
+  body.chrome-animating .site-chrome-inner{
+    overflow:hidden;
+  }
+  .site-chrome .topbar,.site-chrome .tabs-wrap{
+    transition:opacity .26s cubic-bezier(.22,1,.36,1);
+  }
+  body.prob-detail-open .site-chrome .topbar,
+  body.prob-detail-open .site-chrome .tabs-wrap{
+    opacity:0;pointer-events:none;
+  }
 
   /* ===== 顶栏（现代玻璃拟态 + 精致品牌徽章与工具交互） ===== */
   .topbar{
@@ -593,7 +625,11 @@
   .pb-wk .cnt{margin-left:auto;font-size:11.5px;color:var(--ink3);font-weight:400}
 
   /* problem detail（左右分栏固定作答区：左侧独立滚动读题，右侧作答区始终不动） */
-  #probDetail{scroll-margin-top:68px}
+  @keyframes pdDetailIn{
+    0%{opacity:0;transform:translateY(8px)}
+    100%{opacity:1;transform:translateY(0)}
+  }
+  #probDetail{scroll-margin-top:68px;animation:pdDetailIn .3s cubic-bezier(.22,1,.36,1)}
   .pd-top{display:flex;align-items:center;gap:10px;margin-bottom:8px;min-height:32px;flex-wrap:wrap}
   .pd-top .back{display:inline-flex;align-items:center;gap:4px;height:28px;padding:0 11px;border-radius:8px;
     border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:12.5px;font-weight:500;font-family:inherit;
@@ -657,20 +693,22 @@
   body.dark .pd-problem-scroll,body.dark .pd-answer-body,body.dark .pd-out{scrollbar-color:rgba(148,163,184,.3) transparent}
   body.dark .pd-problem-scroll::-webkit-scrollbar-thumb,body.dark .pd-answer-body::-webkit-scrollbar-thumb,body.dark .pd-out::-webkit-scrollbar-thumb{background:rgba(148,163,184,.25)}
   body.dark .pd-problem-scroll::-webkit-scrollbar-thumb:hover,body.dark .pd-answer-body::-webkit-scrollbar-thumb:hover,body.dark .pd-out::-webkit-scrollbar-thumb:hover{background:rgba(148,163,184,.45)}
+  #p-prob.is-solving{padding-top:0}
+  #p-prob.is-solving > .pq-head{display:none}
   @media(min-width:901px){
     html.prob-detail-open{overflow:hidden}
-    body.prob-detail-open{height:var(--pd-vp-h,calc(100vh / var(--page-zoom)));overflow:hidden;display:flex;flex-direction:column}
-    body.prob-detail-open > .topbar,body.prob-detail-open > .tabs-wrap{flex:0 0 auto}
-    body.prob-detail-open > main.wrap{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding:8px 20px 10px;overflow:hidden}
+    body.prob-detail-open{height:var(--pd-vp-h,calc(100vh / var(--page-zoom)));min-height:0;overflow:hidden}
+    body.prob-detail-open > main.wrap{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding:12px 20px 12px;overflow:hidden}
     body.prob-detail-open > footer.foot{display:none}
     body.prob-detail-open #p-prob.on.is-solving{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;padding-top:0;animation:none}
-    body.prob-detail-open #p-prob.is-solving > .pq-head{display:none}
     body.prob-detail-open #probDetail{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;overflow:hidden}
     body.prob-detail-open .pd-grid{flex:1 1 auto;min-height:0;height:100%;overflow:hidden}
     body.prob-detail-open .pd-problem-pane,body.prob-detail-open .pd-answer-pane{height:100%}
     body.pd-resizing{cursor:col-resize !important;user-select:none !important}
   }
   @media(max-width:900px){
+    .site-chrome{top:-57px}
+    body.prob-detail-open > main.wrap{padding-top:10px}
     .pd-top .pd-split-hint,.pd-resizer{display:none}
     .pd-grid{display:flex;flex-direction:column;gap:12px;height:auto;overflow:visible}
     .pd-card.pd-problem-pane,.pd-problem-scroll,.pd-answer-pane,.pd-answer-body{height:auto;overflow:visible}
@@ -1386,6 +1424,7 @@
 <body>
 <a class="skip-link" href="#main-content">跳至主内容</a>
 
+<div class="site-chrome" id="siteChrome"><div class="site-chrome-inner" id="siteChromeInner">
 <header class="topbar">
   <div class="wrap">
     <div class="brand" id="topBrand" title="点击返回仪表盘首页">
@@ -1472,6 +1511,7 @@
     </div>
   </div>
 </div>
+</div></div>
 
 <main class="wrap" id="main-content">
 
@@ -6725,6 +6765,18 @@ document.getElementById("pdNote").addEventListener("input", function(e){
   save();
 });
 
+var _chromeAnimTimer = null;
+var _chromeEndHandler = null;
+function finishChromeExpand(){
+  if(_chromeAnimTimer){ clearTimeout(_chromeAnimTimer); _chromeAnimTimer = null; }
+  var chrome = document.getElementById("siteChrome");
+  if(chrome && _chromeEndHandler){
+    chrome.removeEventListener("transitionend", _chromeEndHandler);
+    _chromeEndHandler = null;
+  }
+  document.body.classList.remove("chrome-animating");
+  if(typeof updateTabSlider === "function") updateTabSlider();
+}
 function syncPdSplitHeight(){
   var open = document.body.classList.contains("prob-detail-open");
   if(!open || window.innerWidth <= 900){
@@ -6741,16 +6793,62 @@ function syncPdSplitHeight(){
 function syncProbSolvingLayout(){
   var probPane = document.getElementById("p-prob");
   var detail = document.getElementById("probDetail");
+  var chrome = document.getElementById("siteChrome");
   var solving = !!(detail && detail.style.display !== "none");
   if(probPane) probPane.classList.toggle("is-solving", solving);
   var activeSolving = !!(solving && probPane && probPane.classList.contains("on"));
-  document.documentElement.classList.toggle("prob-detail-open", activeSolving);
-  document.body.classList.toggle("prob-detail-open", activeSolving);
+  var wasSolving = document.body.classList.contains("prob-detail-open");
   if(activeSolving){
+    if(_chromeAnimTimer){ clearTimeout(_chromeAnimTimer); _chromeAnimTimer = null; }
+    if(chrome && _chromeEndHandler){
+      chrome.removeEventListener("transitionend", _chromeEndHandler);
+      _chromeEndHandler = null;
+    }
+    document.body.classList.remove("chrome-animating");
+    if(typeof toggleAcctMenu === "function") toggleAcctMenu(false);
+    if(typeof toggleTools === "function") toggleTools(false);
+    if(!wasSolving) window.scrollTo({top:0, behavior:"instant"});
+    document.documentElement.classList.add("prob-detail-open");
+    document.body.classList.add("prob-detail-open");
+    if(chrome){
+      chrome.setAttribute("aria-hidden", "true");
+      try{ chrome.inert = true; }catch(_){}
+    }
     syncPdSplitHeight();
     requestAnimationFrame(syncPdSplitHeight);
   }else{
+    if(wasSolving){
+      document.body.classList.add("chrome-animating");
+    }
+    document.documentElement.classList.remove("prob-detail-open");
+    document.body.classList.remove("prob-detail-open");
     document.documentElement.style.removeProperty("--pd-vp-h");
+    if(chrome){
+      chrome.removeAttribute("aria-hidden");
+      try{ chrome.inert = false; }catch(_){}
+    }
+    if(wasSolving){
+      if(_chromeAnimTimer){ clearTimeout(_chromeAnimTimer); _chromeAnimTimer = null; }
+      if(chrome && _chromeEndHandler){
+        chrome.removeEventListener("transitionend", _chromeEndHandler);
+        _chromeEndHandler = null;
+      }
+      var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if(reduced || !chrome){
+        requestAnimationFrame(finishChromeExpand);
+      }else{
+        _chromeEndHandler = function(e){
+          if(e.target === chrome && e.propertyName === "grid-template-rows"){
+            finishChromeExpand();
+          }
+        };
+        chrome.addEventListener("transitionend", _chromeEndHandler);
+        _chromeAnimTimer = setTimeout(finishChromeExpand, 420);
+        requestAnimationFrame(function(){
+          if(typeof updateTabSlider === "function") updateTabSlider();
+        });
+      }
+    }
   }
 }
 (function initPdResizer(){
