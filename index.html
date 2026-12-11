@@ -605,17 +605,16 @@
   .modal h3{margin:0 0 4px;font-size:16.5px;font-weight:650;letter-spacing:-.01em}
 
   /* records */
-  .rec{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:12px 15px;margin:8px 0;box-shadow:var(--shadow);transition:border-color var(--dur-fast) ease,box-shadow var(--dur-fast) ease}
+  .rec{display:flex;gap:12px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:11px;padding:12px 15px;margin:8px 0;box-shadow:var(--shadow);transition:border-color var(--dur-fast) ease,background var(--dur-fast) ease,box-shadow var(--dur-fast) ease}
   .rec:hover{border-color:var(--line-strong);box-shadow:var(--shadow-md)}
+  .rec.rec-clickable{cursor:pointer}
+  .rec.rec-clickable:hover{border-color:var(--accent);background:var(--accent-soft);box-shadow:var(--shadow-md)}
+  .rec.rec-clickable:hover .t{color:var(--accent)}
+  .rec.rec-clickable:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   .rec .main{flex:1;min-width:0}
-  .rec .t{font-weight:650;font-size:14px}
-  .rec .t-open{background:none;border:0;padding:0;margin:0;font:inherit;font-weight:650;color:var(--ink);
-    cursor:pointer;text-align:left;transition:color var(--dur-fast) ease}
-  .rec .t-open:hover{color:var(--accent);text-decoration:underline}
+  .rec .t{font-weight:650;font-size:14px;transition:color var(--dur-fast) ease}
   .rec .m{font-size:12px;color:var(--ink3);margin-top:4px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
   .rec .ops{display:flex;gap:6px;flex:0 0 auto;align-items:center}
-  .rec .ops .open-rec-btn{background:var(--accent-soft);border-color:rgba(37,99,235,.22);color:var(--accent);font-weight:600}
-  .rec .ops .open-rec-btn:hover{background:var(--accent);border-color:var(--accent);color:#fff}
   .iconbtn{background:var(--surface-2);border:1px solid var(--line);border-radius:7px;color:var(--ink-2);cursor:pointer;font-size:12px;padding:4px 10px;font-family:inherit;transition:all var(--dur-fast) ease}
   .iconbtn:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
   .iconbtn.del:hover{color:var(--danger);border-color:var(--danger);background:var(--red-l)}
@@ -1012,9 +1011,9 @@
     --pq-spec:#a78bfa; --pq-spec-bg:rgba(139,92,246,.15);
     --pq-shadow:var(--shadow);
   }
-  #p-prob .pq-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:2px 0 18px}
-  #p-prob .pq-head-main{flex:1;min-width:260px}
-  #p-prob .pq-title-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0 0 8px}
+  #p-prob .pq-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 14px}
+  #p-prob .pq-head-main{flex:1;min-width:160px;display:flex;align-items:center}
+  #p-prob .pq-title-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:0}
   #p-prob .pq-title{font-size:22px;line-height:1.3;font-weight:600;letter-spacing:-.01em;margin:0;color:var(--pq-ink)}
   #p-prob .pq-qual-badge{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--pq-accent-bg);color:var(--pq-accent);cursor:pointer;border:1px solid transparent;font-family:inherit}
   #p-prob .pq-qual-badge.pass{background:var(--pq-easy-bg);color:var(--pq-easy)}
@@ -1597,12 +1596,6 @@
 
 <!-- ============ 仪表盘 ============ -->
 <section class="tabpane on" id="p-dash" role="tabpanel" aria-labelledby="tab-dash" tabindex="0">
-  <div class="pagehead">
-    <div>
-      <h1>仪表盘</h1>
-    </div>
-  </div>
-
   <section class="card today" aria-labelledby="todayTitle">
     <div class="today-main">
       <div class="eyebrow"><span class="live" aria-hidden="true"></span><span id="d-date">今天 · W0</span></div>
@@ -1670,9 +1663,6 @@
 
 <!-- ============ 刷题记录 ============ -->
 <section class="tabpane" id="p-rec" role="tabpanel" aria-labelledby="tab-rec" tabindex="0">
-  <div class="pagehead">
-    <div><h1>刷题记录</h1></div>
-  </div>
   <!-- 账号与云端同步 -->
   <div class="card" id="recAuthBar" style="margin-top:0"></div>
 
@@ -1696,8 +1686,7 @@
     <div id="kcList"></div>
   </section>
 
-  <h2 style="margin-top:24px"><span class="n">记</span>刷题记录</h2>
-  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px">
+  <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:14px 0 8px">
     <button class="btn" id="btnAddRec">＋ 记录一道题</button>
     <select id="rcStatus" style="width:120px" aria-label="按完成状态筛选"><option value="">全部状态</option><option value="passed">已通过</option><option value="marked">已标记完成</option><option value="failed" selected>未通过</option></select>
     <select id="fltDiff" style="width:110px" aria-label="按难度筛选"><option value="">全部难度</option><option>入门</option><option>普及−</option><option>普及/提高−</option><option>真题</option></select>
@@ -1718,7 +1707,6 @@
   <div class="pq-head">
     <div class="pq-head-main">
       <div class="pq-title-row">
-        <h2 class="pq-title">题库</h2>
         <button type="button" class="pq-qual-badge" id="btnOpenMeasure" title="编程能力摸底测试（选择题 + 代码挖空题）"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8.8 2 3.6 9h4l-.8 5 5.6-7h-4L8.8 2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>能力测评：未定级</button>
       </div>
     </div>
@@ -1914,9 +1902,6 @@
 
 <!-- ============ 周计划 ============ -->
 <section class="tabpane" id="p-week" role="tabpanel" aria-labelledby="tab-week" tabindex="0">
-  <div class="pagehead">
-    <div><h1>周计划</h1></div>
-  </div>
   <section class="card focus" aria-labelledby="focusTitle" style="margin-bottom:14px">
     <div class="card-h" style="display:flex;align-items:center;gap:10px;padding:14px 20px 0">
       <h3 id="focusTitle" style="font-size:15px;font-weight:600;margin:0">本周聚焦</h3>
@@ -1942,25 +1927,16 @@
 
 <!-- ============ 模板库 ============ -->
 <section class="tabpane" id="p-tpl" role="tabpanel" aria-labelledby="tab-tpl" tabindex="0">
-  <div class="pagehead">
-    <div><h1>模板库</h1></div>
-  </div>
   <div class="g2" id="tplList"></div>
 </section>
 
 <!-- ============ 目标验收 ============ -->
 <section class="tabpane" id="p-goal" role="tabpanel" aria-labelledby="tab-goal" tabindex="0">
-  <div class="pagehead">
-    <div><h1>目标验收</h1></div>
-  </div>
   <div id="goalList"></div>
 </section>
 
 <!-- ============ 资源导航 ============ -->
 <section class="tabpane" id="p-res" role="tabpanel" aria-labelledby="tab-res" tabindex="0">
-  <div class="pagehead">
-    <div><h1>资源导航</h1></div>
-  </div>
   <div class="g2">
     <a class="site" href="https://dasai.lanqiao.cn" target="_blank" rel="noopener" aria-label="蓝桥杯大赛官网（新窗口打开）">
       <div class="hd"><span class="ico" style="background:#2f6fd0">官</span><div><div class="nm">蓝桥杯大赛官网</div><div class="url">dasai.lanqiao.cn</div></div></div>
@@ -1988,9 +1964,6 @@
 
 <!-- ============ 时间轴 ============ -->
 <section class="tabpane" id="p-tl" role="tabpanel" aria-labelledby="tab-tl" tabindex="0">
-  <div class="pagehead">
-    <div><h1>时间轴</h1></div>
-  </div>
   <div class="card" id="tlList"></div>
 </section>
 
@@ -3142,15 +3115,14 @@ function renderRecs(){
   }
   el.innerHTML = list.map(function(r){
     var bankPid = resolveBankProbId(r.pid, r.name);
-    var openBtn = bankPid ? '<button type="button" class="iconbtn open-rec-btn" data-open-prob="'+esc(bankPid)+'" aria-label="打开题目：'+esc(r.name)+'">打开</button>' : '';
     var ops = r.auto
-      ? '<div class="ops">'+openBtn+'</div>'
-      : '<div class="ops">'+openBtn+'<button class="iconbtn" aria-label="编辑记录：'+esc(r.name)+'" onclick="editRec(\''+esc(r.id)+'\')">编辑</button>'+
+      ? ''
+      : '<div class="ops"><button class="iconbtn" aria-label="编辑记录：'+esc(r.name)+'" onclick="editRec(\''+esc(r.id)+'\')">编辑</button>'+
         '<button class="iconbtn del" aria-label="删除记录：'+esc(r.name)+'" onclick="delRec(\''+esc(r.id)+'\')">删</button></div>';
-    var titleHtml = bankPid
-      ? '<button type="button" class="t-open" data-open-prob="'+esc(bankPid)+'">'+esc(r.name)+'</button>'
-      : esc(r.name);
-    return '<div class="rec"><div class="main"><div class="t">'+titleHtml+(r.pid?' <span class="chip">'+esc(r.pid)+'</span>':'')+'</div>'+
+    var rowAttrs = bankPid
+      ? ' class="rec rec-clickable" data-open-prob="'+esc(bankPid)+'" tabindex="0" role="button" aria-label="打开题目：'+esc(r.name)+'"'
+      : ' class="rec"';
+    return '<div'+rowAttrs+'><div class="main"><div class="t">'+esc(r.name)+(r.pid?' <span class="chip">'+esc(r.pid)+'</span>':'')+'</div>'+
       '<div class="m"><span class="b b-blue">'+esc(r.diff||"站内")+'</span>'+masterBadge(r.master)+
       '<span class="chip">'+esc(r.src||"")+'</span><span>'+esc(r.date||"")+'</span>'+
       (r.tag?'<span style="color:var(--ink3)">#'+esc(r.tag).split(/[,，]/).join(' #')+'</span>':'')+'</div>'+
@@ -3181,9 +3153,18 @@ if(_recListEl){
       if(typeof renderRecPage === "function") renderRecPage();
       return;
     }
-    var btn = e.target.closest("[data-open-prob]");
-    if(!btn) return;
-    openProbFromRec(btn.getAttribute("data-open-prob"));
+    if(e.target.closest("button, a, input, select")) return;
+    var row = e.target.closest(".rec-clickable[data-open-prob]");
+    if(!row) return;
+    openProbFromRec(row.getAttribute("data-open-prob"));
+  });
+  _recListEl.addEventListener("keydown", function(e){
+    if(e.key !== "Enter" && e.key !== " ") return;
+    if(e.target.closest("button, a, input, select")) return;
+    var row = e.target.closest(".rec-clickable[data-open-prob]");
+    if(!row) return;
+    e.preventDefault();
+    openProbFromRec(row.getAttribute("data-open-prob"));
   });
 }
 
