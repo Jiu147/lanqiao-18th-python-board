@@ -532,13 +532,47 @@
     border-radius:var(--radius-sm);padding:7px 15px;cursor:pointer;font-family:inherit;font-weight:600;
     transition:background var(--dur-fast) ease,border-color var(--dur-fast) ease,color var(--dur-fast) ease,box-shadow var(--dur-fast) ease,transform .12s ease;
   }
-  .btn:hover{background:var(--btn-bg-h);box-shadow:0 4px 12px -2px rgba(37,99,235,.28)}
+  .btn:hover{background:var(--btn-bg-h);box-shadow:var(--shadow)}
   .btn:active{transform:scale(.98)}
   .btn.ghost{background:var(--card);color:var(--ink-2);border:1px solid var(--line-strong);font-weight:500}
   .btn.ghost:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft);box-shadow:none}
-  .btn.sm{font-size:12px;padding:5px 11px;border-radius:7px}
+  .btn.sm{font-size:12px;padding:5px 11px;border-radius:var(--radius-sm)}
   .btn.danger{background:var(--danger);color:#fff}
-  .btn.danger:hover{filter:brightness(.94);box-shadow:0 4px 12px -2px rgba(200,30,30,.28)}
+  .btn.danger:hover{filter:brightness(.94);box-shadow:var(--shadow)}
+
+  /* Phase 3 Design System: 5-tier typography, tabular-nums, unified radius/border/shadow, semantic dots, cloud skeleton */
+  .ic-inline{display:inline-block;vertical-align:-2px;flex:0 0 auto}
+  .s-dot{display:inline-block;width:7px;height:7px;border-radius:50%;flex:0 0 auto}
+  .s-dot.idle{border:1.5px solid var(--ink-4);background:transparent}
+  .s-dot.cur{background:var(--accent)}
+  .s-dot.ok{background:var(--ok)}
+  .s-dot.warn{background:var(--warn)}
+  .s-dot.err{background:var(--danger)}
+  .tab-badge,.metric .v,.stat .v,#recKpi .v,#pdTimer,.pd-timer-box,.pq-donut-in,.pq-p-v,.pq-lv-t b,.pq-lv-t span,
+  .pq-rate,.pq-count,.ring-c b,.streak b,.wk .wk-auto-badge,.pb-wk .cnt,.mem-cell .v,.kc-row span,
+  #r-total,#r-ac,#r-redo,#r-firstpass,#d-left,#d-week,#d-streak,#d-total{font-variant-numeric:tabular-nums}
+  .card,.stat,.rec,.wk,.tpl,.goal,.site{border-radius:var(--radius);border:1px solid var(--line);box-shadow:var(--shadow)}
+  .pagehead h1,#p-prob .pq-title{font-size:24px;line-height:1.25;font-weight:700;letter-spacing:-.02em}
+  .card-h h3,.mem-h h3,.modal h3{font-size:16px;font-weight:650;letter-spacing:-.01em}
+  .pd-timer-wrap{display:inline-flex;align-items:center;gap:5px;color:var(--pq-sub);font-family:ui-monospace,Consolas,Menlo,monospace;font-size:12px;font-variant-numeric:tabular-nums}
+  @keyframes skelShimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+  body.cloud-hydrating .metric .v,
+  body.cloud-hydrating .stat .v,
+  body.cloud-hydrating #recKpi .v,
+  body.cloud-hydrating .tab-badge,
+  body.cloud-hydrating #pqProgress .pq-p-v,
+  body.cloud-hydrating #pqLevels .pq-lv-t b{
+    color:transparent !important;
+    border-radius:6px;
+    background:linear-gradient(90deg, var(--surface-2) 25%, var(--line) 50%, var(--surface-2) 75%);
+    background-size:200% 100%;
+    animation:skelShimmer 1.3s ease-in-out infinite;
+    user-select:none;
+  }
+  body.cloud-hydrating .metric .v small,
+  body.cloud-hydrating .stat .v small,
+  body.cloud-hydrating #pqProgress .pq-p-v em,
+  body.cloud-hydrating #pqLevels .pq-lv-t b small{color:transparent !important}
 
   input,select,textarea{
     font-family:inherit;font-size:13.5px;color:var(--ink);background:var(--card);
@@ -959,7 +993,7 @@
     --pq-mid:#b45309; --pq-mid-bg:#fffbeb;
     --pq-hard:#be123c; --pq-hard-bg:#fff1f2;
     --pq-spec:#6d28d9; --pq-spec-bg:#f5f3ff;
-    --pq-r:14px;
+    --pq-r:var(--radius);
     --pq-shadow:var(--shadow);
   }
   body.dark #p-prob{
@@ -983,11 +1017,12 @@
   #p-prob .pq-desc{font-size:12.5px;line-height:1.75;color:var(--pq-sub);margin:0;max-width:820px}
   #p-prob .pq-desc b{color:var(--pq-ink);font-weight:600}
   #p-prob .pq-head-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-  #p-prob .pq-btn-act{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 13px;border-radius:10px;border:1px solid var(--pq-line2);background:var(--pq-card);color:var(--pq-ink);font-size:12.5px;font-weight:500;cursor:pointer;font-family:inherit;transition:border-color .15s,color .15s}
+  #p-prob .pq-btn-act{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 13px;border-radius:var(--radius-sm);border:1px solid var(--pq-line2);background:var(--pq-card);color:var(--pq-ink);font-size:12.5px;font-weight:500;cursor:pointer;font-family:inherit;transition:border-color .15s,color .15s,background .15s}
   #p-prob .pq-btn-act:hover{border-color:var(--pq-accent);color:var(--pq-accent)}
   #p-prob .pq-btn-act.pri{background:var(--pq-accent);border-color:var(--pq-accent);color:#fff}
   body.dark #p-prob .pq-btn-act.pri{background:#3a6fc4;border-color:#3a6fc4;color:#fff}
   #p-prob .pq-btn-act.pri:hover{opacity:.92}
+  #p-prob .pq-btn-act.soft{background:var(--pq-accent-bg);border-color:rgba(37,99,235,.24);color:var(--pq-accent);font-weight:600}
 
   #p-prob .pq-sum{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.58fr);gap:14px;margin-bottom:18px}
   #p-prob .pq-card{background:var(--pq-card);border:1px solid var(--pq-line);border-radius:var(--pq-r);
@@ -1630,6 +1665,9 @@
 
 <!-- ============ 刷题记录 ============ -->
 <section class="tabpane" id="p-rec" role="tabpanel" aria-labelledby="tab-rec" tabindex="0">
+  <div class="pagehead">
+    <div><h1>刷题记录</h1></div>
+  </div>
   <!-- 账号与云端同步 -->
   <div class="card" id="recAuthBar" style="margin-top:0"></div>
 
@@ -1698,10 +1736,10 @@
     <select id="pbFltD" aria-label="按难度筛选"><option value="">全部难度</option><option>入门</option><option>普及−</option><option>普及/提高−</option></select>
     <select id="pbFltMem" aria-label="按状态与记忆筛选">
       <option value="">全部状态</option>
-      <option value="due">⏰ 到期复习 (FSRS)</option>
-      <option value="weak">📉 薄弱知识点 (BKT)</option>
-      <option value="redo">★ 需重做 / 错题本</option>
-      <option value="done">✓ 已完成</option>
+      <option value="due">到期复习 (FSRS)</option>
+      <option value="weak">薄弱知识点 (BKT)</option>
+      <option value="redo">需重做 / 错题本</option>
+      <option value="done">已完成</option>
     </select>
     <div class="pq-view-grp" role="group" aria-label="列表视图模式">
       <button type="button" class="pq-view-btn on" id="pbViewGroup" data-view="group">按周分组</button>
@@ -1741,9 +1779,9 @@
             <div class="pd-mast-row">
               <span style="font-size:12px;font-weight:600;color:var(--pq-sub)">本题掌握度自评：</span>
               <div class="pd-mast-btns" id="pdMastBtns">
-                <button type="button" class="pd-mast-btn" data-m="独立AC">✓ 独立AC</button>
-                <button type="button" class="pd-mast-btn" data-m="看题解懂">💡 看题解懂</button>
-                <button type="button" class="pd-mast-btn" data-m="需重做">↻ 需重做</button>
+                <button type="button" class="pd-mast-btn" data-m="独立AC"><svg class="ic-inline" width="12" height="12" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3.2 8.4 3.1 3.1 6.5-6.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> 独立AC</button>
+                <button type="button" class="pd-mast-btn" data-m="看题解懂"><span class="s-dot warn" aria-hidden="true"></span> 看题解懂</button>
+                <button type="button" class="pd-mast-btn" data-m="需重做"><span class="s-dot err" aria-hidden="true"></span> 需重做</button>
               </div>
             </div>
             <textarea class="pd-note-inp" id="pdNote" placeholder="记录本题关键思路、易错边界或时间复杂度（自动保存在本机）…" aria-label="本题个人复盘笔记"></textarea>
@@ -1763,7 +1801,7 @@
             </button>
           </div>
           <div class="pd-timer-box">
-            <span id="pdTimer" title="本题当前作答计时">⏱ 00:00</span>
+            <span class="pd-timer-wrap" title="本题当前作答计时"><svg class="ic-inline" width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="5.6" stroke="currentColor" stroke-width="1.5"/><path d="M8 4.8V8l2.1 1.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><span id="pdTimer">00:00</span></span>
             <button type="button" class="pd-timer-btn" id="pdTimerToggle">暂停</button>
             <button type="button" class="pd-timer-btn" id="pdTimerReset">重置</button>
           </div>
@@ -1823,9 +1861,9 @@
             </div>
             <textarea class="pd-input" id="pdInput" spellcheck="false" aria-label="标准输入"></textarea>
             <div class="pd-runrow" style="grid-template-columns:1.2fr 1fr .8fr">
-              <button class="btn" id="pdRun" type="button">▶ 运行</button>
+              <button class="btn" id="pdRun" type="button"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 3.6 12.6 8 5 12.4V3.6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>运行</button>
               <button class="btn ghost" id="pdAnsBtn" type="button">参考答案</button>
-              <button class="btn ghost" id="pdShareBtn" type="button" title="生成本题通关打卡海报" style="display:inline-flex;align-items:center;justify-content:center;gap:5px"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.2 9.7 5.7l3.8.5-2.8 2.7.7 3.8L8 10.9l-3.4 1.8.7-3.8-2.8-2.7 3.8-.5L8 2.2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>通关打卡</button>
+              <button class="btn ghost" id="pdShareBtn" type="button" title="生成本题通关打卡海报" style="display:inline-flex;align-items:center;justify-content:center;gap:5px"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8 2.2 9.7 5.7l3.8.5-2.8 2.7.7 3.8L8 10.9l-3.4 1.8.7-3.8-2.8-2.7 3.8-.5L8 2.2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>通关打卡</button>
             </div>
             <div id="pdDiagBox"></div>
             <div class="pd-out" id="pdOutput"><span class="lbl">output</span></div>
@@ -1845,7 +1883,7 @@
   <div class="mask" id="pqMeasureMask" role="dialog" aria-modal="true" aria-labelledby="msModalTitle">
     <div class="modal" style="max-width:600px">
       <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px">
-        <h3 id="msModalTitle" style="margin:0">⚡ 蓝桥杯 Python 编程能力摸底测评</h3>
+        <h3 id="msModalTitle" style="margin:0;display:inline-flex;align-items:center;gap:6px"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8.8 2 3.6 9h4l-.8 5 5.6-7h-4L8.8 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>蓝桥杯 Python 编程能力摸底测评</h3>
         <button type="button" class="iconbtn" id="msCloseBtn">关闭</button>
       </div>
       <p style="font-size:12.5px;color:var(--pq-sub);margin:0 0 12px">5 题 · 满分 100 分 · ≥ 80 分达标</p>
@@ -1862,7 +1900,7 @@
       </div>
       <div id="shBody"></div>
       <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:12px">
-        <button type="button" class="btn ghost" id="shCopyBtn">📋 复制打卡战报</button>
+        <button type="button" class="btn ghost" id="shCopyBtn"><svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><rect x="4.5" y="3.2" width="8.5" height="10.4" rx="1.6" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 3.2V2.6a1 1 0 0 1 1-1h2.5a1 1 0 0 1 1 1v.6" stroke="currentColor" stroke-width="1.5"/></svg>复制打卡战报</button>
         <button type="button" class="btn" id="shNextProbBtn">继续下一题 ›</button>
       </div>
     </div>
@@ -1871,6 +1909,9 @@
 
 <!-- ============ 周计划 ============ -->
 <section class="tabpane" id="p-week" role="tabpanel" aria-labelledby="tab-week" tabindex="0">
+  <div class="pagehead">
+    <div><h1>周计划</h1></div>
+  </div>
   <section class="card focus" aria-labelledby="focusTitle" style="margin-bottom:14px">
     <div class="card-h" style="display:flex;align-items:center;gap:10px;padding:14px 20px 0">
       <h3 id="focusTitle" style="font-size:15px;font-weight:600;margin:0">本周聚焦</h3>
@@ -1896,16 +1937,25 @@
 
 <!-- ============ 模板库 ============ -->
 <section class="tabpane" id="p-tpl" role="tabpanel" aria-labelledby="tab-tpl" tabindex="0">
+  <div class="pagehead">
+    <div><h1>模板库</h1></div>
+  </div>
   <div class="g2" id="tplList"></div>
 </section>
 
 <!-- ============ 目标验收 ============ -->
 <section class="tabpane" id="p-goal" role="tabpanel" aria-labelledby="tab-goal" tabindex="0">
+  <div class="pagehead">
+    <div><h1>目标验收</h1></div>
+  </div>
   <div id="goalList"></div>
 </section>
 
 <!-- ============ 资源导航 ============ -->
 <section class="tabpane" id="p-res" role="tabpanel" aria-labelledby="tab-res" tabindex="0">
+  <div class="pagehead">
+    <div><h1>资源导航</h1></div>
+  </div>
   <div class="g2">
     <a class="site" href="https://dasai.lanqiao.cn" target="_blank" rel="noopener" aria-label="蓝桥杯大赛官网（新窗口打开）">
       <div class="hd"><span class="ico" style="background:#2f6fd0">官</span><div><div class="nm">蓝桥杯大赛官网</div><div class="url">dasai.lanqiao.cn</div></div></div>
@@ -1933,6 +1983,9 @@
 
 <!-- ============ 时间轴 ============ -->
 <section class="tabpane" id="p-tl" role="tabpanel" aria-labelledby="tab-tl" tabindex="0">
+  <div class="pagehead">
+    <div><h1>时间轴</h1></div>
+  </div>
   <div class="card" id="tlList"></div>
 </section>
 
@@ -2909,7 +2962,7 @@ document.getElementById("taskList").addEventListener("click", function(e){
     var bProb = document.querySelector('#tabs button[data-t="prob"]');
     if(bProb) activateTab(bProb, false);
     openProb(t.id);
-    toast("⚡ 运行通过本题代码后将自动勾选今日刷题任务");
+    toast("运行通过本题代码后将自动勾选今日刷题任务");
   }else if(t.type === "tpl"){
     var bTpl = document.querySelector('#tabs button[data-t="tpl"]');
     if(bTpl) activateTab(bTpl, false);
@@ -3277,10 +3330,16 @@ function curProbList(){
 function renderMeasureBadge(){
   ensureProbExtState();
   var btn = document.getElementById("btnOpenMeasure");
+  var actBtn = document.getElementById("pbMeasureBtn");
+  var icoZap = '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8.8 2 3.6 9h4l-.8 5 5.6-7h-4L8.8 2Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>';
+  var icoOk = '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3.2 8.4 3.1 3.1 6.5-6.8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var measured = !!(S.measure && S.measure.score !== null);
+  if(actBtn){
+    actBtn.classList.toggle("pri", !measured);
+    actBtn.classList.toggle("soft", measured);
+  }
   if(!btn) return;
-  var icoZap = '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M8.8 2 3.6 9h4l-.8 5 5.6-7h-4L8.8 2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>';
-  var icoOk = '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3.2 8.4 3.1 3.1 6.5-6.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  if(S.measure && S.measure.score !== null){
+  if(measured){
     var pass = S.measure.score >= 80;
     btn.className = "pq-qual-badge" + (pass ? " pass" : "");
     btn.innerHTML = pass
@@ -3366,7 +3425,7 @@ function renderProbs(){
       var dcnt = items.filter(function(x){ return getProbStat(x[1]).done; }).length;
       var isNowW = (w === cw);
       html += '<div class="pb-wk'+(isNowW?' now':'')+'"'+(isNowW?' id="pbWkNow"':'')+'><b>W'+w+'</b>'+
-        (isNowW?'<span class="wk-auto-badge now">本周</span>':'')+
+        (isNowW?'<span class="wk-auto-badge now"><span class="s-dot cur" aria-hidden="true"></span>本周</span>':'')+
         '<span>'+wi[2].split('★')[0]+'</span><span class="dt">'+wi[1]+'</span>'+
         '<span class="cnt">已完成 '+dcnt+'/'+items.length+'</span></div>';
     }
@@ -3376,18 +3435,18 @@ function renderProbs(){
       tagsHtml += '<span class="pq-kctag">W'+w+'·'+esc(kcName)+'</span>';
     }
     if(stat.isDue){
-      tagsHtml += '<span class="pq-memtag due" title="FSRS 记忆曲线已到期，建议优先复习">⏰ 到期</span>';
+      tagsHtml += '<span class="pq-memtag due" title="FSRS 记忆曲线已到期，建议优先复习"><span class="s-dot warn" aria-hidden="true"></span>到期</span>';
     }else if(stat.st && stat.st.stability){
       tagsHtml += '<span class="pq-memtag ok" title="FSRS 记忆稳定度 '+Math.round(stat.st.stability)+' 天">S:'+Math.round(stat.st.stability)+'d</span>';
     }else if(stat.isWeak){
-      tagsHtml += '<span class="pq-memtag weak" title="所属知识点 BKT 掌握度低于 70%">薄弱</span>';
+      tagsHtml += '<span class="pq-memtag weak" title="所属知识点 BKT 掌握度低于 70%"><span class="s-dot warn" aria-hidden="true"></span>薄弱</span>';
     }
     if(stat.mast){
       var mCls = stat.mast === "独立AC" ? "m-ac" : (stat.mast === "看题解懂" ? "m-hint" : "m-redo");
       tagsHtml += '<span class="pq-mast '+mCls+'">'+esc(stat.mast)+'</span>';
     }
     if(S.notes && S.notes[id]){
-      tagsHtml += '<span class="pq-kctag" title="'+esc(S.notes[id])+'">📝 笔记</span>';
+      tagsHtml += '<span class="pq-kctag" title="'+esc(S.notes[id])+'"><svg class="ic-inline" width="11" height="11" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3.5 3h9v10h-9zM5.8 6h4.4M5.8 9h4.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> 笔记</span>';
     }
 
     var rateTxt = stat.acc !== null
@@ -3499,7 +3558,7 @@ document.getElementById("pbRandom").onclick = function(){
   if(!list.length){ toast("当前筛选范围没有可选题目"); return; }
   var pick = list[Math.floor(Math.random() * list.length)];
   openProb(pick[1]);
-  toast("🎲 随机抽中：" + pick[1] + " " + pick[2]);
+  toast("随机抽中：" + pick[1] + " " + pick[2]);
 };
 // 周次筛选下拉
 (function(){
@@ -6765,7 +6824,7 @@ var TPL_SNIPPETS = {
 /* 计时器控制 */
 function fmtTimer(s){
   var m = Math.floor(s / 60), r = s % 60;
-  return "⏱ " + String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+  return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
 }
 function stopPdTimer(){
   _timerRunning = false;
@@ -7181,7 +7240,7 @@ function openProb(id){
       (c.h ? '<div class="pd-sec">考点提示</div><p class="pd-text" style="white-space:pre-line">'+esc(c.h)+'</p>' : '');
   }else{
     body.innerHTML = '<div class="call warn" style="margin-top:10px">'+PROB_CONTENT_NOTED+'</div>'+
-      '<p style="font-size:13px"><a href="'+probUrl(id)+'" target="_blank" rel="noopener">👉 到 '+probSrc(id)+' 查看本题</a></p>';
+      '<p style="font-size:13px"><a href="'+probUrl(id)+'" target="_blank" rel="noopener">到 '+probSrc(id)+' 查看本题 ↗</a></p>';
   }
   renderPdStarAndMastery(id);
   buildSortProblem(id);
@@ -7610,7 +7669,7 @@ function renderDiagBox(norm){
       : '';
     box.innerHTML = '<div class="pd-diag ok"><div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap">'+
       '<b>'+esc(norm.title)+'</b>'+
-      (!norm.isCustom ? '<button type="button" class="btn sm" id="pdDiagShareBtn">生成通关打卡</button>' : '')+
+      (!norm.isCustom ? '<button type="button" class="btn ghost sm" id="pdDiagShareBtn">生成通关打卡</button>' : '')+
       '</div>'+pillsHtml+'</div>';
     var sb = document.getElementById("pdDiagShareBtn");
     if(sb) sb.onclick = function(){ openSharePopup(_curProb); };
@@ -8138,9 +8197,9 @@ function renderWeeks(){
       var statusBadge = "";
       if(done){
         var reason = "题单通关 · " + wDoneCnt + "/" + wProbs.length + " 题";
-        statusBadge = '<span class="wk-auto-badge ok">✓ ' + reason + '</span>';
+        statusBadge = '<span class="wk-auto-badge ok"><svg class="ic-inline" width="11" height="11" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3.2 8.4 3.1 3.1 6.5-6.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' + reason + '</span>';
       }else if(i === cw){
-        statusBadge = '<span class="wk-auto-badge now">🔥 当前周 · ' + progStr + '</span>';
+        statusBadge = '<span class="wk-auto-badge now"><span class="s-dot cur" aria-hidden="true"></span>当前周 · ' + progStr + '</span>';
       }else{
         statusBadge = '<span class="wk-auto-badge wait">' + progStr + '</span>';
       }
@@ -8167,7 +8226,7 @@ document.getElementById("weekList").addEventListener("click", function(e){
     btn.onclick = function(){
       S.autoMode = this.dataset.amode;
       syncAutoChecks(); save(); renderAll();
-      toast(S.autoMode === "smart" ? "⚡ 已切换为：智能自动勾选（题单 100% 通关，允许站外记录补足）" : "🎯 已切换为：严格自动勾选（仅题单 100% 通关）");
+      toast(S.autoMode === "smart" ? "已切换为：智能自动勾选（题单 100% 通关，允许站外记录补足）" : "已切换为：严格自动勾选（仅题单 100% 通关）");
     };
   }
 });
@@ -8216,9 +8275,9 @@ function renderTpls(){
     var open = (_tplOpen === i) && !inDict;
     var wk = (String(t[1]).match(/W(\d+)/) || [])[1] || "0";
     var code = TPL_CODE[i] || "# 该模板代码整理中";
-    var curPill = isCur ? '<span class="wk-auto-badge now">本周</span>' : '';
+    var curPill = isCur ? '<span class="wk-auto-badge now"><span class="s-dot cur" aria-hidden="true"></span>本周</span>' : '';
     var statusPill = done
-      ? '<span class="wk-auto-badge ok">✓ 已演练</span>'
+      ? '<span class="wk-auto-badge ok"><svg class="ic-inline" width="11" height="11" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="m3.2 8.4 3.1 3.1 6.5-6.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>已演练</span>'
       : '<span class="wk-auto-badge wait">' + esc(t[1]) + '</span>';
     var dictPanel = "";
     if(inDict){
@@ -8246,7 +8305,7 @@ function renderTpls(){
         '<div style="display:flex;gap:8px;flex-wrap:wrap">'+
           '<button type="button" class="btn ghost sm" data-act="copy">复制模板代码</button>'+
           '<button type="button" class="btn ghost sm" data-act="week">前往 W'+wk+' 题单</button>'+
-          '<button type="button" class="btn sm" data-act="dictate">开始默写</button>'+
+          '<button type="button" class="btn ghost sm" data-act="dictate">开始默写</button>'+
         '</div></div>'
     ) : '';
     return '<div class="tpl' + (done?' done':'') + (isCur?' is-cur-wk':'') + '" data-tpl-idx="' + i + '" style="margin-bottom:6px">'+
@@ -9309,11 +9368,15 @@ async function pullBoardSnapshot(){
 }
 async function fullCloudSync(showToast){
   if(!CLOUD_USER){ openAuth(); return; }
-  await pullBoardSnapshot();
-  await loadRecords();
-  await memLoadAll();
-  renderAll();
-  if(showToast) toast("已同步云端进度与刷题记录");
+  try{
+    await pullBoardSnapshot();
+    await loadRecords();
+    await memLoadAll();
+    renderAll();
+    if(showToast) toast("已同步云端进度与刷题记录");
+  }finally{
+    endCloudHydrating();
+  }
 }
 
 async function applySession(payload){
@@ -9367,7 +9430,7 @@ function renderAuthBar(){
     mailEl.textContent = "未登录";
     bar.innerHTML = '<div style="display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap">'+
       '<b>登录后同步云端刷题记录</b>'+
-      '<button class="btn sm" id="btnDoLogin">登录 / 注册</button></div>';
+      '<button class="btn ghost sm" id="btnDoLogin">登录 / 注册</button></div>';
     return;
   }
   var prof = getUserProfile();
@@ -9585,7 +9648,7 @@ function renderRecPage(){
 }
 document.getElementById("rcStatus").addEventListener("change", function(){ renderRecs(); renderRecPage(); });
 async function restoreCloudAuth(){
-  if(!cloud) { renderAuthBar(); return; }
+  if(!cloud) { renderAuthBar(); endCloudHydrating(); return; }
   try{
     if(typeof cloud.auth.consumeHashCallback === "function"){
       var cb = await cloud.auth.consumeHashCallback();
@@ -9632,6 +9695,7 @@ async function restoreCloudAuth(){
       });
     }
   }catch(e){ console.warn("auth restore", e); renderAuthBar(); }
+  finally{ endCloudHydrating(); }
 }
 /* ================= 记忆系统：FSRS-6 + BKT（按《题库记忆系统设计方案》） ================= */
 /* MEM_PURE_START —— 纯函数区，供单元测试直接抽取 */
@@ -10180,6 +10244,23 @@ window.addEventListener("load", function(){ updateTabSlider(); });
 function updateFoot(){
   var el = document.getElementById("footData"); if(!el) return;
   el.textContent = S.lastExport ? ("上次导出 " + S.lastExport.replace(/-/g,".")) : (CLOUD_USER ? "已连接云端" : "本地保存");
+}
+var _cloudHydrateTimer = null;
+function hasSavedCloudSession(){
+  try{
+    var raw = localStorage.getItem(SB_SESS_KEY);
+    if(!raw) return false;
+    var obj = JSON.parse(raw);
+    return !!(obj && (obj.access_token || (obj.currentSession && obj.currentSession.access_token) || (obj.user && obj.user.id)));
+  }catch(e){ return false; }
+}
+function endCloudHydrating(){
+  if(_cloudHydrateTimer){ clearTimeout(_cloudHydrateTimer); _cloudHydrateTimer = null; }
+  document.body.classList.remove("cloud-hydrating");
+}
+if(hasSavedCloudSession()){
+  document.body.classList.add("cloud-hydrating");
+  _cloudHydrateTimer = setTimeout(endCloudHydrating, 2500);
 }
 applyTheme(); renderAll();
 restoreCloudAuth();
